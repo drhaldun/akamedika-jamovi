@@ -1,0 +1,137 @@
+---
+name: tanisalhesap
+title: Diagnostic Test Calculator (2×2)
+menuGroup: Akamedika
+menuSubgroup: "Diagnostic Tests"
+menuTitle: "Manual Calculator (2×2)"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Diagnostic accuracy of a dichotomous index test against a reference
+        standard: sensitivity, specificity, predictive values, likelihood
+        ratios, accuracy, diagnostic odds ratio and Youden index with
+        confidence intervals, post-test probabilities and a Fagan nomogram.
+
+options:
+    - name: data
+      type: Data
+
+
+
+
+
+
+    - name: tp
+      title: True positive (a)
+      type: Integer
+      default: 90
+      min: 0
+
+    - name: fp
+      title: False positive (b)
+      type: Integer
+      default: 70
+      min: 0
+
+    - name: fn
+      title: False negative (c)
+      type: Integer
+      default: 10
+      min: 0
+
+    - name: tn
+      title: True negative (d)
+      type: Integer
+      default: 30
+      min: 0
+
+    - name: rowPct
+      title: Row percentages
+      type: Bool
+      default: true
+
+    - name: colPct
+      title: Column percentages
+      type: Bool
+      default: true
+
+    - name: ciMethod
+      title: CI for proportions
+      type: List
+      options:
+        - name: exact
+          title: Exact (Clopper-Pearson)
+        - name: wilson
+          title: Wilson
+      default: exact
+
+    - name: ciWidth
+      title: Confidence level
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: prevMode
+      title: Prevalence (PPV / NPV)
+      type: List
+      options:
+        - name: sample
+          title: Sample prevalence
+        - name: custom
+          title: Specified prevalence
+      default: sample
+
+    - name: prevalence
+      title: Prevalence
+      type: Number
+      default: 0.1
+      min: 0.0001
+      max: 0.9999
+
+    - name: percent
+      title: Percentages
+      type: Bool
+      default: true
+
+    - name: pretestMode
+      title: Pre-test probability
+      type: List
+      options:
+        - name: table
+          title: Prevalence in the 2×2 table
+        - name: custom
+          title: Enter manually
+      default: table
+
+    - name: pretest
+      title: Manual value
+      type: Number
+      default: 0.15
+      min: 0.001
+      max: 0.999
+
+    - name: fagan
+      title: Fagan nomogram
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

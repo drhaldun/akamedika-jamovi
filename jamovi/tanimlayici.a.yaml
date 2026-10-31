@@ -1,0 +1,775 @@
+---
+name: tanimlayici
+title: Descriptives
+menuGroup: Akamedika
+menuTitle: Descriptives
+version: '0.3.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Bulk descriptive statistics for many variables at once and a
+        publication-ready "Table 1". Continuous variables are summarised as
+        mean (SD) or median (IQR) according to their distribution, categorical
+        variables as n (%). With a grouping variable, the appropriate test is
+        chosen for every variable and its p value is reported.
+
+options:
+    - name: data
+      type: Data
+
+    - name: vars
+      title: Variables
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+        - ordinal
+        - nominal
+      permitted:
+        - numeric
+        - factor
+
+    - name: group
+      title: Grouping variable (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+
+    - name: strata
+      title: Strata (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+      description:
+          R: a separate Table 1 for each level of this variable
+
+    - name: forceNonpar
+      title: Always median (IQR) + rank test
+      type: Variables
+      default: null
+      permitted:
+        - numeric
+        - factor
+      description:
+          R: >
+            variables (also listed in `vars`) shown as median (IQR) and compared
+            with a rank test whatever their distribution
+
+    - name: forceExact
+      title: Always Fisher's exact test
+      type: Variables
+      default: null
+      permitted:
+        - numeric
+        - factor
+      description:
+          R: categorical variables (also listed in `vars`) compared with Fisher's exact test
+
+    - name: design
+      title: Study design
+      type: List
+      options:
+        - name: general
+          title: General
+        - name: rct
+          title: Randomised trial (CONSORT)
+        - name: obs
+          title: Observational (STROBE)
+      default: general
+      description:
+          R: >
+            `rct` hides the p values and shows SMDs (CONSORT); `obs` shows SMDs
+            next to the p values (STROBE)
+
+    - name: meanFormat
+      title: Mean
+      type: List
+      options:
+        - name: paren
+          title: Mean (SD)
+        - name: pm
+          title: Mean ± SD
+      default: paren
+
+    - name: medFormat
+      title: Median
+      type: List
+      options:
+        - name: dash
+          title: Median (Q1–Q3)
+        - name: bracket
+          title: Median [Q1, Q3] style
+        - name: iqr
+          title: Median (IQR width)
+        - name: range
+          title: Median (min–max)
+      default: dash
+
+    - name: pctType
+      title: Percent
+      type: List
+      options:
+        - name: col
+          title: Column %
+        - name: row
+          title: Row %
+        - name: total
+          title: Total %
+      default: col
+
+    - name: binaryOneRow
+      title: Binary in one row
+      type: Bool
+      default: false
+      description:
+          R: variables with two categories in a single row (the second category)
+
+    - name: useLabels
+      title: Labels (description)
+      type: Bool
+      default: true
+      description:
+          R: use the variable description of the dataset as row label
+
+    - name: showN
+      title: N
+      type: Bool
+      default: false
+
+    - name: showQ
+      title: q (FDR)
+      type: Bool
+      default: false
+
+    - name: showStat
+      title: Test statistic
+      type: Bool
+      default: false
+
+    - name: showTrend
+      title: p for trend
+      type: Bool
+      default: false
+
+    - name: showSMD
+      title: SMD
+      type: Bool
+      default: false
+
+    - name: showDiff
+      title: Difference (CI)
+      type: Bool
+      default: false
+
+    - name: showOR
+      title: OR (CI)
+      type: Bool
+      default: false
+
+    - name: table1Html
+      title: Word-ready table
+      type: Bool
+      default: false
+
+    - name: pcMethod
+      title: Percentile method
+      type: List
+      options:
+        - name: spss
+          title: Weighted average (SPSS)
+        - name: r7
+          title: Linear (jamovi, R)
+      default: spss
+
+    - name: showTable1
+      title: Show table
+      type: Bool
+      default: true
+
+    - name: contFormat
+      title: Continuous variables
+      type: List
+      options:
+        - name: auto
+          title: Automatic (by distribution)
+        - name: meansd
+          title: Mean (SD)
+        - name: mediqr
+          title: Median (IQR)
+        - name: both
+          title: Both
+      default: auto
+
+    - name: groupOrder
+      title: Order of the groups
+      type: List
+      options:
+        - name: data
+          title: As in the data
+        - name: reverse
+          title: Reversed
+        - name: freq
+          title: By frequency (largest first)
+      default: data
+
+    - name: catOrder
+      title: Order of the categories
+      type: List
+      options:
+        - name: data
+          title: As in the data
+        - name: reverse
+          title: Reversed
+        - name: freq
+          title: By frequency (largest first)
+      default: data
+
+    - name: ordFormat
+      title: Ordinal variables
+      type: List
+      options:
+        - name: npct
+          title: n (%)
+        - name: mediqr
+          title: Median (IQR)
+        - name: both
+          title: Median (IQR) and n (%)
+      default: both
+
+    - name: autoDecimals
+      title: One more than the data
+      type: Bool
+      default: true
+      description:
+          R: >
+            report descriptive statistics with one more decimal place than the
+            data (percentages with one decimal place); `decimals` is used otherwise
+
+    - name: decimals
+      title: Decimal places
+      type: Integer
+      default: 1
+      min: 0
+      max: 4
+
+    - name: showP
+      title: p value
+      type: Bool
+      default: true
+
+    - name: showTotal
+      title: Total
+      type: Bool
+      default: true
+
+    - name: showMissing
+      title: Missing (if any)
+      type: Bool
+      default: true
+
+    - name: showDetail
+      title: Show table
+      type: Bool
+      default: true
+
+    - name: detN
+      title: N
+      type: Bool
+      default: true
+
+    - name: detMissing
+      title: Missing
+      type: Bool
+      default: true
+
+    - name: detMean
+      title: Mean
+      type: Bool
+      default: true
+
+    - name: detMedian
+      title: Median
+      type: Bool
+      default: true
+
+    - name: detQuart
+      title: Quartiles (25p, 75p)
+      type: Bool
+      default: true
+
+    - name: detMode
+      title: Mode
+      type: Bool
+      default: false
+
+    - name: detSum
+      title: Sum
+      type: Bool
+      default: false
+
+    - name: detGeo
+      title: Geometric mean
+      type: Bool
+      default: false
+
+    - name: detTrim
+      title: Trimmed mean
+      type: Bool
+      default: false
+
+    - name: trimPct
+      title: Trimmed (%)
+      type: Number
+      default: 5
+      min: 1
+      max: 25
+
+    - name: detSD
+      title: Std. deviation
+      type: Bool
+      default: true
+
+    - name: detVar
+      title: Variance
+      type: Bool
+      default: false
+
+    - name: detSE
+      title: Std. error of mean
+      type: Bool
+      default: false
+
+    - name: detCI
+      title: CI for mean
+      type: Bool
+      default: false
+
+    - name: detMedCI
+      title: CI for median
+      type: Bool
+      default: false
+
+    - name: ciWidth
+      title: Confidence level (%)
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: detRange
+      title: Range
+      type: Bool
+      default: false
+
+    - name: detMinMax
+      title: Min, max
+      type: Bool
+      default: false
+
+    - name: detIQR
+      title: IQR
+      type: Bool
+      default: false
+
+    - name: detMAD
+      title: MAD
+      type: Bool
+      default: false
+
+    - name: detCV
+      title: CV
+      type: Bool
+      default: false
+
+    - name: detPcEq
+      title: Cut points for
+      type: Bool
+      default: false
+
+    - name: pcNEqGr
+      title: Number of groups
+      type: Integer
+      default: 4
+      min: 2
+      max: 10
+
+    - name: detPc
+      title: Percentiles
+      type: Bool
+      default: false
+
+    - name: pcValues
+      title: Percentile values
+      type: String
+      default: '10,90'
+
+    - name: detSkew
+      title: Skewness
+      type: Bool
+      default: false
+
+    - name: detKurt
+      title: Kurtosis
+      type: Bool
+      default: false
+
+    - name: detSW
+      title: Shapiro-Wilk
+      type: Bool
+      default: true
+
+    - name: detKS
+      title: Kolmogorov-Smirnov
+      type: Bool
+      default: false
+
+    - name: detAD
+      title: Anderson-Darling
+      type: Bool
+      default: false
+
+    - name: detDA
+      title: D'Agostino-Pearson
+      type: Bool
+      default: false
+
+    - name: detNormal
+      title: Is it normal?
+      type: Bool
+      default: true
+
+    - name: detExt
+      title: Number of extremes
+      type: Bool
+      default: false
+
+    - name: detZeros
+      title: Zeros, negatives
+      type: Bool
+      default: false
+
+    - name: detSummary
+      title: Format and value
+      type: Bool
+      default: false
+
+    - name: detHarm
+      title: Harmonic mean
+      type: Bool
+      default: false
+
+    - name: detWins
+      title: Winsorized mean
+      type: Bool
+      default: false
+      description:
+          R: winsorized mean with the percentage of `trimPct`
+
+    - name: detMest
+      title: M-estimators
+      type: Bool
+      default: false
+      description:
+          R: Huber (k = 1.339) and Tukey biweight (c = 4.685) M-estimators of location
+
+    - name: detSDCI
+      title: CI for SD
+      type: Bool
+      default: false
+
+    - name: detRobSD
+      title: Robust SD
+      type: Bool
+      default: false
+      description:
+          R: scaled MAD (MAD × 1.4826) and IQR / 1.349
+
+    - name: detSS
+      title: Sum of squares
+      type: Bool
+      default: false
+
+    - name: detQCI
+      title: CI for quartiles
+      type: Bool
+      default: false
+
+    - name: detSF
+      title: Shapiro-Francia
+      type: Bool
+      default: false
+
+    - name: detCvM
+      title: Cramér-von Mises
+      type: Bool
+      default: false
+
+    - name: detJB
+      title: Jarque-Bera
+      type: Bool
+      default: false
+
+    - name: detOneT
+      title: One-sample test vs
+      type: Bool
+      default: false
+      description:
+          R: one-sample t-test and Wilcoxon signed-rank test against `refValue`
+
+    - name: refValue
+      title: Reference value
+      type: Number
+      default: 0
+
+    - name: showHomog
+      title: Variance homogeneity
+      type: Bool
+      default: false
+      description:
+          R: Levene (mean) and Brown-Forsythe (median) tests across the groups
+
+    - name: zOut
+      title: Z-scores
+      type: Output
+
+    - name: flagOut
+      title: Outlier flags
+      type: Output
+
+    - name: showFreq
+      title: Show table
+      type: Bool
+      default: false
+
+    - name: freqCum
+      title: Cumulative % (ordinal)
+      type: Bool
+      default: true
+
+    - name: freqTotal
+      title: Total % (with missing)
+      type: Bool
+      default: false
+
+    - name: freqCI
+      title: 95% CI (Wilson)
+      type: Bool
+      default: false
+
+    - name: showOutliers
+      title: Outlier list
+      type: Bool
+      default: false
+
+    - name: showExtremeN
+      title: Most extreme
+      type: Bool
+      default: false
+
+    - name: extremeN
+      title: Number of values
+      type: Integer
+      default: 5
+      min: 1
+      max: 50
+
+    - name: showReport
+      title: Table note and methods text
+      type: Bool
+      default: true
+
+    - name: largeN
+      title: Large sample (n per group ≥)
+      type: Integer
+      default: 30
+      min: 3
+
+    - name: swAlpha
+      title: Shapiro-Wilk α
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.5
+
+    - name: outlierMethod
+      title: Extreme values
+      type: List
+      options:
+        - name: both
+          title: 3×IQR or modified Z > 3.5
+        - name: iqr
+          title: Box plot 3×IQR
+        - name: mz
+          title: Modified Z > 3.5
+        - name: none
+          title: Do not check
+      default: both
+
+    - name: plotHist
+      title: Histogram
+      type: Bool
+      default: false
+
+    - name: plotDens
+      title: Density
+      type: Bool
+      default: false
+
+    - name: plotNorm
+      title: Normal curve
+      type: Bool
+      default: false
+
+    - name: plotQQ
+      title: Q-Q plot
+      type: Bool
+      default: false
+
+    - name: plotBar
+      title: Bar plot
+      type: Bool
+      default: false
+
+    - name: plotBarCounts
+      title: Value labels
+      type: Bool
+      default: false
+
+    - name: plotBox
+      title: Box plot
+      type: Bool
+      default: false
+
+    - name: plotBoxLabel
+      title: Label outliers
+      type: Bool
+      default: true
+
+    - name: plotViolin
+      title: Violin
+      type: Bool
+      default: false
+
+    - name: plotDot
+      title: Data
+      type: Bool
+      default: false
+
+    - name: plotDotType
+      title: ''
+      type: List
+      options:
+        - name: jitter
+          title: Jittered
+        - name: stack
+          title: Stacked
+      default: jitter
+
+    - name: plotBoxMean
+      title: Mean
+      type: Bool
+      default: false
+
+    - name: plotBins
+      title: Bins
+      type: Integer
+      default: 0
+      min: 0
+      max: 100
+      description:
+          R: number of histogram bars; 0 = automatic (Freedman-Diaconis)
+
+    - name: plotDQQ
+      title: Detrended Q-Q
+      type: Bool
+      default: false
+
+    - name: plotPP
+      title: P-P plot
+      type: Bool
+      default: false
+
+    - name: plotECDF
+      title: ECDF
+      type: Bool
+      default: false
+
+    - name: plotErr
+      title: Error bars
+      type: Bool
+      default: false
+
+    - name: plotErrType
+      title: ''
+      type: List
+      options:
+        - name: ci
+          title: Mean, CI
+        - name: sd
+          title: Mean ± SD
+        - name: se
+          title: Mean ± SE
+        - name: mediqr
+          title: Median, IQR
+      default: ci
+
+    - name: plotLog
+      title: Log scale
+      type: Bool
+      default: false
+      description:
+          R: logarithmic y axis for box, violin, dot and error bar plots (positive data only)
+
+    - name: plotSL
+      title: Spread vs level
+      type: Bool
+      default: false
+
+    - name: plotStem
+      title: Stem-and-leaf
+      type: Bool
+      default: false
+
+    - name: plotBarType
+      title: ''
+      type: List
+      options:
+        - name: count
+          title: Counts
+        - name: pct
+          title: Percentages
+        - name: stack
+          title: Stacked 100%
+      default: count
+
+    - name: plotPie
+      title: Pie chart
+      type: Bool
+      default: false
+
+    - name: plotPareto
+      title: Pareto chart
+      type: Bool
+      default: false
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

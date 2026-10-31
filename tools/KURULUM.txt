@@ -1,0 +1,72 @@
+AKAMEDIKA jamovi MODÜLÜ — KURULUM (sürüm @VERSION@)
+================================================
+
+Bu klasördeki .jmo dosyaları, Akamedika kurslarında kullanılan "Akamedika" analiz
+menüsünü jamovi'ye ekler. Size uyan TEK dosyayı seçip kurmanız yeterlidir.
+
+
+1) Hangi dosya?
+---------------
+
+Önce jamovi sürümünüze bakın: jamovi'yi açın; boş sonuç panelinde (sağda)
+"version 28.13" ya da "version 2.7.x" gibi bir yazı görünür.
+
+  jamovi 28.x  +  Mac (Apple M1/M2/M3/M4 işlemci)
+      -> akamedika_@VERSION@_jamovi28_macOS-AppleSilicon.jmo
+
+  jamovi 28.x  +  Windows, Intel işlemcili Mac veya Linux
+      -> akamedika_@VERSION@_jamovi28_Windows-IntelMac-Linux.jmo
+
+  jamovi 2.7.x +  Mac (Apple M1/M2/M3/M4 işlemci)
+      -> akamedika_@VERSION@_jamovi2.7_macOS-AppleSilicon.jmo
+
+  jamovi 2.7.x +  Windows, Intel işlemcili Mac veya Linux
+      -> akamedika_@VERSION@_jamovi2.7_Windows-IntelMac-Linux.jmo
+
+Mac'inizin işlemcisini öğrenmek için:  menüsü > Bu Mac Hakkında.
+"Çip: Apple M..." yazıyorsa Apple Silicon, "İşlemci: Intel" yazıyorsa Intel'dir.
+
+Daha eski bir jamovi (2.6 ve öncesi) kullanıyorsanız önce jamovi'yi
+www.jamovi.org adresinden güncelleyin.
+
+
+2) Kurulum
+----------
+
+  1. jamovi'yi açın.
+  2. Sağ üstteki "Modüller" (+ simgesi) düğmesine tıklayın.
+  3. "Yüklenenleri yönet" seçeneğini seçin.
+  4. Açılan pencerede "Yan yükleme" sekmesine geçin.
+  5. Ortadaki büyük ok simgesine tıklayın ve yukarıda seçtiğiniz .jmo
+     dosyasını gösterin.
+  6. Kurulum birkaç saniye sürer. Pencereyi kapatın: "Analizler" sekmesinde
+     "Akamedika" menüsü görünür.
+
+jamovi İngilizce kullanılıyorsa adlar: Modules > Manage installed > Sideload.
+
+
+3) Güncelleme ve kaldırma
+-------------------------
+
+Yeni bir sürüm geldiğinde aynı adımlarla yeni dosyayı yükleyin; eski sürümün
+yerini alır.
+
+Kaldırmak için: Modüller > Yüklenenleri yönet > "Yüklenmiş" sekmesi >
+Akamedika > Kaldır.
+
+
+4) Sık karşılaşılan durumlar
+----------------------------
+
+- "Eksik veya uyumsuz modül" uyarısı ya da menüde soluk görünen analizler:
+  jamovi sürümünüze veya bilgisayarınıza uymayan dosya seçilmiştir.
+  Önce modülü kaldırın, sonra 1. bölümdeki tablodan doğru dosyayı kurun.
+
+- Sonuç tabloları İngilizce çıkıyorsa: jamovi'nin dilini Türkçe yapın
+  (sağ üstteki üç nokta > Seçenekler > Dil), ya da analiz panelinin en altındaki
+  "Sonuç dili / Results language" seçeneğini kullanın.
+
+- Menü görünmüyorsa jamovi'yi kapatıp yeniden açın.
+
+
+Hazırlayan: Haldun Akoğlu · Akamedika — www.akamedika.com

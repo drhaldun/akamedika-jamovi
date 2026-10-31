@@ -1,0 +1,115 @@
+---
+name: riskhesap
+title: "Risk Calculator (2×2)"
+menuGroup: Akamedika
+menuSubgroup: "Relationship, Agreement and Risk"
+menuTitle: "Risk Manual Calculator (2×2)"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Risk measures for an exposure (or treatment) and a dichotomous outcome: risks, absolute risk reduction/increase, relative risk, relative risk reduction, odds ratio and the number needed to treat or harm (NNT/NNH) with confidence intervals, chi-square and Fisher tests, a forest plot and an interpretation following the Akamedika course.
+
+options:
+    - name: data
+      type: Data
+
+    - name: a
+      title: Exposed, event (a)
+      type: Integer
+      default: 30
+      min: 0
+
+    - name: b
+      title: Exposed, no event (b)
+      type: Integer
+      default: 160
+      min: 0
+
+    - name: c
+      title: Unexposed, event (c)
+      type: Integer
+      default: 2
+      min: 0
+
+    - name: d
+      title: Unexposed, no event (d)
+      type: Integer
+      default: 198
+      min: 0
+
+    - name: design
+      title: Study design
+      type: List
+      options:
+        - name: cohort
+          title: Cohort / randomised trial (RR)
+        - name: casecontrol
+          title: Case-control (OR)
+      default: cohort
+
+    - name: eventType
+      title: The event is
+      type: List
+      options:
+        - name: harmful
+          title: Harmful (e.g. death, complication)
+        - name: beneficial
+          title: Beneficial (e.g. recovery)
+      default: harmful
+
+    - name: rdMethod
+      title: CI of the risk difference
+      type: List
+      options:
+        - name: newcombe
+          title: Newcombe (score)
+        - name: wald
+          title: Wald
+      default: newcombe
+
+    - name: ciWidth
+      title: Confidence level
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: rowPct
+      title: Row percentages
+      type: Bool
+      default: true
+
+    - name: colPct
+      title: Column percentages
+      type: Bool
+      default: true
+
+    - name: showTests
+      title: Chi-square and Fisher tests
+      type: Bool
+      default: true
+
+    - name: showPlot
+      title: Forest plot
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

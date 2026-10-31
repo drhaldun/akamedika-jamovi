@@ -1,0 +1,661 @@
+title: Descriptives
+name: tanimlayici
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Variables
+        children:
+          - type: VariablesListBox
+            name: vars
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Grouping variable (optional)
+        children:
+          - type: VariablesListBox
+            name: group
+            maxItemCount: 1
+            height: small
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Strata (optional)
+        children:
+          - type: VariablesListBox
+            name: strata
+            maxItemCount: 1
+            height: small
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Always median (IQR) + rank test
+        children:
+          - type: VariablesListBox
+            name: forceNonpar
+            height: small
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Always Fisher's exact test
+        children:
+          - type: VariablesListBox
+            name: forceExact
+            height: small
+            isTarget: true
+  - type: CollapseBox
+    label: Table 1
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        cell:
+          column: 0
+          row: 0
+        children:
+          - type: CheckBox
+            name: showTable1
+      - type: LayoutBox
+        stretchFactor: 5
+        margin: large
+        cell:
+          column: 0
+          row: 1
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Study design
+            children:
+              - type: ComboBox
+                name: design
+                label: ''
+                enable: (showTable1)
+          - type: Label
+            label: Continuous variables
+            children:
+              - type: ComboBox
+                name: contFormat
+                label: ''
+                enable: (showTable1)
+              - type: ComboBox
+                name: meanFormat
+                enable: (showTable1)
+              - type: ComboBox
+                name: medFormat
+                enable: (showTable1)
+          - type: Label
+            label: Ordinal variables
+            children:
+              - type: ComboBox
+                name: ordFormat
+                label: ''
+                enable: (showTable1)
+          - type: Label
+            label: Categorical variables
+            children:
+              - type: ComboBox
+                name: pctType
+                enable: (showTable1)
+              - type: CheckBox
+                name: binaryOneRow
+                enable: (showTable1)
+          - type: Label
+            label: Decimals
+            children:
+              - type: CheckBox
+                name: autoDecimals
+              - type: TextBox
+                name: decimals
+                format: number
+                enable: (!autoDecimals)
+      - type: LayoutBox
+        stretchFactor: 4
+        margin: large
+        cell:
+          column: 1
+          row: 1
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Columns
+            style: list-inline
+            children:
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: showN
+                    enable: (showTable1)
+                  - type: CheckBox
+                    name: showTotal
+                    enable: (showTable1 && group)
+                  - type: CheckBox
+                    name: showP
+                    enable: (showTable1 && group)
+                  - type: CheckBox
+                    name: showQ
+                    enable: (showTable1 && group && showP)
+                  - type: CheckBox
+                    name: showStat
+                    enable: (showTable1 && group && showP)
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: showSMD
+                    enable: (showTable1 && group)
+                  - type: CheckBox
+                    name: showDiff
+                    enable: (showTable1 && group)
+                  - type: CheckBox
+                    name: showOR
+                    enable: (showTable1 && group)
+                  - type: CheckBox
+                    name: showTrend
+                    enable: (showTable1 && group)
+          - type: Label
+            label: Rows
+            children:
+              - type: CheckBox
+                name: showMissing
+                enable: (showTable1)
+              - type: CheckBox
+                name: useLabels
+                enable: (showTable1)
+          - type: Label
+            label: Order
+            children:
+              - type: ComboBox
+                name: groupOrder
+                label: Groups
+                enable: (group)
+              - type: ComboBox
+                name: catOrder
+                label: Categories
+          - type: Label
+            label: Export
+            children:
+              - type: CheckBox
+                name: table1Html
+                enable: (showTable1)
+  - type: CollapseBox
+    label: 'Numerical Variables: Detailed Descriptives'
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        cell:
+          column: 0
+          row: 0
+        children:
+          - type: CheckBox
+            name: showDetail
+      - type: LayoutBox
+        stretchFactor: 5
+        margin: large
+        cell:
+          column: 0
+          row: 1
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Sample size
+            children:
+              - type: LayoutBox
+                stretchFactor: 1
+                style: inline
+                children:
+                  - type: CheckBox
+                    name: detN
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detMissing
+                    enable: (showDetail)
+          - type: Label
+            label: Percentile values
+            children:
+              - type: ComboBox
+                name: pcMethod
+                label: ''
+              - type: CheckBox
+                name: detQuart
+                enable: (showDetail)
+              - type: CheckBox
+                name: detQCI
+                enable: (showDetail)
+              - type: LayoutBox
+                children:
+                  - type: CheckBox
+                    name: detPcEq
+                    style: inline
+                    verticalAlignment: center
+                    enable: (showDetail)
+                    children:
+                      - type: TextBox
+                        name: pcNEqGr
+                        label: ''
+                        suffix: equal groups
+                        format: number
+                        enable: (showDetail && detPcEq)
+              - type: LayoutBox
+                children:
+                  - type: CheckBox
+                    name: detPc
+                    style: inline
+                    verticalAlignment: center
+                    enable: (showDetail)
+                    children:
+                      - type: TextBox
+                        name: pcValues
+                        label: ''
+                        format: string
+                        width: large
+                        enable: (showDetail && detPc)
+      - type: LayoutBox
+        stretchFactor: 4
+        margin: large
+        cell:
+          column: 1
+          row: 1
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Central tendency
+            style: list-inline
+            children:
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: detMean
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detMedian
+                    enable: (showDetail)
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: detMode
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detSum
+                    enable: (showDetail)
+          - type: LayoutBox
+            children:
+              - type: CheckBox
+                name: detGeo
+                enable: (showDetail)
+              - type: CheckBox
+                name: detHarm
+                enable: (showDetail)
+              - type: CheckBox
+                name: detMest
+                enable: (showDetail)
+              - type: CheckBox
+                name: detTrim
+                style: inline
+                verticalAlignment: center
+                enable: (showDetail)
+                children:
+                  - type: TextBox
+                    name: trimPct
+                    label: ''
+                    suffix: '%'
+                    format: number
+                    enable: (showDetail)
+              - type: CheckBox
+                name: detWins
+                enable: (showDetail)
+      - type: LayoutBox
+        stretchFactor: 5
+        margin: large
+        cell:
+          column: 0
+          row: 2
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Dispersion
+            style: list-inline
+            children:
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: detSD
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detVar
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detRange
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detCV
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detSS
+                    enable: (showDetail)
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: detMinMax
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detIQR
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detMAD
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detRobSD
+                    enable: (showDetail)
+          - type: Label
+            label: Mean and median dispersion
+            children:
+              - type: LayoutBox
+                margin: normal
+                children:
+                  - type: CheckBox
+                    name: detSE
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detCI
+                    style: inline
+                    verticalAlignment: center
+                    enable: (showDetail)
+                    children:
+                      - type: TextBox
+                        name: ciWidth
+                        label: ''
+                        suffix: '%'
+                        format: number
+                        enable: (detCI || detMedCI || detSDCI || detQCI)
+                  - type: CheckBox
+                    name: detMedCI
+                    enable: (showDetail)
+                  - type: CheckBox
+                    name: detSDCI
+                    enable: (showDetail)
+          - type: Label
+            label: Tests
+            children:
+              - type: LayoutBox
+                children:
+                  - type: CheckBox
+                    name: detOneT
+                    style: inline
+                    verticalAlignment: center
+                    enable: (showDetail)
+                    children:
+                      - type: TextBox
+                        name: refValue
+                        label: ''
+                        format: number
+                        enable: (showDetail && detOneT)
+              - type: CheckBox
+                name: showHomog
+                enable: (group)
+      - type: LayoutBox
+        stretchFactor: 4
+        margin: large
+        cell:
+          column: 1
+          row: 2
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Distribution
+            children:
+              - type: CheckBox
+                name: detSkew
+                enable: (showDetail)
+              - type: CheckBox
+                name: detKurt
+                enable: (showDetail)
+              - type: CheckBox
+                name: detZeros
+                enable: (showDetail)
+              - type: CheckBox
+                name: detExt
+                enable: (showDetail)
+          - type: Label
+            label: Normality
+            children:
+              - type: CheckBox
+                name: detSW
+                enable: (showDetail)
+              - type: CheckBox
+                name: detKS
+                enable: (showDetail)
+              - type: CheckBox
+                name: detAD
+                enable: (showDetail)
+              - type: CheckBox
+                name: detDA
+                enable: (showDetail)
+              - type: CheckBox
+                name: detSF
+                enable: (showDetail)
+              - type: CheckBox
+                name: detCvM
+                enable: (showDetail)
+              - type: CheckBox
+                name: detJB
+                enable: (showDetail)
+              - type: CheckBox
+                name: detNormal
+                enable: (showDetail)
+          - type: Label
+            label: Table 1
+            children:
+              - type: CheckBox
+                name: detSummary
+                enable: (showDetail)
+  - type: CollapseBox
+    label: 'Categorical Variables: Frequencies Table'
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showFreq
+          - type: CheckBox
+            name: freqCum
+            enable: (showFreq)
+          - type: CheckBox
+            name: freqTotal
+            enable: (showFreq)
+          - type: CheckBox
+            name: freqCI
+            enable: (showFreq)
+  - type: CollapseBox
+    label: Extreme Values
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        stretchFactor: 5
+        margin: large
+        cell:
+          column: 0
+          row: 0
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Tables
+            children:
+              - type: CheckBox
+                name: showOutliers
+              - type: LayoutBox
+                children:
+                  - type: CheckBox
+                    name: showExtremeN
+                    style: inline
+                    verticalAlignment: center
+                    children:
+                      - type: TextBox
+                        name: extremeN
+                        label: ''
+                        suffix: values
+                        format: number
+                        enable: (showExtremeN)
+      - type: LayoutBox
+        stretchFactor: 4
+        margin: large
+        cell:
+          column: 1
+          row: 0
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Save to data
+            children:
+              - type: Output
+                name: zOut
+              - type: Output
+                name: flagOut
+  - type: CollapseBox
+    label: Plots
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        stretchFactor: 5
+        margin: large
+        cell:
+          column: 0
+          row: 0
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Histograms
+            children:
+              - type: CheckBox
+                name: plotHist
+              - type: CheckBox
+                name: plotDens
+              - type: CheckBox
+                name: plotNorm
+              - type: TextBox
+                name: plotBins
+                format: number
+                suffix: (0 = auto)
+                enable: (plotHist || plotDens || plotNorm)
+          - type: Label
+            label: Normality plots
+            children:
+              - type: CheckBox
+                name: plotQQ
+              - type: CheckBox
+                name: plotDQQ
+              - type: CheckBox
+                name: plotPP
+              - type: CheckBox
+                name: plotECDF
+              - type: CheckBox
+                name: plotStem
+          - type: Label
+            label: Categorical variables
+            children:
+              - type: CheckBox
+                name: plotBar
+                children:
+                  - type: ComboBox
+                    name: plotBarType
+                    enable: (plotBar)
+                  - type: CheckBox
+                    name: plotBarCounts
+                    enable: (plotBar)
+              - type: CheckBox
+                name: plotPie
+              - type: CheckBox
+                name: plotPareto
+      - type: LayoutBox
+        stretchFactor: 4
+        margin: large
+        cell:
+          column: 1
+          row: 0
+        fitToGrid: true
+        children:
+          - type: Label
+            label: Box plots
+            children:
+              - type: CheckBox
+                name: plotBox
+                children:
+                  - type: CheckBox
+                    name: plotBoxLabel
+                    enable: (plotBox)
+              - type: CheckBox
+                name: plotViolin
+              - type: CheckBox
+                name: plotDot
+                children:
+                  - type: ComboBox
+                    name: plotDotType
+                    enable: (plotDot)
+              - type: CheckBox
+                name: plotBoxMean
+                enable: (plotBox || plotViolin || plotDot)
+          - type: Label
+            label: Group means
+            children:
+              - type: CheckBox
+                name: plotErr
+                children:
+                  - type: ComboBox
+                    name: plotErrType
+                    enable: (plotErr)
+              - type: CheckBox
+                name: plotSL
+                enable: (group)
+              - type: CheckBox
+                name: plotLog
+                enable: (plotBox || plotViolin || plotDot || plotErr)
+  - type: CollapseBox
+    label: Decision rules
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: largeN
+            format: number
+          - type: TextBox
+            name: swAlpha
+            format: number
+          - type: ComboBox
+            name: outlierMethod
+  - type: LayoutBox
+    style: inline
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 0
+        children:
+          - type: CheckBox
+            name: showReport
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 1
+          row: 0
+        children:
+          - type: ComboBox
+            name: lang

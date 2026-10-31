@@ -1,0 +1,210 @@
+---
+name: roc
+title: ROC Analysis
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: groupDiff
+      title: Group comparison
+      type: Table
+      rows: 0
+      visible: (groupDiff)
+      columns:
+        - name: test
+          title: ''
+          type: text
+        - name: medPos
+          title: Disease present
+          type: text
+          superTitle: Median (IQR)
+        - name: medNeg
+          title: Disease absent
+          type: text
+          superTitle: Median (IQR)
+        - name: u
+          title: U
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: aucTable
+      title: Area under the ROC curve
+      type: Table
+      rows: 0
+      columns:
+        - name: test
+          title: ''
+          type: text
+        - name: auc
+          title: AUC
+          type: number
+        - name: se
+          title: SE
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: npos
+          title: n (+)
+          type: integer
+        - name: nneg
+          title: n (−)
+          type: integer
+
+    - name: cutoff
+      title: Optimal cut-off
+      type: Table
+      rows: 0
+      columns:
+        - name: test
+          title: ''
+          type: text
+        - name: crit
+          title: Cut-off
+          type: text
+        - name: sens
+          title: Sensitivity
+          type: number
+        - name: spec
+          title: Specificity
+          type: number
+        - name: ppv
+          title: PPV
+          type: number
+        - name: npv
+          title: NPV
+          type: number
+        - name: lrp
+          title: LR+
+          type: number
+        - name: lrn
+          title: LR−
+          type: number
+        - name: youden
+          title: J
+          type: number
+
+    - name: detailTables
+      title: Diagnostic accuracy at the cut-off
+      type: Array
+      items: (tests)
+      visible: (details)
+      template:
+          title: $key
+          type: Table
+          rows: 0
+          columns:
+            - name: measure
+              title: ''
+              type: text
+            - name: value
+              title: Value
+              type: number
+            - name: lower
+              title: Lower
+              type: number
+              superTitle: Confidence interval
+            - name: upper
+              title: Upper
+              type: number
+              superTitle: Confidence interval
+
+    - name: coordTables
+      title: Cut-off values
+      type: Array
+      items: (tests)
+      visible: (coords)
+      template:
+          title: $key
+          type: Table
+          rows: 0
+          columns:
+            - name: crit
+              title: Cut-off
+              type: text
+            - name: sens
+              title: Sensitivity
+              type: number
+            - name: spec
+              title: Specificity
+              type: number
+            - name: youden
+              title: J
+              type: number
+            - name: lrp
+              title: LR+
+              type: number
+            - name: lrn
+              title: LR−
+              type: number
+
+    - name: delong
+      title: Comparison of AUCs (DeLong)
+      type: Table
+      rows: 0
+      visible: false
+      columns:
+        - name: t1
+          title: ''
+          type: text
+        - name: vs
+          title: ''
+          type: text
+        - name: t2
+          title: ''
+          type: text
+        - name: diff
+          title: AUC difference
+          type: number
+        - name: se
+          title: SE
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+        - name: z
+          title: z
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: report
+      title: Reporting suggestion
+      type: Html
+      visible: (showReport)
+
+    - name: rocPlot
+      title: ROC curve
+      type: Image
+      width: 520
+      height: 480
+      renderFun: .rocPlot
+      visible: (plot)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

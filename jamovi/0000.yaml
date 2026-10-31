@@ -1,0 +1,215 @@
+---
+title: Akamedika Medical Statistics
+name: akamedika
+version: 0.4.39
+jms: '1.0'
+authors:
+  - Haldun Akoğlu
+  - Akamedika
+maintainer: Haldun Akoğlu <haldunakoglu@akamedika.com>
+date: '2026-11-01'
+type: R
+description: >-
+  Medical statistics toolkit prepared for Akamedika courses: descriptives and
+  Table 1, sample size, test selection and analysis following the Akamedika
+  decision rules for numeric and categorical outcomes, correlation, risk
+  measures (RR, OR, NNT/NNH), agreement (kappa, ICC, Bland-Altman), diagnostic
+  accuracy and ROC analyses, with reporting suggestions. Turkish and English.
+analyses:
+  - title: Dataset Analysis
+    name: veriseti
+    ns: akamedika
+    category: analyses
+    menuGroup: Akamedika
+    menuTitle: Dataset Analysis
+    description: >-
+      Overview of the dataset before the analysis. For every variable: the type
+      stored in jamovi and a suggested type, label, n and missing values (with
+      MCAR / MAR checks), distinct values with the categories and their counts,
+      and warnings about data quality. All tables are produced automatically; an
+      optional split variable shows the counts and the missing values by group.
+  - title: Descriptives
+    name: tanimlayici
+    ns: akamedika
+    menuGroup: Akamedika
+    menuTitle: Descriptives
+    category: analyses
+    description: >-
+      Bulk descriptive statistics for many variables at once and a
+      publication-ready "Table 1". Continuous variables are summarised as mean
+      (SD) or median (IQR) according to their distribution, categorical
+      variables as n (%). With a grouping variable, the appropriate test is
+      chosen for every variable and its p value is reported.
+  - title: Sample Size
+    name: orneklem
+    ns: akamedika
+    menuGroup: Akamedika
+    menuTitle: Sample Size
+    category: analyses
+    description: >-
+      Sample size calculations for the most common clinical study designs:
+      comparison of means and proportions, ANOVA, chi-square, correlation,
+      descriptive (precision) studies, diagnostic accuracy, ROC curves and
+      survival. No data are needed.
+  - title: Test Selection Wizard
+    name: testsihirbaz
+    ns: akamedika
+    menuGroup: Akamedika
+    menuTitle: Test Selection Wizard
+    category: analyses
+    description: >-
+      Answer the questions about your study and data; the wizard follows the
+      Akamedika flowcharts and shows which statistical test to use and where to
+      find it in jamovi. No data are needed.
+  - title: 'Numeric Outcome: Independent Groups'
+    name: sayisalbagimsiz
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Comparison of Numerical Outcome
+    menuTitle: Independent Groups
+    category: analyses
+    description: >-
+      Compares a numeric outcome between independent groups (different cases).
+      Checks normality, sample size and extreme values, selects the test
+      following the Akamedika decision rules, runs it with post-hoc comparisons,
+      plots and reports it.
+  - title: 'Numeric Outcome: Dependent Groups'
+    name: sayisalbagimli
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Comparison of Numerical Outcome
+    menuTitle: Dependent Groups (repeated measures)
+    category: analyses
+    description: >-
+      Compares two or more numeric measurements taken on the same cases
+      (before-after, follow-up). Checks normality, sample size and extreme
+      values, selects the test following the Akamedika decision rules, runs it
+      with post-hoc comparisons, plots and reports it.
+  - title: 'Categorical Outcome: Independent Groups'
+    name: kategorikbagimsiz
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Comparison of Categorical Outcome
+    menuTitle: Independent Groups
+    category: analyses
+    description: >-
+      Compares a categorical (nominal or ordinal) outcome between independent
+      groups. Builds the contingency table, checks expected counts, selects
+      chi-square, Fisher or Fisher-Freeman-Halton (rank-based tests for ordinal
+      outcomes), runs post-hoc comparisons, plots and reports it.
+  - title: 'Categorical Outcome: Dependent Groups'
+    name: kategorikbagimli
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Comparison of Categorical Outcome
+    menuTitle: Dependent Groups (repeated measures)
+    category: analyses
+    description: >-
+      Compares a categorical (nominal or ordinal) outcome measured two or more
+      times on the same cases. Selects McNemar, McNemar-Bowker or Cochran Q
+      (rank-based tests for ordinal outcomes), runs post-hoc comparisons, plots
+      and reports it.
+  - title: Relationship / Correlation
+    name: iliski
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Relationship, Agreement and Risk
+    menuTitle: Correlation
+    category: analyses
+    description: >-
+      Examines the relationship between two variables. Chooses Pearson,
+      Spearman, Kendall tau-b, point-biserial, phi or Cramér V from the variable
+      types, distribution and ties, runs it and suggests how to report it.
+  - title: 'Categorical Agreement: Kappa'
+    name: uyumkategorik
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Relationship, Agreement and Risk
+    menuTitle: Kappa (categorical)
+    category: analyses
+    description: >-
+      Agreement between two or more raters (or methods) on a categorical scale:
+      Cohen's kappa (weighted for ordinal categories) with confidence intervals,
+      PABAK and observed agreement for two raters; Fleiss' kappa with a
+      bootstrap confidence interval, Light's kappa, pairwise and category-wise
+      kappas for three or more raters; Landis & Koch interpretation and an
+      agreement plot.
+  - title: 'Numeric Agreement: ICC and Bland-Altman'
+    name: uyumsayisal
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Relationship, Agreement and Risk
+    menuTitle: ICC and Bland-Altman (numeric)
+    category: analyses
+    description: >-
+      Agreement between raters or measurement methods on a numeric scale: all
+      six intraclass correlation coefficients with confidence intervals and Koo
+      & Li interpretation, and the Bland-Altman analysis with bias, limits of
+      agreement and their confidence intervals, proportional bias, normality of
+      the differences, a clinical acceptance limit and the Bland-Altman plot.
+  - title: 'Risk Measures: RR, OR, NNT'
+    name: risk
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Relationship, Agreement and Risk
+    menuTitle: 'Risk Measures: RR, OR, NNT'
+    category: analyses
+    description: >-
+      Risk measures for an exposure (or treatment) and a dichotomous outcome:
+      risks, absolute risk reduction/increase, relative risk, relative risk
+      reduction, odds ratio and the number needed to treat or harm (NNT/NNH)
+      with confidence intervals, chi-square and Fisher tests, a forest plot and
+      an interpretation following the Akamedika course.
+  - title: Risk Calculator (2×2)
+    name: riskhesap
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Relationship, Agreement and Risk
+    menuTitle: Risk Manual Calculator (2×2)
+    category: analyses
+    description: >-
+      Risk measures for an exposure (or treatment) and a dichotomous outcome:
+      risks, absolute risk reduction/increase, relative risk, relative risk
+      reduction, odds ratio and the number needed to treat or harm (NNT/NNH)
+      with confidence intervals, chi-square and Fisher tests, a forest plot and
+      an interpretation following the Akamedika course.
+  - title: Diagnostic Test (2×2)
+    name: tanisal
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Diagnostic Tests
+    menuTitle: Diagnostic Test (2×2)
+    category: analyses
+    description: >-
+      Diagnostic accuracy of a dichotomous index test against a reference
+      standard: sensitivity, specificity, predictive values, likelihood ratios,
+      accuracy, diagnostic odds ratio and Youden index with confidence
+      intervals, post-test probabilities and a Fagan nomogram.
+  - title: ROC Analysis
+    name: roc
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Diagnostic Tests
+    menuTitle: ROC Analysis
+    category: analyses
+    description: >-
+      ROC analysis of one or more continuous index tests against a dichotomous
+      reference standard: area under the curve with DeLong confidence intervals,
+      optimal cut-off (Youden and others), full diagnostic accuracy at the
+      cut-off and DeLong comparison of tests.
+  - title: Diagnostic Test Calculator (2×2)
+    name: tanisalhesap
+    ns: akamedika
+    menuGroup: Akamedika
+    menuSubgroup: Diagnostic Tests
+    menuTitle: Manual Calculator (2×2)
+    category: analyses
+    description: >-
+      Diagnostic accuracy of a dichotomous index test against a reference
+      standard: sensitivity, specificity, predictive values, likelihood ratios,
+      accuracy, diagnostic odds ratio and Youden index with confidence
+      intervals, post-test probabilities and a Fagan nomogram.
+usesNative: true
+minApp: 2.6.0
+
+...

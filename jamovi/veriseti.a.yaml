@@ -1,0 +1,92 @@
+---
+name: veriseti
+title: Dataset Analysis
+menuGroup: Akamedika
+menuTitle: Dataset Analysis
+version: '0.4.5'
+jas: '1.2'
+
+description:
+    main: >-
+        Overview of the dataset before the analysis. For every variable: the
+        type stored in jamovi and a suggested type, label, n and missing
+        values (with MCAR / MAR checks), distinct values with the categories
+        and their counts, and warnings about data quality. All tables are
+        produced automatically; an optional split variable shows the counts
+        and the missing values by group.
+
+options:
+    - name: data
+      type: Data
+
+    - name: vars
+      title: Variables
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+        - nominal
+        - ordinal
+        - id
+      permitted:
+        - numeric
+        - factor
+        - id
+
+    - name: split
+      title: Split by (optional)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+      description:
+          R: >
+            categorical variable; the summary, the missing values and the
+            category counts are also given for each of its groups
+
+    - name: maxValues
+      title: List values up to
+      type: Integer
+      default: 10
+      min: 2
+      max: 50
+      description:
+          R: the categories are listed for variables with at most this many distinct values
+
+    - name: freqOrder
+      title: Category order
+      type: List
+      options:
+        - name: data
+          title: As in the data
+        - name: reverse
+          title: Reversed
+        - name: freq
+          title: By frequency (largest first)
+      default: data
+
+    - name: missAnalysis
+      title: Missing value analysis
+      type: Bool
+      default: false
+      description:
+          R: >
+            missing values per variable (with the variables related to
+            missingness), Little's MCAR test, missing-data patterns and the
+            missing-data map
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

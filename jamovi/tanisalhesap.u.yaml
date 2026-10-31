@@ -1,0 +1,80 @@
+title: Diagnostic Test Calculator (2×2)
+name: tanisalhesap
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Reference standard positive (disease present)
+        children:
+          - type: TextBox
+            name: tp
+            format: number
+          - type: TextBox
+            name: fn
+            format: number
+      - type: Label
+        label: Reference standard negative (disease absent)
+        children:
+          - type: TextBox
+            name: fp
+            format: number
+          - type: TextBox
+            name: tn
+            format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: 2×2 table
+        children:
+          - type: CheckBox
+            name: rowPct
+          - type: CheckBox
+            name: colPct
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Post-test probability
+        children:
+          - type: ComboBox
+            name: pretestMode
+          - type: TextBox
+            name: pretest
+            format: number
+            enable: (pretestMode:custom)
+          - type: CheckBox
+            name: fagan
+          - type: CheckBox
+            name: showReport
+  - type: CollapseBox
+    label: Statistics
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: ciMethod
+          - type: TextBox
+            name: ciWidth
+            format: number
+            suffix: '%'
+          - type: ComboBox
+            name: prevMode
+          - type: TextBox
+            name: prevalence
+            format: number
+            enable: (prevMode:custom)
+          - type: CheckBox
+            name: percent
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: lang

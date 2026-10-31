@@ -1,0 +1,198 @@
+---
+name: veriseti
+title: Dataset Analysis
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: summary
+      title: Dataset summary
+      type: Table
+      rows: 0
+      columns:
+        - name: item
+          title: ''
+          type: text
+        - name: value
+          title: ''
+          type: text
+
+    - name: report
+      title: Reporting suggestion
+      type: Html
+
+    - name: types
+      title: Variable types
+      type: Table
+      rows: 0
+      columns:
+        - name: group
+          title: Type
+          type: text
+          combineBelow: true
+        - name: var
+          title: Variable
+          type: text
+        - name: label
+          title: Label
+          type: text
+        - name: suggested
+          title: Suggested type
+          type: text
+
+    - name: missing
+      title: Missing values
+      type: Table
+      rows: 0
+      visible: (missAnalysis)
+      columns:
+        - name: var
+          title: Variables
+          type: text
+        - name: k
+          title: Number
+          type: integer
+        - name: n
+          title: 'n'
+          type: integer
+        - name: miss
+          title: Missing
+          type: integer
+        - name: missPct
+          title: Missing %
+          type: text
+        - name: design
+          title: Missing by design (not applicable)
+          type: text
+        - name: related
+          title: Related to (q < 0.05)
+          type: text
+
+    - name: little
+      title: Little's MCAR test
+      type: Table
+      rows: 0
+      visible: (missAnalysis)
+      columns:
+        - name: chi2
+          title: χ²
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: patterns
+          title: Missing patterns
+          type: integer
+        - name: interp
+          title: Interpretation
+          type: text
+
+    - name: patterns
+      title: Missing data patterns
+      type: Table
+      rows: 0
+      visible: (missAnalysis)
+      columns:
+        - name: pattern
+          title: Missing variables
+          type: text
+        - name: nmiss
+          title: Number missing
+          type: integer
+        - name: n
+          title: Cases
+          type: integer
+        - name: pct
+          title: '%'
+          type: text
+
+    - name: missPlot
+      title: Missing data map
+      type: Image
+      width: 650
+      height: 420
+      renderFun: .missPlot
+      visible: (missAnalysis)
+
+    - name: values
+      title: Values and labels
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: Variable
+          type: text
+        - name: distinct
+          title: Distinct values
+          type: integer
+        - name: n
+          title: 'n'
+          type: integer
+        - name: miss
+          title: Missing
+          type: integer
+        - name: sparse
+          title: Categories n < 5
+          type: integer
+        - name: cat
+          title: 'Value : label | n (%)'
+          type: text
+
+    - name: warnings
+      title: Warnings
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: Variable
+          type: text
+          combineBelow: true
+        - name: notes
+          title: Warnings
+          type: text
+
+    - name: text
+      title: Text and ID variables
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: Variable
+          type: text
+        - name: type
+          title: Type
+          type: text
+        - name: n
+          title: 'n'
+          type: integer
+        - name: distinct
+          title: Distinct values
+          type: integer
+        - name: unique
+          title: All unique?
+          type: text
+        - name: dup
+          title: Repeated values
+          type: integer
+        - name: top
+          title: Most frequent value
+          type: text
+        - name: len
+          title: Length (min–max)
+          type: text
+        - name: numlike
+          title: Numeric-looking
+          type: text
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

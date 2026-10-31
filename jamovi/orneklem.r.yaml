@@ -1,0 +1,49 @@
+---
+name: orneklem
+title: Sample Size
+jrs: '1.1'
+
+items:
+    - name: inputs
+      title: Assumptions
+      type: Table
+      rows: 0
+      columns:
+        - name: param
+          title: Parameter
+          type: text
+        - name: value
+          title: Value
+          type: text
+
+    - name: result
+      title: Required sample size
+      type: Table
+      rows: 0
+      columns:
+        - name: label
+          title: ''
+          type: text
+        - name: n
+          title: Calculated
+          type: integer
+        - name: nAdj
+          title: Including dropout
+          type: integer
+
+    - name: report
+      title: Reporting suggestion
+      type: Html
+
+    - name: plot
+      title: Power curve
+      type: Image
+      width: 560
+      height: 380
+      renderFun: .plot
+      visible: (showPlot)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

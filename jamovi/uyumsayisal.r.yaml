@@ -1,0 +1,93 @@
+---
+name: uyumsayisal
+title: "Numeric Agreement: ICC and Bland-Altman"
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: iccTable
+      title: Intraclass correlation coefficients
+      type: Table
+      rows: 0
+      visible: (showICC)
+      columns:
+        - name: model
+          title: Model
+          type: text
+        - name: form
+          title: ''
+          type: text
+        - name: icc
+          title: ICC
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+        - name: F
+          title: F
+          type: number
+        - name: df1
+          title: df1
+          type: integer
+        - name: df2
+          title: df2
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: interp
+          title: Interpretation
+          type: text
+
+    - name: baTable
+      title: Bland-Altman
+      type: Table
+      rows: 0
+      visible: (showBA)
+      columns:
+        - name: stat
+          title: ''
+          type: text
+        - name: value
+          title: Value
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: report
+      title: Reporting suggestion
+      type: Html
+      visible: (showReport)
+
+    - name: baPlot
+      title: Bland-Altman plot
+      type: Image
+      width: 560
+      height: 420
+      renderFun: .baPlot
+      visible: (showBA && baPlot)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

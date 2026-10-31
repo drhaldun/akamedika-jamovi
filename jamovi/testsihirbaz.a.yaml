@@ -1,0 +1,156 @@
+---
+name: testsihirbaz
+title: Test Selection Wizard
+menuGroup: Akamedika
+menuTitle: Test Selection Wizard
+version: '0.3.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Answer the questions about your study and data; the wizard follows the
+        Akamedika flowcharts and shows which statistical test to use and where
+        to find it in jamovi. No data are needed.
+
+options:
+    - name: data
+      type: Data
+
+    - name: aim
+      title: Aim
+      type: List
+      options:
+        - name: compare
+          title: Compare groups
+        - name: relate
+          title: Relationship between two variables
+      default: compare
+
+    - name: level
+      title: Outcome (variable to be compared)
+      type: List
+      options:
+        - name: continuous
+          title: Continuous (numeric)
+        - name: ordinal
+          title: Ordinal
+        - name: nominal
+          title: Nominal (categorical)
+      default: continuous
+
+    - name: groups
+      title: Number of groups / measurements
+      type: List
+      options:
+        - name: two
+          title: '2'
+        - name: multi
+          title: 3 or more
+      default: two
+
+    - name: design
+      title: Groups are
+      type: List
+      options:
+        - name: independent
+          title: Independent (different cases)
+        - name: paired
+          title: Dependent (same cases, repeated)
+      default: independent
+
+    - name: normal
+      title: Normally distributed (Shapiro-Wilk p > 0.05 in every group)
+      type: Bool
+      default: true
+
+    - name: large
+      title: Every group has at least 30 cases
+      type: Bool
+      default: false
+
+    - name: extremes
+      title: Extreme values present (3×IQR or modified Z > 3.5)
+      type: Bool
+      default: false
+
+
+    - name: lowExpected
+      title: Expected counts too low (2×2 any < 5; larger > 20% < 5)
+      type: Bool
+      default: false
+
+    - name: table2x2
+      title: The table is 2×2
+      type: Bool
+      default: true
+
+    - name: binary
+      title: The outcome is dichotomous (e.g. yes/no)
+      type: Bool
+      default: true
+
+    - name: type1
+      title: Variable 1
+      type: List
+      options:
+        - name: continuous
+          title: Continuous
+        - name: ordinal
+          title: Ordinal
+        - name: binary
+          title: Dichotomous
+        - name: nominal
+          title: Nominal (more than 2 categories)
+      default: continuous
+
+    - name: type2
+      title: Variable 2
+      type: List
+      options:
+        - name: continuous
+          title: Continuous
+        - name: ordinal
+          title: Ordinal
+        - name: binary
+          title: Dichotomous
+        - name: nominal
+          title: Nominal (more than 2 categories)
+      default: continuous
+
+    - name: normal1
+      title: Variable 1 is normally distributed
+      type: Bool
+      default: true
+
+    - name: normal2
+      title: Variable 2 is normally distributed
+      type: Bool
+      default: true
+
+    - name: ties
+      title: Ordinal data contain ties (repeated values)
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+
+    - name: multiNonpar
+      title: 3+ groups, non-parametric
+      type: List
+      options:
+        - name: kw
+          title: Kruskal-Wallis + Dunn
+        - name: robust
+          title: Robust ANOVA (trimmed means)
+      default: kw
+...

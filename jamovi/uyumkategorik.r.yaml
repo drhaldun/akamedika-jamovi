@@ -1,0 +1,125 @@
+---
+name: uyumkategorik
+title: "Categorical Agreement: Kappa"
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: agreeTable
+      title: Agreement table
+      type: Table
+      rows: 0
+      visible: (showTable)
+      columns:
+        - name: row
+          title: ''
+          type: text
+
+    - name: kappaTable
+      title: Agreement
+      type: Table
+      rows: 0
+      columns:
+        - name: method
+          title: ''
+          type: text
+        - name: kappa
+          title: Value
+          type: number
+        - name: se
+          title: SE
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+        - name: z
+          title: z
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: interp
+          title: Interpretation
+          type: text
+
+    - name: pairwise
+      title: Pairwise agreement (Cohen's kappa)
+      type: Table
+      rows: 0
+      visible: false
+      columns:
+        - name: r1
+          title: ''
+          type: text
+        - name: vs
+          title: ''
+          type: text
+        - name: r2
+          title: ''
+          type: text
+        - name: kappa
+          title: κ
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: interp
+          title: Interpretation
+          type: text
+
+    - name: categories
+      title: Category-wise kappa (Fleiss)
+      type: Table
+      rows: 0
+      visible: (showCategories)
+      columns:
+        - name: level
+          title: Category
+          type: text
+        - name: kappa
+          title: κ
+          type: number
+        - name: z
+          title: z
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: report
+      title: Reporting suggestion
+      type: Html
+      visible: (showReport)
+
+    - name: plot
+      title: Agreement plot
+      type: Image
+      width: 480
+      height: 420
+      renderFun: .plot
+      visible: (showPlot)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

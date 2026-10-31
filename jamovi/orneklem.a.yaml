@@ -1,0 +1,274 @@
+---
+name: orneklem
+title: Sample Size
+menuGroup: Akamedika
+menuTitle: Sample Size
+version: '0.3.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Sample size calculations for the most common clinical study designs:
+        comparison of means and proportions, ANOVA, chi-square, correlation,
+        descriptive (precision) studies, diagnostic accuracy, ROC curves and
+        survival. No data are needed.
+
+options:
+    - name: data
+      type: Data
+
+    - name: type
+      title: Study design / test
+      type: List
+      options:
+        - name: twomeans
+          title: Two independent means (t-test)
+        - name: paired
+          title: Paired means (paired t-test)
+        - name: anova
+          title: 3+ means (one-way ANOVA)
+        - name: twoprops
+          title: Two independent proportions
+        - name: chisq
+          title: Chi-square test (effect size w)
+        - name: corr
+          title: Correlation
+        - name: oneprop
+          title: Single proportion (precision)
+        - name: onemean
+          title: Single mean (precision)
+        - name: diag
+          title: Sensitivity / specificity
+        - name: auc
+          title: ROC curve (AUC)
+        - name: survival
+          title: Survival (log-rank)
+      default: twomeans
+
+    - name: alpha
+      title: Significance level (α)
+      type: Number
+      default: 0.05
+      min: 0.0001
+      max: 0.5
+
+    - name: power
+      title: Power (1 − β)
+      type: Number
+      default: 0.8
+      min: 0.5
+      max: 0.9999
+
+    - name: sides
+      title: Hypothesis
+      type: List
+      options:
+        - name: two
+          title: Two-sided
+        - name: one
+          title: One-sided
+      default: two
+
+    - name: dropout
+      title: Dropout (%)
+      type: Number
+      default: 0
+      min: 0
+      max: 90
+
+    - name: ratio
+      title: Allocation ratio (n2 / n1)
+      type: Number
+      default: 1
+      min: 0.05
+      max: 20
+
+    - name: mean1
+      title: Mean of group 1
+      type: Number
+      default: 10
+
+    - name: mean2
+      title: Mean of group 2
+      type: Number
+      default: 12
+
+    - name: sd
+      title: Common SD
+      type: Number
+      default: 4
+      min: 0
+
+    - name: meanDiff
+      title: Mean difference
+      type: Number
+      default: 2
+
+    - name: sdDiff
+      title: SD of the differences
+      type: Number
+      default: 4
+      min: 0
+
+    - name: groupsK
+      title: Number of groups
+      type: Integer
+      default: 3
+      min: 2
+      max: 50
+
+    - name: effectF
+      title: Effect size f
+      type: Number
+      default: 0.25
+      min: 0.001
+
+    - name: p1
+      title: Proportion in group 1
+      type: Number
+      default: 0.2
+      min: 0.0001
+      max: 0.9999
+
+    - name: p2
+      title: Proportion in group 2
+      type: Number
+      default: 0.4
+      min: 0.0001
+      max: 0.9999
+
+    - name: continuity
+      title: Continuity correction (Fleiss)
+      type: Bool
+      default: true
+
+    - name: effectW
+      title: Effect size w
+      type: Number
+      default: 0.3
+      min: 0.001
+
+    - name: dfChisq
+      title: Degrees of freedom
+      type: Integer
+      default: 1
+      min: 1
+
+    - name: r
+      title: Expected r
+      type: Number
+      default: 0.3
+      min: -0.999
+      max: 0.999
+
+    - name: prop
+      title: Expected proportion
+      type: Number
+      default: 0.5
+      min: 0.0001
+      max: 0.9999
+
+    - name: margin
+      title: Margin of error (±)
+      type: Number
+      default: 0.05
+      min: 0.0001
+
+    - name: sdOne
+      title: Standard deviation
+      type: Number
+      default: 10
+      min: 0
+
+    - name: marginMean
+      title: Margin of error (± units)
+      type: Number
+      default: 2
+      min: 0.0001
+
+    - name: population
+      title: Population size (0 = unknown)
+      type: Integer
+      default: 0
+      min: 0
+
+    - name: sens
+      title: Expected sensitivity
+      type: Number
+      default: 0.9
+      min: 0.01
+      max: 0.99
+
+    - name: spec
+      title: Expected specificity
+      type: Number
+      default: 0.8
+      min: 0.01
+      max: 0.99
+
+    - name: prev
+      title: Prevalence
+      type: Number
+      default: 0.2
+      min: 0.001
+      max: 0.999
+
+    - name: precision
+      title: Precision (± CI half-width)
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.5
+
+    - name: auc
+      title: Expected AUC
+      type: Number
+      default: 0.75
+      min: 0.51
+      max: 0.99
+
+    - name: auc0
+      title: AUC under H0
+      type: Number
+      default: 0.5
+      min: 0.5
+      max: 0.98
+
+    - name: aucRatio
+      title: Negative / positive ratio
+      type: Number
+      default: 1
+      min: 0.05
+      max: 50
+
+    - name: hr
+      title: Hazard ratio
+      type: Number
+      default: 0.7
+      min: 0.01
+      max: 20
+
+    - name: eventProb
+      title: Event probability
+      type: Number
+      default: 0.5
+      min: 0.01
+      max: 1
+
+    - name: showPlot
+      title: Power / precision curve
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

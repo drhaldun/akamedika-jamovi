@@ -1,0 +1,655 @@
+---
+name: tanimlayici
+title: Descriptives
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: table1
+      title: Table 1
+      type: Table
+      rows: 0
+      visible: (showTable1)
+      columns:
+        - name: var
+          title: ''
+          type: text
+        - name: stat
+          title: ''
+          type: text
+
+    - name: table1s
+      title: Table 1 by strata
+      type: Array
+      items: (levels(strata))
+      visible: (strata)
+      template:
+          title: Table 1 — $key
+          type: Table
+          rows: 0
+          columns:
+            - name: var
+              title: ''
+              type: text
+            - name: stat
+              title: ''
+              type: text
+
+    - name: t1Html
+      title: Table 1 (Word-ready)
+      type: Html
+      visible: (table1Html && showTable1)
+
+    - name: detail
+      title: 'Numerical variables: detailed descriptives'
+      type: Table
+      rows: 0
+      visible: (showDetail)
+      columns:
+        - name: var
+          title: ''
+          type: text
+          combineBelow: true
+        - name: group
+          title: ''
+          type: text
+        - name: n
+          title: 'n'
+          type: integer
+          visible: (detN)
+        - name: miss
+          title: Missing
+          type: integer
+          visible: (detMissing)
+        - name: mean
+          title: Mean
+          type: number
+          visible: (detMean)
+        - name: ciLo
+          title: Lower
+          type: number
+          superTitle: 95% CI for the mean
+          visible: (detCI)
+        - name: ciHi
+          title: Upper
+          type: number
+          superTitle: 95% CI for the mean
+          visible: (detCI)
+        - name: geo
+          title: Geometric mean
+          type: number
+          visible: (detGeo)
+        - name: gsd
+          title: Geometric SD
+          type: number
+          visible: (detGeo)
+        - name: geoLo
+          title: Lower
+          type: number
+          superTitle: 95% CI for the geometric mean
+          visible: (detGeo && detCI)
+        - name: geoHi
+          title: Upper
+          type: number
+          superTitle: 95% CI for the geometric mean
+          visible: (detGeo && detCI)
+        - name: harm
+          title: Harmonic mean
+          type: number
+          visible: (detHarm)
+        - name: trim
+          title: Trimmed mean
+          type: number
+          visible: (detTrim)
+        - name: wins
+          title: Winsorized mean
+          type: number
+          visible: (detWins)
+        - name: huber
+          title: Huber M
+          type: number
+          visible: (detMest)
+        - name: biw
+          title: Tukey biweight
+          type: number
+          visible: (detMest)
+        - name: mode
+          title: Mode
+          type: number
+          visible: (detMode)
+        - name: sum
+          title: Sum
+          type: number
+          visible: (detSum)
+        - name: sd
+          title: SD
+          type: number
+          visible: (detSD)
+        - name: sdLo
+          title: Lower
+          type: number
+          superTitle: 95% CI for the SD
+          visible: (detSDCI)
+        - name: sdHi
+          title: Upper
+          type: number
+          superTitle: 95% CI for the SD
+          visible: (detSDCI)
+        - name: madn
+          title: MAD × 1.4826
+          type: number
+          visible: (detRobSD)
+        - name: iqrsd
+          title: IQR / 1.349
+          type: number
+          visible: (detRobSD)
+        - name: variance
+          title: Variance
+          type: number
+          visible: (detVar)
+        - name: se
+          title: SE
+          type: number
+          visible: (detSE)
+        - name: ss
+          title: Sum of squares
+          type: number
+          visible: (detSS)
+        - name: q1
+          title: IQR 25p
+          type: number
+          visible: (detQuart)
+        - name: median
+          title: Median 50p
+          type: number
+          visible: (detMedian)
+        - name: q3
+          title: IQR 75p
+          type: number
+          visible: (detQuart)
+        - name: q1Lo
+          title: Q1 lower
+          type: number
+          superTitle: 95% CI for the quartiles
+          visible: (detQCI)
+        - name: q1Hi
+          title: Q1 upper
+          type: number
+          superTitle: 95% CI for the quartiles
+          visible: (detQCI)
+        - name: q3Lo
+          title: Q3 lower
+          type: number
+          superTitle: 95% CI for the quartiles
+          visible: (detQCI)
+        - name: q3Hi
+          title: Q3 upper
+          type: number
+          superTitle: 95% CI for the quartiles
+          visible: (detQCI)
+        - name: mciLo
+          title: Lower
+          type: number
+          superTitle: 95% CI for the median
+          visible: (detMedCI)
+        - name: mciHi
+          title: Upper
+          type: number
+          superTitle: 95% CI for the median
+          visible: (detMedCI)
+        - name: iqr
+          title: IQR
+          type: number
+          visible: (detIQR)
+        - name: mad
+          title: MAD
+          type: number
+          visible: (detMAD)
+        - name: cv
+          title: CV
+          type: text
+          visible: (detCV)
+        - name: range
+          title: Range
+          type: number
+          visible: (detRange)
+        - name: min
+          title: Min
+          type: number
+          visible: (detMinMax)
+        - name: max
+          title: Max
+          type: number
+          visible: (detMinMax)
+        - name: skew
+          title: Skewness
+          type: number
+          visible: (detSkew)
+        - name: seSkew
+          title: SE skewness
+          type: number
+          visible: (detSkew)
+        - name: zSkew
+          title: Skewness z
+          type: number
+          visible: (detSkew)
+        - name: kurt
+          title: Kurtosis
+          type: number
+          visible: (detKurt)
+        - name: seKurt
+          title: SE kurtosis
+          type: number
+          visible: (detKurt)
+        - name: zKurt
+          title: Kurtosis z
+          type: number
+          visible: (detKurt)
+        - name: swp
+          title: Shapiro-Wilk p
+          type: number
+          format: zto,pvalue
+          visible: (detSW)
+        - name: ksp
+          title: Kolmogorov-Smirnov p
+          type: number
+          format: zto,pvalue
+          visible: (detKS)
+        - name: adp
+          title: Anderson-Darling p
+          type: number
+          format: zto,pvalue
+          visible: (detAD)
+        - name: dap
+          title: D'Agostino-Pearson p
+          type: number
+          format: zto,pvalue
+          visible: (detDA)
+        - name: sfp
+          title: Shapiro-Francia p
+          type: number
+          format: zto,pvalue
+          visible: (detSF)
+        - name: cvmp
+          title: Cramér-von Mises p
+          type: number
+          format: zto,pvalue
+          visible: (detCvM)
+        - name: jbp
+          title: Jarque-Bera p
+          type: number
+          format: zto,pvalue
+          visible: (detJB)
+        - name: normal
+          title: Is it normal?
+          type: text
+          visible: (detNormal)
+        - name: ext
+          title: Extreme values
+          type: integer
+          visible: (detExt)
+        - name: zeros
+          title: Zeros
+          type: integer
+          visible: (detZeros)
+        - name: neg
+          title: Negative
+          type: integer
+          visible: (detZeros)
+        - name: oneTp
+          title: One-sample t p
+          type: text
+          visible: (detOneT)
+        - name: oneWp
+          title: Wilcoxon p
+          type: text
+          visible: (detOneT)
+        - name: show
+          title: Scale
+          type: text
+          superTitle: Presented as
+          visible: (detSummary)
+        - name: value
+          title: Value
+          type: text
+          superTitle: Presented as
+          visible: (detSummary)
+
+    - name: homog
+      title: Homogeneity of variances
+      type: Table
+      rows: 0
+      visible: (showHomog)
+      columns:
+        - name: var
+          title: ''
+          type: text
+        - name: lF
+          title: F
+          type: number
+          superTitle: Levene (mean)
+        - name: ldf1
+          title: df1
+          type: integer
+          superTitle: Levene (mean)
+        - name: ldf2
+          title: df2
+          type: integer
+          superTitle: Levene (mean)
+        - name: lp
+          title: p
+          type: number
+          format: zto,pvalue
+          superTitle: Levene (mean)
+        - name: bF
+          title: F
+          type: number
+          superTitle: Brown-Forsythe (median)
+        - name: bp
+          title: p
+          type: number
+          format: zto,pvalue
+          superTitle: Brown-Forsythe (median)
+        - name: ratio
+          title: Largest / smallest variance
+          type: number
+
+    - name: zOut
+      title: Z-scores
+      type: Output
+      initInRun: true
+      measureType: continuous
+      clearWith:
+        - vars
+
+    - name: flagOut
+      title: Outlier flags
+      type: Output
+      initInRun: true
+      measureType: nominal
+      clearWith:
+        - vars
+        - group
+        - outlierMethod
+
+    - name: freq
+      title: 'Categorical variables: frequencies'
+      type: Table
+      rows: 0
+      visible: (showFreq)
+      columns:
+        - name: var
+          title: Variable
+          type: text
+          combineBelow: true
+        - name: code
+          title: Value
+          type: text
+        - name: level
+          title: Label
+          type: text
+        - name: n
+          title: 'n'
+          type: integer
+        - name: pct
+          title: '%'
+          type: text
+        - name: cum
+          title: Cumulative %
+          type: text
+          visible: (freqCum)
+        - name: pctTot
+          title: '% of total'
+          type: text
+          visible: (freqTotal)
+        - name: ciLo
+          title: Lower
+          type: text
+          superTitle: 95% CI (Wilson)
+          visible: (freqCI)
+        - name: ciHi
+          title: Upper
+          type: text
+          superTitle: 95% CI (Wilson)
+          visible: (freqCI)
+
+    - name: outliers
+      title: 'Extreme values: outlier list'
+      type: Table
+      rows: 0
+      visible: (showOutliers)
+      columns:
+        - name: var
+          title: Variable
+          type: text
+          combineBelow: true
+        - name: group
+          title: Group
+          type: text
+        - name: row
+          title: Row
+          type: integer
+        - name: value
+          title: Value
+          type: number
+        - name: side
+          title: Direction
+          type: text
+        - name: tukey
+          title: Box plot (Tukey)
+          type: text
+        - name: z
+          title: Z
+          type: number
+        - name: mz
+          title: Modified Z
+          type: number
+
+    - name: extremeN
+      title: 'Extreme values: highest and lowest'
+      type: Table
+      rows: 0
+      visible: (showExtremeN)
+      columns:
+        - name: var
+          title: Variable
+          type: text
+          combineBelow: true
+        - name: group
+          title: Group
+          type: text
+          combineBelow: true
+        - name: type
+          title: ''
+          type: text
+          combineBelow: true
+        - name: rank
+          title: ''
+          type: integer
+        - name: row
+          title: Row
+          type: integer
+        - name: value
+          title: Value
+          type: number
+
+    - name: plots
+      title: Plots
+      type: Array
+      items: (vars)
+      template:
+          title: $key
+          type: Group
+          items:
+            - name: hist
+              title: Histogram
+              type: Image
+              width: 450
+              height: 320
+              renderFun: .histPlot
+              visible: (plotHist || plotDens || plotNorm)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - plotHist
+                - plotDens
+                - plotNorm
+                - plotBins
+            - name: qq
+              title: Q-Q plot
+              type: Image
+              width: 450
+              height: 320
+              renderFun: .qqPlot
+              visible: (plotQQ)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+            - name: box
+              title: Box plot
+              type: Image
+              width: 450
+              height: 380
+              renderFun: .boxPlot
+              visible: (plotBox || plotViolin || plotDot)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - plotBox
+                - plotBoxLabel
+                - plotViolin
+                - plotDot
+                - plotDotType
+                - plotBoxMean
+                - plotLog
+                - pcMethod
+            - name: bar
+              title: Bar plot
+              type: Image
+              width: 450
+              height: 340
+              renderFun: .barPlot
+              visible: (plotBar)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - catOrder
+                - plotBarType
+                - plotBarCounts
+            - name: pie
+              title: Pie chart
+              type: Image
+              width: 450
+              height: 360
+              renderFun: .piePlot
+              visible: (plotPie)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - catOrder
+            - name: pareto
+              title: Pareto chart
+              type: Image
+              width: 450
+              height: 360
+              renderFun: .paretoPlot
+              visible: (plotPareto)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - catOrder
+            - name: dqq
+              title: Detrended Q-Q plot
+              type: Image
+              width: 450
+              height: 320
+              renderFun: .dqqPlot
+              visible: (plotDQQ)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+            - name: pp
+              title: P-P plot
+              type: Image
+              width: 450
+              height: 320
+              renderFun: .ppPlot
+              visible: (plotPP)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+            - name: ecdf
+              title: Empirical cumulative distribution
+              type: Image
+              width: 450
+              height: 320
+              renderFun: .ecdfPlot
+              visible: (plotECDF)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+            - name: err
+              title: Error bar plot
+              type: Image
+              width: 450
+              height: 380
+              renderFun: .errPlot
+              visible: (plotErr)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - plotErrType
+                - plotLog
+                - ciWidth
+                - pcMethod
+            - name: sl
+              title: Spread vs level
+              type: Image
+              width: 450
+              height: 380
+              renderFun: .slPlot
+              visible: (plotSL)
+              clearWith:
+                - vars
+                - group
+                - groupOrder
+                - lang
+                - pcMethod
+            - name: stem
+              title: Stem-and-leaf
+              type: Preformatted
+              visible: (plotStem)
+
+    - name: report
+      title: Table note and methods text
+      type: Html
+      visible: (showReport)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

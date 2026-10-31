@@ -1,0 +1,311 @@
+---
+name: sayisalbagimsiz
+title: "Numeric Outcome: Independent Groups"
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: true
+
+    - name: summary
+      title: Summary
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: ''
+          type: text
+        - name: n
+          title: 'n'
+          type: integer
+        - name: test
+          title: Test
+          type: text
+        - name: stat
+          title: Statistic
+          type: text
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: q
+          title: q
+          type: number
+          format: zto,pvalue
+        - name: es
+          title: Effect size
+          type: text
+
+    - name: deps
+      title: Results by outcome
+      type: Array
+      items: (deps)
+      template:
+          title: $key
+          type: Group
+          items:
+            - name: decision
+              title: Decision path
+              type: Html
+
+            - name: checks
+              title: Checks
+              type: Table
+              rows: 0
+              columns:
+                - name: step
+                  title: Question
+                  type: text
+                - name: finding
+                  title: Finding
+                  type: text
+                - name: result
+                  title: Decision
+                  type: text
+
+            - name: groupChecks
+              title: Descriptives, normality and extreme values
+              type: Table
+              rows: 0
+              columns:
+                - name: group
+                  title: ''
+                  type: text
+                - name: n
+                  title: 'n'
+                  type: integer
+                - name: mean
+                  title: Mean
+                  type: number
+                - name: sd
+                  title: SD
+                  type: number
+                - name: q1
+                  title: IQR 25p
+                  type: number
+                - name: median
+                  title: Median 50p
+                  type: number
+                - name: q3
+                  title: IQR 75p
+                  type: number
+                - name: swp
+                  title: Shapiro-Wilk p
+                  type: number
+                  format: zto,pvalue
+                - name: extremes
+                  title: Extreme values
+                  type: integer
+
+            - name: crosstab
+              title: Contingency table
+              type: Table
+              rows: 0
+              visible: false
+              columns:
+                - name: row
+                  title: ''
+                  type: text
+
+            - name: test
+              title: Recommended test
+              type: Table
+              rows: 0
+              columns:
+                - name: test
+                  title: Test
+                  type: text
+                - name: statName
+                  title: ''
+                  type: text
+                - name: stat
+                  title: Statistic
+                  type: number
+                - name: df
+                  title: df
+                  type: text
+                - name: p
+                  title: p
+                  type: number
+                  format: zto,pvalue
+                - name: esName
+                  title: Effect size
+                  type: text
+                - name: es
+                  title: Value
+                  type: number
+
+            - name: extra
+              title: Additional tests
+              type: Table
+              rows: 0
+              visible: false
+              columns:
+                - name: test
+                  title: Test
+                  type: text
+                - name: statName
+                  title: ''
+                  type: text
+                - name: stat
+                  title: Statistic
+                  type: number
+                - name: df
+                  title: df
+                  type: text
+                - name: p
+                  title: p
+                  type: number
+                  format: zto,pvalue
+
+            - name: estimates
+              title: Differences and 95% confidence intervals
+              type: Table
+              rows: 0
+              visible: (runTest)
+              columns:
+                - name: g1
+                  title: ''
+                  type: text
+                - name: vs
+                  title: ''
+                  type: text
+                - name: g2
+                  title: ''
+                  type: text
+                - name: measure
+                  title: Estimate
+                  type: text
+                - name: v1
+                  title: Group 1
+                  type: number
+                - name: v2
+                  title: Group 2
+                  type: number
+                - name: est
+                  title: Difference
+                  type: number
+                - name: lower
+                  title: Lower
+                  type: number
+                  superTitle: 95% CI
+                - name: upper
+                  title: Upper
+                  type: number
+                  superTitle: 95% CI
+
+            - name: posthoc
+              title: Post-hoc comparisons
+              type: Table
+              rows: 0
+              visible: false
+              columns:
+                - name: g1
+                  title: ''
+                  type: text
+                - name: vs
+                  title: ''
+                  type: text
+                - name: g2
+                  title: ''
+                  type: text
+                - name: diff
+                  title: Difference
+                  type: number
+                - name: stat
+                  title: Statistic
+                  type: number
+                - name: p
+                  title: p
+                  type: number
+                  format: zto,pvalue
+                - name: padj
+                  title: p (adjusted)
+                  type: number
+                  format: zto,pvalue
+
+            - name: report
+              title: Reporting suggestion
+              type: Html
+              visible: (showReport)
+
+            - name: plot
+              title: Plot
+              type: Image
+              width: 560
+              height: 420
+              renderFun: .plot
+              visible: (showPlot)
+
+            - name: normality
+              title: Normality tests
+              type: Table
+              rows: 0
+              visible: (showNormality)
+              columns:
+                - name: group
+                  title: ''
+                  type: text
+                  combineBelow: true
+                - name: test
+                  title: Test
+                  type: text
+                - name: stat
+                  title: Statistic
+                  type: number
+                - name: p
+                  title: p
+                  type: number
+                  format: zto,pvalue
+
+            - name: hist
+              title: Histograms
+              type: Image
+              width: 560
+              height: 320
+              renderFun: .hist
+              visible: (showNormality)
+
+            - name: qq
+              title: Q-Q plots
+              type: Image
+              width: 560
+              height: 320
+              renderFun: .qq
+              visible: (showNormality)
+
+            - name: outliers
+              title: Outliers and extreme values
+              type: Table
+              rows: 0
+              visible: (showExtremes)
+              columns:
+                - name: group
+                  title: ''
+                  type: text
+                  combineBelow: true
+                - name: row
+                  title: Row
+                  type: integer
+                - name: value
+                  title: Value
+                  type: number
+                - name: side
+                  title: Direction
+                  type: text
+                - name: tukey
+                  title: Box plot (Tukey)
+                  type: text
+                - name: z
+                  title: Z
+                  type: number
+                - name: mz
+                  title: Modified Z
+                  type: number
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

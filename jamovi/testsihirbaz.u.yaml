@@ -1,0 +1,127 @@
+title: Test Selection Wizard
+name: testsihirbaz
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: 1. What is your aim?
+        children:
+          - type: RadioButton
+            name: aim_compare
+            optionName: aim
+            optionPart: compare
+          - type: RadioButton
+            name: aim_relate
+            optionName: aim
+            optionPart: relate
+  - type: CollapseBox
+    label: Comparing groups
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: 2. Outcome variable
+            children:
+              - type: RadioButton
+                name: level_continuous
+                optionName: level
+                optionPart: continuous
+                enable: (aim:compare)
+              - type: RadioButton
+                name: level_ordinal
+                optionName: level
+                optionPart: ordinal
+                enable: (aim:compare)
+              - type: RadioButton
+                name: level_nominal
+                optionName: level
+                optionPart: nominal
+                enable: (aim:compare)
+          - type: Label
+            label: 3. Number of groups / measurements
+            children:
+              - type: RadioButton
+                name: groups_two
+                optionName: groups
+                optionPart: two
+                enable: (aim:compare)
+              - type: RadioButton
+                name: groups_multi
+                optionName: groups
+                optionPart: multi
+                enable: (aim:compare)
+          - type: Label
+            label: 4. Groups are
+            children:
+              - type: RadioButton
+                name: design_independent
+                optionName: design
+                optionPart: independent
+                enable: (aim:compare)
+              - type: RadioButton
+                name: design_paired
+                optionName: design
+                optionPart: paired
+                enable: (aim:compare)
+          - type: Label
+            label: 5. Continuous outcome
+            children:
+              - type: CheckBox
+                name: normal
+                enable: (aim:compare && level:continuous)
+              - type: CheckBox
+                name: large
+                enable: (aim:compare && level:continuous)
+              - type: CheckBox
+                name: extremes
+                enable: (aim:compare && level:continuous)
+              - type: ComboBox
+                name: multiNonpar
+                enable: (aim:compare && level:continuous && groups:multi && design:independent)
+          - type: Label
+            label: 5. Nominal outcome
+            children:
+              - type: CheckBox
+                name: table2x2
+                enable: (aim:compare && level:nominal && design:independent)
+              - type: CheckBox
+                name: lowExpected
+                enable: (aim:compare && level:nominal && design:independent)
+              - type: CheckBox
+                name: binary
+                enable: (aim:compare && level:nominal && design:paired && groups:multi)
+  - type: CollapseBox
+    label: Relationship between two variables
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: type1
+            enable: (aim:relate)
+          - type: ComboBox
+            name: type2
+            enable: (aim:relate)
+          - type: CheckBox
+            name: normal1
+            enable: (aim:relate && type1:continuous)
+          - type: CheckBox
+            name: normal2
+            enable: (aim:relate && type2:continuous)
+          - type: CheckBox
+            name: ties
+            enable: (aim:relate)
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: lang

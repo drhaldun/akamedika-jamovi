@@ -1,0 +1,199 @@
+---
+name: sayisalbagimsiz
+title: "Numeric Outcome: Independent Groups"
+menuGroup: Akamedika
+menuSubgroup: Comparison of Numerical Outcome
+menuTitle: "Independent Groups"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Compares a numeric outcome between independent groups (different cases). Checks normality, sample size and extreme values, selects the test following the Akamedika decision rules, runs it with post-hoc comparisons, plots and reports it.
+
+options:
+    - name: data
+      type: Data
+
+    - name: deps
+      title: Outcome variables
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    - name: group
+      title: Grouping variable
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+
+    - name: runTest
+      title: Run the recommended test
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: showPlot
+      title: Plot suited to the decision
+      type: Bool
+      default: true
+
+    - name: showWelch
+      title: Always show Welch's t-test / Welch's ANOVA
+      type: Bool
+      default: true
+
+    - name: showRobust
+      title: Always show the robust test (trimmed means)
+      type: Bool
+      default: true
+
+    - name: showMedDiff
+      title: Median difference in addition to Hodges-Lehmann
+      type: Bool
+      default: false
+
+    - name: showNormality
+      title: Normality (tests, histogram, Q-Q)
+      type: Bool
+      default: false
+
+    - name: showExtremes
+      title: List outliers and extreme values
+      type: Bool
+      default: false
+
+    - name: largeN
+      title: Large sample (n per group ≥)
+      type: Integer
+      default: 30
+      min: 3
+
+    - name: swAlpha
+      title: Shapiro-Wilk α
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.5
+
+    - name: outlierMethod
+      title: Extreme values
+      type: List
+      options:
+        - name: both
+          title: 3×IQR or modified Z > 3.5
+        - name: iqr
+          title: Box plot 3×IQR
+        - name: mz
+          title: Modified Z > 3.5
+        - name: none
+          title: Do not check
+      default: both
+
+    - name: twoGroupTest
+      title: Two groups, parametric
+      type: List
+      options:
+        - name: welch
+          title: Welch t-test (recommended)
+        - name: levene
+          title: Student or Welch by Levene
+      default: welch
+
+    - name: multiNonpar
+      title: 3+ groups, non-parametric
+      type: List
+      options:
+        - name: kw
+          title: Kruskal-Wallis + Dunn
+        - name: robust
+          title: Robust ANOVA (trimmed means)
+      default: kw
+
+    - name: padjust
+      title: p-value correction
+      type: List
+      options:
+        - name: bonferroni
+          title: Bonferroni
+        - name: holm
+          title: Holm
+      default: bonferroni
+
+    - name: groupOrder
+      title: Order of the groups
+      type: List
+      options:
+        - name: data
+          title: As in the data
+        - name: reverse
+          title: Reversed
+        - name: freq
+          title: By frequency (largest first)
+      default: data
+
+    - name: plotPoints
+      title: Show all data points
+      type: Bool
+      default: true
+
+    - name: plotZero
+      title: Axis starts at zero
+      type: Bool
+      default: false
+
+    - name: plotStats
+      title: Show p value on the plot
+      type: Bool
+      default: true
+
+    - name: plotDiff
+      title: Show the difference (95% CI)
+      type: Bool
+      default: false
+
+    - name: plotXTitle
+      title: X axis title
+      type: String
+      default: ''
+
+    - name: plotYTitle
+      title: Y axis title
+      type: String
+      default: ''
+
+    - name: plotXAngle
+      title: X axis label angle
+      type: List
+      options:
+        - name: a0
+          title: '0°'
+        - name: a45
+          title: '45°'
+        - name: a90
+          title: '90°'
+      default: a0
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

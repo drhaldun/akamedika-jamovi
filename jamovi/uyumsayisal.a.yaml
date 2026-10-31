@@ -1,0 +1,86 @@
+---
+name: uyumsayisal
+title: "Numeric Agreement: ICC and Bland-Altman"
+menuGroup: Akamedika
+menuSubgroup: "Relationship, Agreement and Risk"
+menuTitle: "ICC and Bland-Altman (numeric)"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Agreement between raters or measurement methods on a numeric scale:
+        all six intraclass correlation coefficients with confidence intervals
+        and Koo & Li interpretation, and the Bland-Altman analysis with bias,
+        limits of agreement and their confidence intervals, proportional bias,
+        normality of the differences, a clinical acceptance limit and the
+        Bland-Altman plot.
+
+options:
+    - name: data
+      type: Data
+
+    - name: measures
+      title: Raters / methods
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    - name: showICC
+      title: Intraclass correlation (ICC)
+      type: Bool
+      default: true
+
+    - name: showBA
+      title: Bland-Altman analysis
+      type: Bool
+      default: true
+
+    - name: baPercent
+      title: Differences as percentage of the mean
+      type: Bool
+      default: false
+
+    - name: baLimit
+      title: Clinically acceptable difference (±, 0 = none)
+      type: Number
+      default: 0
+      min: 0
+
+    - name: baRegression
+      title: Proportional bias line
+      type: Bool
+      default: true
+
+    - name: baPlot
+      title: Bland-Altman plot
+      type: Bool
+      default: true
+
+    - name: ciWidth
+      title: Confidence level
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

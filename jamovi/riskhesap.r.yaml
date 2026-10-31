@@ -1,0 +1,91 @@
+---
+name: riskhesap
+title: "Risk Calculator (2×2)"
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: table2x2
+      title: 2×2 table
+      type: Table
+      rows: 0
+      columns:
+        - name: row
+          title: ''
+          type: text
+        - name: ev
+          title: Event
+          type: text
+          superTitle: Outcome
+        - name: noev
+          title: No event
+          type: text
+          superTitle: Outcome
+        - name: total
+          title: Total
+          type: text
+        - name: risk
+          title: Risk
+          type: text
+
+    - name: measures
+      title: Risk measures
+      type: Table
+      rows: 0
+      columns:
+        - name: measure
+          title: ''
+          type: text
+        - name: value
+          title: Value
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence interval
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence interval
+
+    - name: tests
+      title: Tests
+      type: Table
+      rows: 0
+      visible: (showTests)
+      columns:
+        - name: test
+          title: ''
+          type: text
+        - name: stat
+          title: χ²
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: report
+      title: Reporting suggestion
+      type: Html
+      visible: (showReport)
+
+    - name: forest
+      title: Forest plot
+      type: Image
+      width: 560
+      height: 260
+      renderFun: .forest
+      visible: (showPlot)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

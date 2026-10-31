@@ -1,0 +1,90 @@
+---
+name: uyumkategorik
+title: "Categorical Agreement: Kappa"
+menuGroup: Akamedika
+menuSubgroup: "Relationship, Agreement and Risk"
+menuTitle: "Kappa (categorical)"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Agreement between two or more raters (or methods) on a categorical
+        scale: Cohen's kappa (weighted for ordinal categories) with confidence
+        intervals, PABAK and observed agreement for two raters; Fleiss' kappa
+        with a bootstrap confidence interval, Light's kappa, pairwise and
+        category-wise kappas for three or more raters; Landis & Koch
+        interpretation and an agreement plot.
+
+options:
+    - name: data
+      type: Data
+
+    - name: raters
+      title: Raters / methods
+      type: Variables
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+
+    - name: weights
+      title: Weights
+      type: List
+      options:
+        - name: auto
+          title: Automatic (weighted for ordinal)
+        - name: none
+          title: Unweighted
+        - name: linear
+          title: Linear
+        - name: quadratic
+          title: Quadratic
+      default: auto
+
+    - name: ciWidth
+      title: Confidence level
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: showTable
+      title: Agreement table (two raters)
+      type: Bool
+      default: true
+
+    - name: showPairwise
+      title: Pairwise kappas (3+ raters)
+      type: Bool
+      default: true
+
+    - name: showCategories
+      title: Category-wise kappas (3+ raters)
+      type: Bool
+      default: false
+
+    - name: showPlot
+      title: Agreement plot
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

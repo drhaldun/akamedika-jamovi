@@ -1,0 +1,137 @@
+---
+name: iliski
+title: "Relationship / Correlation"
+menuGroup: Akamedika
+menuSubgroup: Relationship, Agreement and Risk
+menuTitle: "Correlation"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Examines the relationship between two variables. Chooses Pearson, Spearman, Kendall tau-b, point-biserial, phi or Cramér V from the variable types, distribution and ties, runs it and suggests how to report it.
+
+options:
+    - name: data
+      type: Data
+
+    - name: var1
+      title: Variables
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+        - ordinal
+        - nominal
+      permitted:
+        - numeric
+        - factor
+
+    - name: var2
+      title: With (optional)
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+        - ordinal
+        - nominal
+      permitted:
+        - numeric
+        - factor
+
+    - name: swAlpha
+      title: Shapiro-Wilk α
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.5
+
+    - name: runTest
+      title: Run the recommended test
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: showPlot
+      title: Plot suited to the decision
+      type: Bool
+      default: true
+
+    - name: showNormality
+      title: Normality (tests, histogram, Q-Q)
+      type: Bool
+      default: false
+
+    - name: showExtremes
+      title: List outliers and extreme values
+      type: Bool
+      default: false
+
+    - name: rev1
+      title: Reverse the categories (Variables)
+      type: Bool
+      default: false
+
+    - name: rev2
+      title: Reverse the categories (With)
+      type: Bool
+      default: false
+
+    - name: plotPoints
+      title: Show all data points
+      type: Bool
+      default: true
+
+    - name: plotZero
+      title: Axis starts at zero
+      type: Bool
+      default: false
+
+    - name: plotRegLine
+      title: Regression line
+      type: Bool
+      default: true
+
+    - name: plotStats
+      title: Show the coefficient, 95% CI and p value
+      type: Bool
+      default: true
+
+    - name: plotXTitle
+      title: X axis title
+      type: String
+      default: ''
+
+    - name: plotYTitle
+      title: Y axis title
+      type: String
+      default: ''
+
+    - name: plotXAngle
+      title: X axis label angle
+      type: List
+      options:
+        - name: a0
+          title: '0°'
+        - name: a45
+          title: '45°'
+        - name: a90
+          title: '90°'
+      default: a0
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

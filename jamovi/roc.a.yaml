@@ -1,0 +1,142 @@
+---
+name: roc
+title: ROC Analysis
+menuGroup: Akamedika
+menuSubgroup: "Diagnostic Tests"
+menuTitle: ROC Analysis
+version: '0.3.0'
+jas: '1.2'
+
+description:
+    main: >-
+        ROC analysis of one or more continuous index tests against a
+        dichotomous reference standard: area under the curve with DeLong
+        confidence intervals, optimal cut-off (Youden and others), full
+        diagnostic accuracy at the cut-off and DeLong comparison of tests.
+
+options:
+    - name: data
+      type: Data
+
+    - name: ref
+      title: Reference standard (disease status)
+      type: Variable
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+
+    - name: refPos
+      title: Positive level (disease present)
+      type: Level
+      variable: (ref)
+
+    - name: tests
+      title: Index test(s)
+      type: Variables
+      default: null
+      suggested:
+        - continuous
+        - ordinal
+      permitted:
+        - numeric
+
+    - name: direction
+      title: Positive test direction
+      type: List
+      options:
+        - name: auto
+          title: Automatic
+        - name: higher
+          title: Higher = disease
+        - name: lower
+          title: Lower = disease
+      default: auto
+
+    - name: cutMethod
+      title: Optimal cut-off
+      type: List
+      options:
+        - name: youden
+          title: Youden index
+        - name: closest
+          title: Closest to top-left
+        - name: sens
+          title: Target sensitivity
+        - name: spec
+          title: Target specificity
+      default: youden
+
+    - name: target
+      title: Target value
+      type: Number
+      default: 0.9
+      min: 0.01
+      max: 1
+
+    - name: ciWidth
+      title: Confidence level
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: ciMethod
+      title: CI for proportions
+      type: List
+      options:
+        - name: exact
+          title: Exact (Clopper-Pearson)
+        - name: wilson
+          title: Wilson
+      default: exact
+
+    - name: percent
+      title: Percentages
+      type: Bool
+      default: true
+
+    - name: groupDiff
+      title: Group comparison (MWU)
+      type: Bool
+      default: true
+
+    - name: details
+      title: Accuracy at the cut-off
+      type: Bool
+      default: true
+
+    - name: coords
+      title: All cut-off values
+      type: Bool
+      default: false
+
+    - name: compare
+      title: Compare AUCs (DeLong)
+      type: Bool
+      default: true
+
+    - name: plot
+      title: ROC curve
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

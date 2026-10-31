@@ -1,0 +1,205 @@
+title: Sample Size
+name: orneklem
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: type
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Error rates and sample
+        children:
+          - type: TextBox
+            name: alpha
+            format: number
+          - type: TextBox
+            name: power
+            format: number
+            enable: (!type:oneprop && !type:onemean && !type:diag)
+          - type: ComboBox
+            name: sides
+            enable: (!type:oneprop && !type:onemean && !type:diag && !type:anova && !type:chisq)
+          - type: TextBox
+            name: dropout
+            format: number
+          - type: TextBox
+            name: ratio
+            format: number
+            enable: (type:twomeans || type:twoprops || type:survival)
+          - type: TextBox
+            name: population
+            format: number
+            enable: (type:oneprop || type:onemean)
+  - type: CollapseBox
+    label: Means (t-test, ANOVA, single mean)
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Two independent means
+            children:
+              - type: TextBox
+                name: mean1
+                format: number
+                enable: (type:twomeans)
+              - type: TextBox
+                name: mean2
+                format: number
+                enable: (type:twomeans)
+              - type: TextBox
+                name: sd
+                format: number
+                enable: (type:twomeans)
+          - type: Label
+            label: Paired means
+            children:
+              - type: TextBox
+                name: meanDiff
+                format: number
+                enable: (type:paired)
+              - type: TextBox
+                name: sdDiff
+                format: number
+                enable: (type:paired)
+          - type: Label
+            label: One-way ANOVA
+            children:
+              - type: TextBox
+                name: groupsK
+                format: number
+                enable: (type:anova)
+              - type: TextBox
+                name: effectF
+                format: number
+                enable: (type:anova)
+          - type: Label
+            label: Single mean (precision)
+            children:
+              - type: TextBox
+                name: sdOne
+                format: number
+                enable: (type:onemean)
+              - type: TextBox
+                name: marginMean
+                format: number
+                enable: (type:onemean)
+  - type: CollapseBox
+    label: Proportions and correlation
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Two independent proportions
+            children:
+              - type: TextBox
+                name: p1
+                format: number
+                enable: (type:twoprops)
+              - type: TextBox
+                name: p2
+                format: number
+                enable: (type:twoprops)
+              - type: CheckBox
+                name: continuity
+                enable: (type:twoprops)
+          - type: Label
+            label: Chi-square
+            children:
+              - type: TextBox
+                name: effectW
+                format: number
+                enable: (type:chisq)
+              - type: TextBox
+                name: dfChisq
+                format: number
+                enable: (type:chisq)
+          - type: Label
+            label: Single proportion (precision)
+            children:
+              - type: TextBox
+                name: prop
+                format: number
+                enable: (type:oneprop)
+              - type: TextBox
+                name: margin
+                format: number
+                enable: (type:oneprop)
+          - type: Label
+            label: Correlation
+            children:
+              - type: TextBox
+                name: r
+                format: number
+                enable: (type:corr)
+  - type: CollapseBox
+    label: Diagnostic tests and survival
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Sensitivity / specificity
+            children:
+              - type: TextBox
+                name: sens
+                format: number
+                enable: (type:diag)
+              - type: TextBox
+                name: spec
+                format: number
+                enable: (type:diag)
+              - type: TextBox
+                name: prev
+                format: number
+                enable: (type:diag)
+              - type: TextBox
+                name: precision
+                format: number
+                enable: (type:diag)
+          - type: Label
+            label: ROC curve
+            children:
+              - type: TextBox
+                name: auc
+                format: number
+                enable: (type:auc)
+              - type: TextBox
+                name: auc0
+                format: number
+                enable: (type:auc)
+              - type: TextBox
+                name: aucRatio
+                format: number
+                enable: (type:auc)
+          - type: Label
+            label: Survival
+            children:
+              - type: TextBox
+                name: hr
+                format: number
+                enable: (type:survival)
+              - type: TextBox
+                name: eventProb
+                format: number
+                enable: (type:survival)
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: CheckBox
+        name: showPlot
+      - type: ComboBox
+        name: lang

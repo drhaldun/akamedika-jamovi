@@ -1,0 +1,130 @@
+---
+name: tanisal
+title: Diagnostic Test (2×2)
+jrs: '1.1'
+
+items:
+    - name: instructions
+      title: How to use
+      type: Html
+      visible: false
+
+    - name: summary
+      title: Summary of the index tests
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: Index test
+          type: text
+        - name: pos
+          title: Positive
+          type: text
+        - name: n
+          title: 'n'
+          type: integer
+        - name: sens
+          title: Sensitivity
+          type: text
+        - name: spec
+          title: Specificity
+          type: text
+        - name: ppv
+          title: PPV
+          type: text
+        - name: npv
+          title: NPV
+          type: text
+        - name: lrp
+          title: LR+
+          type: text
+        - name: lrn
+          title: LR−
+          type: text
+        - name: acc
+          title: Accuracy
+          type: text
+
+    - name: tests
+      title: Results by index test
+      type: Array
+      items: (tests)
+      template:
+          title: $key
+          type: Group
+          items:
+            - name: table2x2
+              title: 2×2 table
+              type: Table
+              rows: 0
+              columns:
+                - name: row
+                  title: ''
+                  type: text
+                - name: pos
+                  title: Positive
+                  type: text
+                  superTitle: Reference standard
+                - name: neg
+                  title: Negative
+                  type: text
+                  superTitle: Reference standard
+                - name: total
+                  title: Total
+                  type: text
+
+            - name: metrics
+              title: Diagnostic accuracy
+              type: Table
+              rows: 0
+              columns:
+                - name: measure
+                  title: ''
+                  type: text
+                - name: value
+                  title: Value
+                  type: number
+                - name: lower
+                  title: Lower
+                  type: number
+                  superTitle: Confidence interval
+                - name: upper
+                  title: Upper
+                  type: number
+                  superTitle: Confidence interval
+
+            - name: posttest
+              title: Post-test probability
+              type: Table
+              rows: 0
+              columns:
+                - name: result
+                  title: Test result
+                  type: text
+                - name: pre
+                  title: Pre-test probability
+                  type: text
+                - name: lr
+                  title: Likelihood ratio
+                  type: number
+                - name: post
+                  title: Post-test probability
+                  type: text
+
+            - name: report
+              title: Reporting suggestion
+              type: Html
+              visible: (showReport)
+
+            - name: faganPlot
+              title: Fagan nomogram
+              type: Image
+              width: 420
+              height: 520
+              renderFun: .fagan
+              visible: (fagan)
+
+    - name: akmStyle
+      title: ''
+      type: Html
+...

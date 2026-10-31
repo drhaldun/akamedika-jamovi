@@ -1,0 +1,18 @@
+.Rhistory
+.RData
+.DS_Store
+jamovi/ui/*.options.js
+*.jmo
+build/
+build*/
+temp/
+man/
+R/*.h.R
+inst/i18n/
+tests/out/
+tests/out_run.txt
+# release builds (tools/release.sh) and R's default plot device
+dist/
+Rplots.pdf
+# outputs of tests/jamovi_engine.sh on course datasets (may hold individual values)
+tests/engine/

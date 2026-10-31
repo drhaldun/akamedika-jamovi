@@ -1,0 +1,123 @@
+---
+name: kategorikbagimli
+title: "Categorical Outcome: Dependent Groups"
+menuGroup: Akamedika
+menuSubgroup: Comparison of Categorical Outcome
+menuTitle: "Dependent Groups (repeated measures)"
+version: '0.4.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Compares a categorical (nominal or ordinal) outcome measured two or more times on the same cases. Selects McNemar, McNemar-Bowker or Cochran Q (rank-based tests for ordinal outcomes), runs post-hoc comparisons, plots and reports it.
+
+options:
+    - name: data
+      type: Data
+
+    - name: measures
+      title: Repeated measurements
+      type: Variables
+      default: null
+      suggested:
+        - nominal
+        - ordinal
+      permitted:
+        - factor
+
+    - name: runTest
+      title: Run the recommended test
+      type: Bool
+      default: true
+
+    - name: showReport
+      title: Reporting suggestion
+      type: Bool
+      default: true
+
+    - name: showPlot
+      title: Plot suited to the decision
+      type: Bool
+      default: true
+
+    - name: ordinalTest
+      title: Ordinal outcome
+      type: List
+      options:
+        - name: rank
+          title: Rank-based test (recommended)
+        - name: nominal
+          title: Treat as nominal (chi-square)
+      default: rank
+
+    - name: friedmanPost
+      title: Post-hoc after Friedman
+      type: List
+      options:
+        - name: dunn
+          title: Dunn (mean ranks)
+        - name: wilcoxon
+          title: Pairwise Wilcoxon
+      default: dunn
+
+    - name: padjust
+      title: p-value correction
+      type: List
+      options:
+        - name: bonferroni
+          title: Bonferroni
+        - name: holm
+          title: Holm
+      default: bonferroni
+
+    - name: depOrder
+      title: Order of the categories
+      type: List
+      options:
+        - name: data
+          title: As in the data
+        - name: reverse
+          title: Reversed
+        - name: freq
+          title: By frequency (largest first)
+      default: data
+
+    - name: plotStats
+      title: Show p value on the plot
+      type: Bool
+      default: true
+
+    - name: plotXTitle
+      title: X axis title
+      type: String
+      default: ''
+
+    - name: plotYTitle
+      title: Y axis title
+      type: String
+      default: ''
+
+    - name: plotXAngle
+      title: X axis label angle
+      type: List
+      options:
+        - name: a0
+          title: '0°'
+        - name: a45
+          title: '45°'
+        - name: a90
+          title: '90°'
+      default: a0
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...
