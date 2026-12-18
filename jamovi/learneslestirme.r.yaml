@@ -1,0 +1,15 @@
+---
+name: learneslestirme
+title: "Paired vs Independent Groups"
+jrs: '1.1'
+
+items:
+    - name: sim
+      title: Simulation
+      type: Html
+
+    - name: notes
+      title: Teaching notes
+      type: Html
+      visible: (showNotes)
+...

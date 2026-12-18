@@ -751,7 +751,7 @@ akmSecimPrivate <- function() list(
         } else if (code %in% c("chisq", "fisher", "fisher_rxc")) {
             tab <- ctx$tab
             is2 <- all(dim(tab) == 2)
-            ch <- suppressWarnings(stats::chisq.test(tab, correct = is2))   # 2×2: Yates (1 Kasım 2026)
+            ch <- suppressWarnings(stats::chisq.test(tab, correct = is2))   # 2×2: Yates correction (decision of 1 Nov 2026)
             if (is2 && code == "chisq") r$yatesNote <- TRUE
             esName <- if (is2) "Phi" else "Cramér's V"
             es <- if (is2) akmPhi(tab) else akmCramerV(tab)

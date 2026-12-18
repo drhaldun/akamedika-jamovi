@@ -24,4 +24,15 @@ cases.forEach((c, i) => {
         check(`kruskal ${i}`, S.kruskal(g).p, c.ref.kruskal);
     }
 });
+// paired t-test and the intervals est ± qt2(alpha, df) · se (learneslestirme)
+const paired = JSON.parse(fs.readFileSync("tests/out/learn_paired_ref.json", "utf8"));
+paired.forEach((c, i) => {
+    [["paired", S.pairedT(c.x, c.y)], ["welch", S.welchT(c.y, c.x)], ["student", S.studentT(c.y, c.x)]].forEach(([k, o]) => {
+        const q = S.qt2(c.alpha, o.df);
+        check(`${k} p ${i}`, o.p, c[k][0]);
+        check(`${k} est ${i}`, o.est, c[k][1]);
+        check(`${k} lo ${i}`, o.est - q * o.se, c[k][2]);
+        check(`${k} hi ${i}`, o.est + q * o.se, c[k][3]);
+    });
+});
 console.log(`stats.js vs R: ${ok} OK, ${bad} FAIL`);

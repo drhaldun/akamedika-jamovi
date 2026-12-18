@@ -1,7 +1,7 @@
 Package: akamedika
 Type: Package
 Title: Akamedika Medical Statistics for jamovi
-Version: 0.4.41
+Version: 0.4.42
 Author: Haldun Akoğlu, Akamedika
 Maintainer: Haldun Akoğlu <haldunakoglu@akamedika.com>
 Description: Medical statistics toolkit prepared for Akamedika courses:

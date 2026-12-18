@@ -124,7 +124,7 @@ options:
       default: a0
 
     - name: lang
-      title: Sonuç dili / Results language
+      title: Results language
       type: List
       options:
         - name: auto

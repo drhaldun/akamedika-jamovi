@@ -1692,5 +1692,10 @@
  "Agreement between {raters} was assessed with {m}. Kappa could not be computed because the raters used only one category (expected agreement 100%); report the observed agreement instead (n = {n}).": "{raters} arasındaki uyum {m} ile değerlendirildi. Puanlayıcılar yalnız bir kategori kullandığı için (beklenen uyum %100) kappa hesaplanamadı; bunun yerine gözlenen uyumu raporlayın (n = {n}).",
  "Agreement between {raters} was assessed with {m}. Agreement was {level} (κ = {k}; {p}; n = {n}); a confidence interval cannot be given because the standard error is 0.": "{raters} arasındaki uyum {m} ile değerlendirildi. Uyum {level} düzeydeydi (κ = {k}; {p}; n = {n}); standart hata 0 olduğu için güven aralığı verilemez.",
  "n = {n} pairs; {d} pair(s) with a mean of 0 were left out of the percentage differences.": "n = {n} çift; ortalaması 0 olan {d} çift yüzde farklara alınmadı.",
- "n = {n} pairs.": "n = {n} çift."
+ "n = {n} pairs.": "n = {n} çift.",
+ "Results language": "Sonuç dili",
+ "Simulated clinical cohort (160 patients, treatment vs control) with demographics, skewed and paired measures, an ordinal stage and a binary outcome. Try Dataset Analysis, Descriptives and Table 1, the comparison analyses, Correlation and Risk Measures. Simulated data, no real patients.": "Benzetimle üretilmiş klinik kohort (160 hasta, tedavi ve kontrol): demografik bilgiler, çarpık ve eşleştirilmiş ölçümler, ordinal evre ve ikili sonuç. Veri Seti Analizi, Tanımlayıcılar ve Tablo 1, karşılaştırma analizleri, Korelasyon ve Risk Ölçütleri ile deneyin. Benzetim verisidir, gerçek hasta yoktur.",
+ "Simulated diagnostic accuracy and agreement data (120 cases): a reference standard, a continuous marker and its dichotomized test, two measurement methods and two raters. Try Diagnostic Test, ROC Analysis and the agreement analyses (kappa, ICC, Bland-Altman). Simulated data, no real patients.": "Benzetimle üretilmiş tanısal doğruluk ve uyum verisi (120 olgu): referans standart, sürekli bir belirteç ve ondan türetilen ikili test, iki ölçüm yöntemi ve iki puanlayıcı. Tanısal Test, ROC Analizi ve uyum analizleri (kappa, ICC, Bland-Altman) ile deneyin. Benzetim verisidir, gerçek hasta yoktur.",
+ "akamedika_cohort": "akamedika_cohort",
+ "akamedika_diagnostic": "akamedika_diagnostic"
 }

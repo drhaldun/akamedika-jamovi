@@ -285,7 +285,7 @@ akmPairwiseChisq <- function(dep, group, adjust = "holm") {
         if (akmNeedsExact(tab))
             return(data.frame(g1 = lv[ij[1]], g2 = lv[ij[2]], diff = NA_real_,
                               stat = NA_real_, df = NA_real_, p = akmTablePExact(tab)))
-        ch <- suppressWarnings(stats::chisq.test(tab, correct = TRUE))   # 2×2 ikili karşılaştırma: Yates
+        ch <- suppressWarnings(stats::chisq.test(tab, correct = TRUE))   # pairwise 2×2 table: Yates correction
         data.frame(g1 = lv[ij[1]], g2 = lv[ij[2]], diff = NA_real_,
                    stat = unname(ch$statistic), df = unname(ch$parameter), p = ch$p.value)
     })

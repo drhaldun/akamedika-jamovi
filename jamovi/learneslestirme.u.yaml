@@ -1,0 +1,67 @@
+title: "Paired vs Independent Groups"
+name: learneslestirme
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: varName
+        format: string
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Population
+        children:
+          - type: TextBox
+            name: mu
+            format: number
+          - type: TextBox
+            name: sigma
+            format: number
+          - type: TextBox
+            name: delta
+            format: number
+          - type: TextBox
+            name: rho
+            format: number
+          - type: TextBox
+            name: n
+            format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Test
+        children:
+          - type: TextBox
+            name: alpha
+            format: number
+          - type: ComboBox
+            name: indepTest
+  - type: CollapseBox
+    label: Display
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: speed
+          - type: CheckBox
+            name: showCI
+          - type: CheckBox
+            name: showRho
+          - type: CheckBox
+            name: showNotes
+          - type: CheckBox
+            name: showHelp
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: lang

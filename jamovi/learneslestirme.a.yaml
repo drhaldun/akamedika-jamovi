@@ -1,0 +1,117 @@
+---
+name: learneslestirme
+title: "Paired vs Independent Groups"
+menuGroup: Akamedika Learn
+menuTitle: "Paired vs Independent Groups"
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Interactive simulation of a before-after study: the same people are
+        measured twice and every experiment is analysed with the paired t-test
+        and with an independent-samples t-test. The two tests find the same
+        mean difference but different standard errors, confidence intervals
+        and power; the gain of pairing depends on the correlation between the
+        two measurements. No data are needed.
+
+options:
+    - name: data
+      type: Data
+
+    - name: varName
+      title: Variable name
+      type: String
+      default: ''
+
+    - name: mu
+      title: Mean before
+      type: Number
+      default: 150
+
+    - name: sigma
+      title: SD (σ)
+      type: Number
+      default: 15
+      min: 0.001
+
+    - name: delta
+      title: Mean change (δ)
+      type: Number
+      default: -8
+
+    - name: rho
+      title: Correlation before–after (ρ)
+      type: Number
+      default: 0.7
+      min: -0.95
+      max: 0.95
+
+    - name: n
+      title: Number of people (n)
+      type: Integer
+      default: 12
+      min: 3
+      max: 500
+
+    - name: alpha
+      title: α
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.2
+
+    - name: indepTest
+      title: Independent test
+      type: List
+      options:
+        - name: welch
+          title: Welch t
+        - name: student
+          title: Student t
+      default: welch
+
+    - name: speed
+      title: Animation speed
+      type: List
+      options:
+        - name: slow
+          title: Slow
+        - name: normal
+          title: Normal
+        - name: fast
+          title: Fast
+      default: normal
+
+    - name: showCI
+      title: Confidence intervals panel
+      type: Bool
+      default: true
+
+    - name: showRho
+      title: Correlation and SE panel
+      type: Bool
+      default: true
+
+    - name: showNotes
+      title: Teaching notes and exercises
+      type: Bool
+      default: true
+
+    - name: showHelp
+      title: Panel explanations
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

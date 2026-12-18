@@ -31,7 +31,7 @@ render <- function(cls, opts, data, items, file) {
 d <- data.frame(g = factor(rep(c("Standart", "DusukKH", "Akdeniz"), each = 40)),
                 y = c(rnorm(40, 3, 0.9), rnorm(40, 6, 0.9), rnorm(40, 8.5, 0.7)))
 render("sayisalbagimsiz", list(deps = "y", group = "g", outlierMethod = "none", showNormality = TRUE,
-                            plotXTitle = "Diyet grubu", plotYTitle = "Kilo kaybı (kg)", plotXAngle = "a45", plotZero = TRUE),
+                            plotXTitle = "Diet group", plotYTitle = "Weight loss (kg)", plotXAngle = "a45", plotZero = TRUE),
        d, c("plot", "hist", "qq"), "secim_anova")
 d2 <- data.frame(g = factor(rep(c("A", "B"), c(25, 30))), y = c(rexp(25, 1), rexp(30, 0.4)))
 render("sayisalbagimsiz", list(deps = "y", group = "g", plotDiff = TRUE), d2, "plot", "secim_mwu")

@@ -4,7 +4,8 @@
 invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
 suppressPackageStartupMessages(library(jmvcore))
 for (f in c("R/00-learn.R", "R/00-lang.R", "R/ornekdagilim.h.R", "R/ornekdagilim.b.R",
-           "R/saglamlik.h.R", "R/saglamlik.b.R")) source(f, encoding = "UTF-8")
+           "R/saglamlik.h.R", "R/saglamlik.b.R", "R/learneslestirme.h.R", "R/learneslestirme.b.R"))
+    source(f, encoding = "UTF-8")
 dir.create("tests/out", showWarnings = FALSE)
 page <- function(file, ..., fun = ornekdagilim) {
     r <- fun(...)
@@ -21,3 +22,4 @@ page("learn_skewed.html", shape = "right", mu = 10, sigma = 8, n = 5, stat = "me
 page("learn_binary.html", shape = "binary", p = 0.05, n = 10)
 page("learn_robust2.html", fun = saglamlik)
 page("learn_robust3.html", fun = saglamlik, k = "three")
+page("learn_paired.html", fun = learneslestirme, varName = "Systolic BP (mmHg)")

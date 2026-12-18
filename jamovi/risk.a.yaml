@@ -112,7 +112,7 @@ options:
       default: true
 
     - name: lang
-      title: Sonuç dili / Results language
+      title: Results language
       type: List
       options:
         - name: auto

@@ -67,7 +67,7 @@ akmT1Private <- function() list(
                 list(p = w$p, txt = paste0("F(", akmFmt(w$df1, 0), ", ", akmFmt(w$df2, 1), ") = ", akmFmt(w$F, 2)))
             },
             chisq = {
-                w <- suppressWarnings(stats::chisq.test(table(g, y), correct = TRUE))   # yalnız 2×2'de Yates uygulanır
+                w <- suppressWarnings(stats::chisq.test(table(g, y), correct = TRUE))   # Yates correction applies to 2×2 tables only
                 list(p = w$p.value, txt = paste0("χ²(", w$parameter, ") = ", akmFmt(w$statistic, 2)))
             },
             fisher = , fisher_rxc = list(p = akmGroupP(code, y, g), txt = .('exact test')),

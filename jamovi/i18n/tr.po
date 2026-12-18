@@ -112,24 +112,33 @@ msgstr "%{ci} güven aralığı"
 msgid "{g} (n = {n})"
 msgstr "{g} (n = {n})"
 
+#: R/learneslestirme.b.R
+msgid ""
+"{k} experiments with a true change of {d}: power of each test (higher is "
+"better):"
+msgstr "Gerçek değişimin {d} olduğu {k} deney: her testin gücü (yüksek olan iyidir):"
+
 #: R/saglamlik.b.R
 msgid ""
 "{k} experiments with a true difference: power of each test (higher is "
 "better):"
 msgstr "Gerçek fark varken {k} deney: testlerin gücü (yüksek olan daha iyi):"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid ""
 "{k} experiments with equal means (H0 true); expected share of significant "
 "results: {alpha}%."
 msgstr "Ortalamalar eşitken (H0 doğru) {k} deney; beklenen anlamlı sonuç payı: %{alpha}."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid ""
 "{k} experiments. Green band: Bradley's robustness criterion ({lo}%–{hi}%); "
 "whiskers: 95% CI of the simulated rate."
 msgstr "{k} deney. Yeşil bant: Bradley robustluk ölçütü (%{lo}–%{hi}); bıyıklar: simüle edilen oranın %95 GA'sı."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "{k} experiments. Whiskers: 95% CI of the simulated power."
 msgstr "{k} deney. Bıyıklar: simüle edilen gücün %95 GA'sı."
@@ -138,6 +147,7 @@ msgstr "{k} deney. Bıyıklar: simüle edilen gücün %95 GA'sı."
 msgid "{label}: {d} ({ci}% CI {lo} to {hi})"
 msgstr "{label}: {d} (%{ci} GA {lo} – {hi})"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 msgid "{level}% CI"
 msgstr "%{level} GA"
@@ -248,16 +258,19 @@ msgstr "{t} negatif"
 msgid "{t} positive"
 msgstr "{t} pozitif"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "{test}: {pct}%: conservative, fewer false alarms than α at the cost of power."
 msgstr "{test}: %{pct}: tutucu; α'dan az yanlış alarm, ama güç kaybı pahasına."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid ""
 "{test}: {pct}%: just outside Bradley's band, but the 95% CI of the simulated "
 "rate ({lo}%–{hi}%) still reaches it: add more experiments before judging."
 msgstr "{test}: %{pct}: Bradley bandının hemen dışında, ama simüle edilen oranın %95 GA'sı (%{lo}–%{hi}) banda hâlâ değiyor: karar vermeden önce deney ekleyin."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "{test}: {pct}%: liberal, too many false alarms."
 msgstr "{test}: %{pct}: liberal; yanlış alarm çok fazla."
@@ -268,10 +281,12 @@ msgid ""
 "differences, not false alarms; Bradley's criterion does not apply."
 msgstr "{test}: %{pct}: bu senaryoda medyanlar farklı; bu sonuçlar yanlış alarm değil, gerçek farktır. Bradley ölçütü uygulanmaz."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "{test}: {pct}%: within Bradley's criterion, the test keeps its α."
 msgstr "{test}: %{pct}: Bradley ölçütü içinde; test α'sını koruyor."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "{test}: power {pct}%"
 msgstr "{test}: güç %{pct}"
@@ -290,6 +305,7 @@ msgstr "{v}: hastalığı olan ve olmayan en az ikişer vaka gereklidir."
 msgid "{v}: diagnostic accuracy at cut-off {cut}"
 msgstr "{v}: {cut} eşik değerinde tanısal doğruluk"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "{v}%"
 msgstr "%{v}"
@@ -342,6 +358,10 @@ msgstr "1 (referans)"
 msgid "1 − Specificity (false positive rate)"
 msgstr "1 − Özgüllük (yanlış pozitif oranı)"
 
+#: R/learneslestirme.b.R
+msgid "1. Population: the same people are measured twice (ρ = {rho})"
+msgstr "1. Evren: aynı kişiler iki kez ölçülür (ρ = {rho})"
+
 #: R/ornekdagilim.b.R
 msgid "1. Population: the samples are drawn from here"
 msgstr "1. Evren (popülasyon): örneklemler buradan çekilir"
@@ -365,6 +385,10 @@ msgstr "10,90"
 #: R/00-secim.R
 msgid "2 × 2 table: χ² with Yates continuity correction."
 msgstr "2 × 2 tablo: Yates süreklilik düzeltmeli ki-kare."
+
+#: R/learneslestirme.b.R
+msgid "2. Latest experiment: each line is one person (n = {n})"
+msgstr "2. Son deney: her çizgi bir kişi (n = {n})"
 
 #: R/saglamlik.b.R
 msgid "2. Latest experiment: one sample from each group and the p value of each test"
@@ -407,6 +431,12 @@ msgstr "3 ve üstü"
 #: R/decision.R
 msgid "3 or more (k = {k})"
 msgstr "3 ve üstü (k = {k})"
+
+#: R/learneslestirme.b.R
+msgid ""
+"3. {level}% confidence intervals of the last {k} experiments: two intervals "
+"from the same data"
+msgstr "3. Son {k} deneyin %{level} güven aralıkları: aynı veriden iki aralık"
 
 #: R/saglamlik.b.R
 msgid ""
@@ -455,9 +485,19 @@ msgstr "4. Son {k} örneklemin %{level} güven aralıkları (yeşil: gerçek de�
 msgid "4. Distribution of the p values (orange: the first bin, p < 0.05)"
 msgstr "4. p değerlerinin dağılımı (turuncu: ilk dilim, p < 0.05)"
 
+#: R/learneslestirme.b.R
+msgid ""
+"4. False alarm rate (type I error): share of experiments with p < {alpha} "
+"although there is no true change"
+msgstr "4. Yanlış alarm oranı (I. tip hata): gerçek değişim olmadığı halde p < {alpha} bulunan deneylerin payı"
+
 #: testsihirbaz/ui[1][0][2].label
 msgid "4. Groups are"
 msgstr "4. Gruplar"
+
+#: R/learneslestirme.b.R
+msgid "4. Power: share of experiments with p < {alpha}, detecting the true change"
+msgstr "4. Güç: p < {alpha} bulunan, yani gerçek değişimi yakalayan deneylerin payı"
 
 #: iliski/options/plotXAngle/a45.title
 #: kategorikbagimli/options/plotXAngle/a45.title
@@ -470,6 +510,10 @@ msgstr "45°"
 #: testsihirbaz/ui[1][0][3].label
 msgid "5. Continuous outcome"
 msgstr "5. Sayısal sonuç değişkeni"
+
+#: R/learneslestirme.b.R
+msgid "5. Correlation and standard error"
+msgstr "5. Korelasyon ve standart hata"
 
 #: testsihirbaz/ui[1][0][4].label
 msgid "5. Nominal outcome"
@@ -599,6 +643,12 @@ msgid ""
 "is poor."
 msgstr "Oran 0'dan küçük ya da 1'den büyük olamaz: p ± z × SH bir sınırı aşıyorsa aralık o sınırda kesilir. Beklenen olay sayısı bu kadar azken normal yaklaşım iyi çalışmaz."
 
+#: R/learneslestirme.b.R
+msgid ""
+"A rare situation: whoever is high before is low after. The differences vary "
+"more, and this time the paired test is the weaker one."
+msgstr "Nadir bir durum: öncesi yüksek olanın sonrası düşük. Farklar daha çok değişir ve bu kez eşleştirilmiş test daha zayıf kalır."
+
 #: R/veriseti.b.R
 msgid ""
 "A row with several variables: they are missing in exactly the same cases "
@@ -660,6 +710,13 @@ msgstr "Doğruluk"
 msgid "Accuracy at the cut-off"
 msgstr "Eşik değerde doğruluk"
 
+#: R/learneslestirme.b.R
+msgid ""
+"Add 1000 experiments with the default settings. How much more often does the "
+"paired test find the change?"
+msgstr "Varsayılan ayarlarla 1000 deney ekleyin. Eşleştirilmiş test değişimi ne kadar daha sık yakalıyor?"
+
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid ""
 "Add at least {n} experiments to evaluate the tests (the smaller α, the more "
@@ -681,6 +738,10 @@ msgstr "Ek testler"
 #: R/00-secim.R
 msgid "Adjusted p: {m}."
 msgstr "Düzeltilmiş p: {m}."
+
+#: R/learneslestirme.b.R
+msgid "after"
+msgstr "sonrası"
 
 #: R/veriseti.b.R
 msgid ""
@@ -807,6 +868,8 @@ msgstr "Akamedika"
 
 #: package/analyses/ornekdagilim.menuGroup
 #: package/analyses/saglamlik.menuGroup
+#: package/analyses/learneslestirme.menuGroup
+#: learneslestirme/options.menuGroup
 #: ornekdagilim/options.menuGroup
 #: saglamlik/options.menuGroup
 msgid "Akamedika Learn"
@@ -815,6 +878,14 @@ msgstr "Akamedika Learn"
 #: package.title
 msgid "Akamedika Medical Statistics"
 msgstr "Akamedika Medikal İstatistik"
+
+#: package/datasets/akamedika_cohort.name
+msgid "akamedika_cohort"
+msgstr "akamedika_cohort"
+
+#: package/datasets/akamedika_diagnostic.name
+msgid "akamedika_diagnostic"
+msgstr "akamedika_diagnostic"
 
 #: R/00-table1.R
 msgid "All characteristics were balanced between the groups (all SMD ≤ 0.1)."
@@ -910,6 +981,15 @@ msgid ""
 "the share to expect."
 msgstr "Sıra istatistiklerine dayanan aralığın kapsaması tam olarak %{level} olamaz. n = {n} iken x({k})–x({k2}) aralığının medyanı içerme oranı %{cov}; beklenmesi gereken oran budur."
 
+#: R/learneslestirme.b.R
+msgid ""
+"Analysing paired data with an independent t-test gives the right mean "
+"difference but a standard error that is too large: the interval is too wide, "
+"a true change can be missed, and with no change the test gives fewer false "
+"alarms than α. Pairing is not a choice made at the analysis: it follows from "
+"how the data were collected."
+msgstr "Eşleştirilmiş veriyi bağımsız t testiyle analiz etmek ortalama farkı doğru bulur ama standart hatayı fazla büyük hesaplar: aralık gereğinden geniş olur, gerçek bir değişim kaçabilir, değişim yokken de test α'dan az yanlış alarm verir. Eşleştirme analiz sırasında yapılan bir seçim değildir; verinin nasıl toplandığından gelir."
+
 #: R/decision.R
 msgid "AND"
 msgstr "VE"
@@ -923,6 +1003,7 @@ msgstr "Anderson-Darling"
 msgid "Anderson-Darling p"
 msgstr "Anderson-Darling p"
 
+#: learneslestirme/options/speed.title
 #: ornekdagilim/options/speed.title
 #: saglamlik/options/speed.title
 msgid "Animation speed"
@@ -1076,6 +1157,7 @@ msgstr "H0'daki AUC"
 msgid "AUC under the null hypothesis"
 msgstr "Sıfır hipotezindeki AUC"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/saglamlik.b.R
 msgid "Auto"
@@ -1160,11 +1242,27 @@ msgid ""
 "non-parametric (or robust) method was used."
 msgstr "Örneklem küçük olduğu ve veriler normal dağılmadığı için parametrik olmayan (ya da robust) bir yöntem kullanıldı."
 
+#: R/learneslestirme.b.R
+msgid "before"
+msgstr "öncesi"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Before and after are unrelated: pairing gains nothing and the two tests have "
+"about the same power."
+msgstr "Öncesi ile sonrası ilişkisiz: eşleştirmenin kazancı kalmaz, iki testin gücü hemen hemen aynı olur."
+
 #: R/veriseti.b.R
 msgid ""
 "Before the analysis, the dataset was checked for variable types, value "
 "labels, distinct values and data-quality problems."
 msgstr "Analizden önce veri seti değişken türleri, değer etiketleri, farklı değerler ve veri kalitesi sorunları açısından kontrol edilmiştir."
+
+#: R/learneslestirme.b.R
+msgid ""
+"Before: μ = {mu}, σ = {s} · after: μ = {mu2}, σ = {s} · correlation ρ = "
+"{rho} · SD of the differences σ√(2(1 − ρ)) = {sd}"
+msgstr "Öncesi: μ = {mu}, σ = {s} · sonrası: μ = {mu2}, σ = {s} · korelasyon ρ = {rho} · farkların SS'si σ√(2(1 − ρ)) = {sd}"
 
 #: R/00-secim.R
 #: R/tanimlayici.b.R
@@ -1531,6 +1629,20 @@ msgstr "Ki-kare testi (2 × 2 tabloda Yates düzeltmeli)"
 msgid "Chi-square test, non-central chi-square distribution."
 msgstr "Ki-kare testi, merkezi olmayan ki-kare dağılımı."
 
+#: R/learneslestirme.b.R
+msgid "Choose “Negative correlation”. Which test is stronger now, and why?"
+msgstr "“Negatif korelasyon” senaryosunu seçin. Şimdi hangi test daha güçlü, neden?"
+
+#: R/learneslestirme.b.R
+msgid "Choose “No correlation”. Why do the two tests now have almost the same power?"
+msgstr "“Korelasyon yok” senaryosunu seçin. İki testin gücü neden neredeyse aynı?"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Choose “No difference” and add 1000 experiments. Do both tests keep α? What "
+"does the false alarm rate of the independent test tell you?"
+msgstr "“Fark yok” senaryosunu seçip 1000 deney ekleyin. İki test de α'yı koruyor mu? Bağımsız testin yanlış alarm oranı size ne söylüyor?"
+
 #: R/ornekdagilim.b.R
 msgid ""
 "Choose the median as the statistic in a normal population: is its SE larger "
@@ -1850,6 +1962,10 @@ msgstr "Güven aralığı paneli"
 msgid "Confidence intervals are not adjusted for multiple comparisons."
 msgstr "Güven aralıkları çoklu karşılaştırma için düzeltilmemiştir."
 
+#: learneslestirme/options/showCI.title
+msgid "Confidence intervals panel"
+msgstr "Güven aralıkları paneli"
+
 #: R/orneklem.b.R
 #: risk/options/ciWidth.title
 #: riskhesap/options/ciWidth.title
@@ -1959,6 +2075,14 @@ msgstr "Sayısal (sürekli)? (sayılar metin olarak saklanmış)"
 msgid "Correlation"
 msgstr "Korelasyon"
 
+#: learneslestirme/options/showRho.title
+msgid "Correlation and SE panel"
+msgstr "Korelasyon ve SH paneli"
+
+#: learneslestirme/options/rho.title
+msgid "Correlation before–after (ρ)"
+msgstr "Öncesi–sonrası korelasyon (ρ)"
+
 #: R/00-secim.R
 msgid "Correlation coefficient and 95% confidence interval"
 msgstr "Korelasyon katsayısı ve %95 güven aralığı"
@@ -2022,6 +2146,13 @@ msgstr "Birikimli oran"
 #: R/tanimlayici.b.R
 msgid "Cumulative valid %"
 msgstr "Birikimli geçerli %"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Curve: √(1 − ρ), the paired standard error as a share of the independent one "
+"(equal SDs). Dots: the ratio observed in the simulation at the correlations "
+"you tried; orange: the current ρ."
+msgstr "Eğri: √(1 − ρ), eşleştirilmiş standart hatanın bağımsız standart hataya oranı (SS'ler eşitken). Noktalar: denediğiniz korelasyonlarda simülasyonda gözlenen oran; turuncu: şu anki ρ."
 
 #: R/ornekdagilim.b.R
 msgid ""
@@ -2129,6 +2260,7 @@ msgstr "Ondalık basamak"
 msgid "Decimals"
 msgstr "Ondalıklar"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 #: iliski/results/pairs.template/checks.columns.title
 #: kategorikbagimli/results/checks.columns.title
@@ -2317,6 +2449,7 @@ msgstr "Tanısal testler ve sağkalım"
 msgid "Dichotomous"
 msgstr "İki kategorili (dikotom)"
 
+#: R/learneslestirme.b.R
 #: iliski/results/pairs.template/estimates.columns.title
 #: iliski/results/pairs.template/posthoc.columns.title
 #: kategorikbagimli/results/estimates.columns.title
@@ -2341,6 +2474,10 @@ msgstr "Fark (%): {a} − {b}"
 #: R/00-table1.R
 msgid "Difference (95% CI)"
 msgstr "Fark (%95 GA)"
+
+#: R/learneslestirme.b.R
+msgid "difference (after − before)"
+msgstr "fark (sonrası − öncesi)"
 
 #: tanimlayici/options/showDiff.title
 msgid "Difference (CI)"
@@ -2458,6 +2595,7 @@ msgstr "Hastalık var"
 msgid "Dispersion"
 msgstr "Yayılım"
 
+#: learneslestirme/ui[3].label
 #: ornekdagilim/ui[3].label
 #: saglamlik/ui[3].label
 msgid "Display"
@@ -2540,6 +2678,15 @@ msgid ""
 "the long run about {level}% of such intervals contain the true value. In a "
 "single study you cannot know whether your interval is a green or a red one."
 msgstr "Her çizgi bir örneklemin güven aralığıdır; sanki birçok araştırmacı aynı çalışmayı ayrı ayrı yapmış gibi. Yeşil aralıklar gerçek değeri (turuncu kesikli çizgi) kapsar, kırmızılar kaçırır. %{level} güven aralığı, uzun vadede bu tür aralıkların yaklaşık %{level} kadarının gerçek değeri kapsaması demektir. Tek bir çalışmada kendi aralığınızın yeşil mi kırmızı mı olduğunu bilemezsiniz."
+
+#: R/learneslestirme.b.R
+msgid ""
+"Each pair of lines comes from one experiment, the newest on top: blue is the "
+"paired interval, grey the independent interval from the same data. Faded "
+"intervals cross 0 (not significant). The paired intervals are clearly "
+"shorter: with the same people and the same data, pairing gives a more "
+"precise estimate. The orange dashed line is the true change."
+msgstr "Her çizgi çifti bir deneyden gelir, en yenisi en üstte: mavi eşleştirilmiş aralık, gri aynı veriden bağımsız aralıktır. Soluk aralıklar 0'ı içerir (anlamsız). Eşleştirilmiş aralıklar belirgin biçimde kısadır: aynı kişiler ve aynı veriyle eşleştirme daha kesin bir tahmin verir. Turuncu kesikli çizgi gerçek değişimdir."
 
 #: R/veriseti.b.R
 msgid ""
@@ -2624,6 +2771,7 @@ msgstr "Boş sütunlar ve tasarım gereği eksik (uygulanamaz) değişkenler ör
 msgid "Empty or almost empty rows"
 msgstr "Boş ya da neredeyse boş satırlar"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/saglamlik.b.R
 msgid "en-US"
@@ -2632,6 +2780,7 @@ msgstr "tr-TR"
 #: iliski/options/lang/en.title
 #: kategorikbagimli/options/lang/en.title
 #: kategorikbagimsiz/options/lang/en.title
+#: learneslestirme/options/lang/en.title
 #: ornekdagilim/options/lang/en.title
 #: orneklem/options/lang/en.title
 #: risk/options/lang/en.title
@@ -2756,6 +2905,7 @@ msgstr "Excel formül hataları: {ex}; formülü Excel’de düzeltin (hücre an
 msgid "Excellent"
 msgstr "Mükemmel"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/saglamlik.b.R
 msgid "Exercises"
@@ -2930,6 +3080,7 @@ msgstr "Yanlış negatif (c)"
 msgid "False positive (b)"
 msgstr "Yanlış pozitif (b)"
 
+#: learneslestirme/options/speed/fast.title
 #: ornekdagilim/options/speed/fast.title
 #: saglamlik/options/speed/fast.title
 msgid "Fast"
@@ -3404,6 +3555,17 @@ msgid ""
 "test found the difference (higher is better)."
 msgstr "Her testin bütün deneylerde ne sıklıkla “anlamlı” dediği. Gerçekte fark yoksa bu oran yanlış alarm oranıdır ve α'ya (genellikle %5) yakın olmalıdır; yeşil bant kabul edilebilir aralıktır (Bradley ölçütü). Bandın üstündeki çubuk fazla yanlış alarm, altındaki gereğinden temkinli bir test demektir. Bıyıklar simülasyonun kendi belirsizliğini gösterir. Çubuk renkleri: yeşil bandın içinde, kırmızı dışında, turuncu henüz belirsiz, gri karar için deney henüz yetersiz. Gerçek bir fark varsa aynı panel gücü gösterir: testin farkı yakaladığı deneylerin oranı (yüksek olan iyidir)."
 
+#: R/learneslestirme.b.R
+msgid ""
+"How often each test says “significant” over all experiments. With a true "
+"change this is the power: the share of experiments in which the test found "
+"the change (higher is better). With no true change (scenario “No "
+"difference”) the same panel shows the false alarm rate, which should be "
+"close to α; the green band is the acceptable range (Bradley's criterion): "
+"green inside the band, red outside, orange not yet clear, faded not enough "
+"experiments yet. The whiskers show the uncertainty of the simulation itself."
+msgstr "Her testin bütün deneylerde ne sıklıkla “anlamlı” dediği. Gerçek bir değişim varsa bu güçtür: testin değişimi yakaladığı deneylerin payı (yüksek olan iyidir). Gerçek değişim yoksa (“Fark yok” senaryosu) aynı panel yanlış alarm oranını gösterir; bu oran α'ya yakın olmalıdır. Yeşil bant kabul edilebilir aralıktır (Bradley ölçütü): yeşil bandın içinde, kırmızı dışında, turuncu henüz belirsiz, soluk renk karar için deney henüz yetersiz. Bıyıklar simülasyonun kendi belirsizliğini gösterir."
+
 #: iliski/results/instructions.title
 #: kategorikbagimli/results/instructions.title
 #: kategorikbagimsiz/results/instructions.title
@@ -3462,6 +3624,10 @@ msgstr "Kimlik ya da serbest metin"
 msgid "ID? (every value is unique)"
 msgstr "Kimlik? (her değer farklı)"
 
+#: R/learneslestirme.b.R
+msgid "if measured in different people"
+msgstr "farklı kişilerde ölçülseydi"
+
 #: R/testsihirbaz.b.R
 msgid "If significant, compare the measurements pairwise with Holm correction."
 msgstr "Anlamlıysa ölçümleri Holm düzeltmesiyle ikişer ikişer karşılaştırın."
@@ -3504,6 +3670,7 @@ msgid ""
 "estimated; the OR is reported."
 msgstr "Vaka-kontrol tasarımında risk, RR, risk farkı ve NNT hesaplanamaz; OR raporlanır."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "In practice (Akamedika decision rules)"
 msgstr "Uygulamada (Akamedika karar kuralları)"
@@ -3538,6 +3705,14 @@ msgstr "Kayıp payı eklenmiş"
 msgid "Independent (different cases)"
 msgstr "Bağımsız (farklı vakalar)"
 
+#: R/learneslestirme.b.R
+msgid "Independent (Student) t"
+msgstr "Bağımsız (Student) t"
+
+#: R/learneslestirme.b.R
+msgid "Independent (Welch) t"
+msgstr "Bağımsız (Welch) t"
+
 #: package/analyses/sayisalbagimsiz.menuTitle
 #: package/analyses/kategorikbagimsiz.menuTitle
 #: kategorikbagimsiz/options.menuTitle
@@ -3550,6 +3725,18 @@ msgid ""
 "Independent samples t-test, exact calculation with the non-central t "
 "distribution."
 msgstr "Bağımsız örneklemler t testi; merkezi olmayan t dağılımıyla kesin hesaplama."
+
+#: R/learneslestirme.b.R
+msgid "independent test"
+msgstr "bağımsız test"
+
+#: learneslestirme/options/indepTest.title
+msgid "Independent test"
+msgstr "Bağımsız test"
+
+#: R/learneslestirme.b.R
+msgid "independent: only the two group means are compared"
+msgstr "bağımsız: yalnız iki grubun ortalaması karşılaştırılır"
 
 #: tanisal/results/summary.columns.title
 msgid "Index test"
@@ -3583,6 +3770,17 @@ msgid ""
 "error, and the confidence interval of every sample is shown with the running "
 "coverage. No data are needed."
 msgstr "Standart hata ve güven aralığını öğretmek için etkileşimli simülasyon. Bir evrenden (normal, çarpık, düzgün, iki tepeli veya ikili) örneklemler çekilir; ortalamanın, medyanın veya oranın örnekleme dağılımı oluşur, yayılımı kuramsal standart hatayla karşılaştırılır ve her örneklemin güven aralığı birikimli kapsamayla gösterilir. Veri gerekmez."
+
+#: package/analyses/learneslestirme.description
+#: learneslestirme/options.description.main
+msgid ""
+"Interactive simulation of a before-after study: the same people are measured "
+"twice and every experiment is analysed with the paired t-test and with an "
+"independent-samples t-test. The two tests find the same mean difference but "
+"different standard errors, confidence intervals and power; the gain of "
+"pairing depends on the correlation between the two measurements. No data are "
+"needed."
+msgstr "Öncesi–sonrası çalışmanın etkileşimli simülasyonu: aynı kişiler iki kez ölçülür ve her deney hem eşleştirilmiş t testiyle hem bağımsız örneklem t testiyle analiz edilir. İki test aynı ortalama farkı bulur ama standart hataları, güven aralıkları ve güçleri farklıdır; eşleştirmenin kazancı iki ölçüm arasındaki korelasyona bağlıdır. Veri gerekmez."
 
 #: package/analyses/saglamlik.description
 #: saglamlik/options.description.main
@@ -3688,6 +3886,7 @@ msgstr "Sayısal değişken normal dağılıyor mu?"
 #: iliski/options/lang/auto.title
 #: kategorikbagimli/options/lang/auto.title
 #: kategorikbagimsiz/options/lang/auto.title
+#: learneslestirme/options/lang/auto.title
 #: ornekdagilim/options/lang/auto.title
 #: orneklem/options/lang/auto.title
 #: risk/options/lang/auto.title
@@ -4107,6 +4306,14 @@ msgstr "ortalama ± standart sapma"
 msgid "Mean and median dispersion"
 msgstr "Ortalama ve medyan yayılımı"
 
+#: learneslestirme/options/mu.title
+msgid "Mean before"
+msgstr "Öncesi ortalama"
+
+#: learneslestirme/options/delta.title
+msgid "Mean change (δ)"
+msgstr "Ortalama değişim (δ)"
+
 #: R/00-secim.R
 #: R/orneklem.b.R
 #: orneklem/options/meanDiff.title
@@ -4146,6 +4353,18 @@ msgstr "Grup 2 ortalaması"
 #: R/00-secim.R
 msgid "Mean rank difference"
 msgstr "Ortalama sıra farkı"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Mean standard error: paired {sp}, independent {si} (ratio {r}; expected √(1 "
+"− ρ) = {re})."
+msgstr "Ortalama standart hata: eşleştirilmiş {sp}, bağımsız {si} (oran {r}; beklenen √(1 − ρ) = {re})."
+
+#: R/learneslestirme.b.R
+msgid ""
+"Mean width: paired {wp}, independent {wi}. Intervals excluding 0 "
+"(significant): paired {sp} of {k}, independent {si} of {k}."
+msgstr "Ortalama genişlik: eşleştirilmiş {wp}, bağımsız {wi}. 0'ı dışlayan (anlamlı) aralık: eşleştirilmiş {k} aralıktan {sp}, bağımsız {k} aralıktan {si}."
 
 #: tanimlayici/options/plotErrType/ci.title
 msgid "Mean, CI"
@@ -4586,6 +4805,10 @@ msgstr "Negatif / pozitif oranı"
 msgid "Negative cases (without disease)"
 msgstr "Negatif vakalar (hastalık yok)"
 
+#: R/learneslestirme.b.R
+msgid "Negative correlation (ρ −0.5)"
+msgstr "Negatif korelasyon (ρ −0.5)"
+
 #: R/diagshared.R
 msgid "Negative likelihood ratio (LR−)"
 msgstr "Negatif olabilirlik oranı (LR−)"
@@ -4646,6 +4869,10 @@ msgstr "Hayır (en küçük n = {n})"
 msgid "No confidence interval is given for Cramér V."
 msgstr "Cramér V için güven aralığı verilmez."
 
+#: R/learneslestirme.b.R
+msgid "No correlation (ρ 0)"
+msgstr "Korelasyon yok (ρ 0)"
+
 #: R/veriseti.b.R
 msgid "No data"
 msgstr "Veri yok"
@@ -4662,12 +4889,17 @@ msgstr "Veri yok (boş sütun): silin ya da içe aktarmayı kontrol edin"
 msgid "No data-quality warnings."
 msgstr "Veri kalitesi uyarısı yok."
 
+#: R/learneslestirme.b.R
+msgid "No difference (δ 0)"
+msgstr "Fark yok (δ 0)"
+
 #: R/00-risk.R
 #: risk/results/exposures.template/table2x2.columns.title
 #: riskhesap/results/table2x2.columns.title
 msgid "No event"
 msgstr "Olay yok"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "No experiments yet."
 msgstr "Henüz deney yok."
@@ -4676,6 +4908,7 @@ msgstr "Henüz deney yok."
 msgid "No extreme values?"
 msgstr "Aşırı değer yok mu?"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 msgid "No intervals yet."
 msgstr "Henüz aralık yok."
@@ -4770,6 +5003,7 @@ msgid "None of the pairwise comparisons remained significant after correction."
 msgstr "Düzeltme sonrasında ikili karşılaştırmaların hiçbiri anlamlı kalmadı."
 
 #: R/ornekdagilim.b.R
+#: learneslestirme/options/speed/normal.title
 #: ornekdagilim/options/shape/normal.title
 #: ornekdagilim/options/speed/normal.title
 #: saglamlik/options/shape/normal.title
@@ -4916,10 +5150,12 @@ msgstr "Listelenmedi ({k}’den fazla kategori: serbest metin, kimlik ya da tari
 msgid "Not MCAR: missingness depends on the data (MAR or MNAR)"
 msgstr "MCAR değil: eksiklik veriye bağlı (MAR veya MNAR)"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "not significant ✓"
 msgstr "anlamlı değil ✓"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "not significant: difference missed ✗"
 msgstr "anlamlı değil: fark kaçırıldı ✗"
@@ -4927,6 +5163,13 @@ msgstr "anlamlı değil: fark kaçırıldı ✗"
 #: R/saglamlik.b.R
 msgid "not significant: median difference missed"
 msgstr "anlamlı değil: medyan farkı kaçırıldı"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Note the power of the paired test with n = 12. Then increase n in the "
+"options panel until the independent test reaches the same power: that many "
+"people would each group of an independent design need."
+msgstr "Eşleştirilmiş testin n = 12'deki gücünü not edin. Sonra ayar panelinde n'yi, bağımsız test aynı güce ulaşana kadar artırın: bağımsız bir tasarımda her grupta bu kadar kişi gerekir."
 
 #: R/00-table1.R
 msgid "Note."
@@ -4998,6 +5241,10 @@ msgstr "Grup / ölçüm sayısı"
 #: R/orneklem.b.R
 msgid "Number of participants"
 msgstr "Katılımcı sayısı"
+
+#: learneslestirme/options/n.title
+msgid "Number of people (n)"
+msgstr "Kişi sayısı (n)"
 
 #: tanimlayici/options/extremeN.title
 msgid "Number of values"
@@ -5104,6 +5351,7 @@ msgstr "OR: {g1} grubunda ‘{lvl}’ odds'unun {g2} grubundaki odds'a oranı (�
 msgid "of the total"
 msgstr "toplama göredir"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "One experiment"
 msgstr "Bir deney"
@@ -5116,6 +5364,18 @@ msgid ""
 "decision of each test. A single experiment can be lucky or unlucky; what "
 "matters is how the tests behave over thousands of experiments (panel 3)."
 msgstr "Tek bir deney tek bir gerçek araştırma gibidir: her gruptan bir örneklem çekilir (her nokta bir kişi; siyah çizgiler: ortalama ± SS) ve aynı veri üç ayrı testle analiz edilir. Tabloda her testin p değeri ve kararı var. Tek bir deney şanslı ya da şanssız olabilir; önemli olan, testlerin binlerce deneydeki davranışıdır (panel 3)."
+
+#: R/learneslestirme.b.R
+msgid ""
+"One experiment, like one real study. Left: each line is one person, from the "
+"value before to the value after; most lines go the same way although the "
+"people start at very different levels. Right: the same data analysed in two "
+"ways. The paired test uses each person's own difference (blue dots); the "
+"independent test compares only the two group means, as if they came from "
+"different people. Both find the same mean difference, but the paired "
+"interval (blue) is narrower than the independent one (grey). An interval "
+"that does not cross 0 means a significant result."
+msgstr "Tek bir deney, tek bir gerçek araştırma gibidir. Solda her çizgi bir kişidir ve öncesi değerinden sonrası değerine uzanır; kişiler çok farklı düzeylerden başlasa da çizgilerin çoğu aynı yöne gider. Sağda aynı veri iki biçimde analiz edilir. Eşleştirilmiş test her kişinin kendi farkını kullanır (mavi noktalar); bağımsız test, ölçümler farklı kişilerden gelmiş gibi yalnız iki grubun ortalamasını karşılaştırır. İkisi aynı ortalama farkı bulur, ama eşleştirilmiş aralık (mavi) bağımsız aralıktan (gri) dardır. 0'ı içermeyen aralık anlamlı sonuç demektir."
 
 #: R/saglamlik.b.R
 msgid "One experiment: compare the p values of the three tests in panel 2."
@@ -5478,6 +5738,27 @@ msgstr "Eşleştirilmiş örneklemler t testi"
 msgid "Paired samples t-test, exact calculation with the non-central t distribution."
 msgstr "Eşleştirilmiş örneklemler t testi; merkezi olmayan t dağılımıyla kesin hesaplama."
 
+#: R/learneslestirme.b.R
+msgid "paired SE / independent SE"
+msgstr "eşleştirilmiş SH / bağımsız SH"
+
+#: R/learneslestirme.b.R
+msgid "Paired t"
+msgstr "Eşleştirilmiş t"
+
+#: package/analyses/learneslestirme.title
+#: package/analyses/learneslestirme.menuTitle
+#: learneslestirme/options.title
+#: learneslestirme/options.menuTitle
+#: learneslestirme/ui.title
+#: learneslestirme/results.title
+msgid "Paired vs Independent Groups"
+msgstr "Eşleştirilmiş ve Bağımsız Gruplar"
+
+#: R/learneslestirme.b.R
+msgid "paired: each dot is one person's difference"
+msgstr "eşleştirilmiş: her nokta bir kişinin farkı"
+
 #: R/00-secim.R
 msgid "pairs"
 msgstr "değişken çifti"
@@ -5510,6 +5791,7 @@ msgstr "İkili tablolar: beklenen değer küçükse Fisher kesin testi (ana test
 msgid "Pairwise Wilcoxon"
 msgstr "İkili Wilcoxon"
 
+#: learneslestirme/options/showHelp.title
 #: ornekdagilim/options/showHelp.title
 #: saglamlik/options/showHelp.title
 msgid "Panel explanations"
@@ -5695,6 +5977,7 @@ msgstr "Zayıf"
 msgid "Poor (worse than chance)"
 msgstr "Uyum yok (şanstan kötü)"
 
+#: learneslestirme/ui[1][0].label
 #: ornekdagilim/ui[0][0].label
 msgid "Population"
 msgstr "Evren"
@@ -5965,6 +6248,13 @@ msgid ""
 "three tests. Then add 1000 experiments and compare how often each test is "
 "significant. Try the ready-made scenarios as well."
 msgstr "“Bir deney” düğmesine basın: her gruptan bir örneklem çekilir ve üç testle analiz edilir. Ardından 1000 deney ekleyin ve her testin ne sıklıkla anlamlı bulduğunu karşılaştırın. Hazır senaryoları da deneyin."
+
+#: R/learneslestirme.b.R
+msgid ""
+"Press “One experiment”: n people are measured before and after, and the same "
+"data are analysed with both tests. Then add 1000 experiments and compare how "
+"often each test finds the change. Try the scenarios as well."
+msgstr "“Bir deney” düğmesine basın: n kişi öncesi ve sonrası ölçülür, aynı veri iki testle analiz edilir. Ardından 1000 deney ekleyip her testin değişimi ne sıklıkla yakaladığını karşılaştırın. Senaryoları da deneyin."
 
 #: R/diagshared.R
 #: R/orneklem.b.R
@@ -6401,6 +6691,7 @@ msgstr "Gerekli örneklem büyüklüğü"
 msgid "Required total (larger of the two)"
 msgstr "Gerekli toplam (ikisinden büyük olan)"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/saglamlik.b.R
 msgid "Reset"
@@ -6428,6 +6719,28 @@ msgstr "Sonuç değişkenlerine göre sonuçlar"
 #: iliski/results/pairs.title
 msgid "Results by pair"
 msgstr "Değişken çiftlerine göre sonuçlar"
+
+#: iliski/options/lang.title
+#: kategorikbagimli/options/lang.title
+#: kategorikbagimsiz/options/lang.title
+#: learneslestirme/options/lang.title
+#: ornekdagilim/options/lang.title
+#: orneklem/options/lang.title
+#: risk/options/lang.title
+#: riskhesap/options/lang.title
+#: roc/options/lang.title
+#: saglamlik/options/lang.title
+#: sayisalbagimli/options/lang.title
+#: sayisalbagimsiz/options/lang.title
+#: tanimlayici/options/lang.title
+#: tanisal/options/lang.title
+#: tanisalhesap/options/lang.title
+#: testsihirbaz/options/lang.title
+#: uyumkategorik/options/lang.title
+#: uyumsayisal/options/lang.title
+#: veriseti/options/lang.title
+msgid "Results language"
+msgstr "Sonuç dili"
 
 #: iliski/options/rev1.title
 msgid "Reverse the categories (Variables)"
@@ -6665,6 +6978,13 @@ msgstr "“Küçük grubun varyansı büyük” senaryosunda 1000 deney yapın. 
 msgid "Run the recommended test"
 msgstr "Önerilen testi çalıştır"
 
+#: R/learneslestirme.b.R
+msgid ""
+"Same data, same mean difference ({d}). The standard error of the paired test "
+"is {sp}, that of the independent test {si}: pairing removes the differences "
+"between people from the calculation."
+msgstr "Aynı veri, aynı ortalama fark ({d}). Eşleştirilmiş testin standart hatası {sp}, bağımsız testinki {si}: eşleştirme, kişiler arasındaki farkları hesaptan çıkarır."
+
 #: tanisal/options/prevMode/sample.title
 #: tanisalhesap/options/prevMode/sample.title
 msgid "Sample prevalence"
@@ -6752,6 +7072,7 @@ msgstr "Veriye kaydet"
 msgid "Scale"
 msgstr "Ölçek"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "Scenarios:"
 msgstr "Senaryolar:"
@@ -6766,6 +7087,7 @@ msgstr "Senaryolar:"
 msgid "SD"
 msgstr "SS"
 
+#: learneslestirme/options/sigma.title
 #: saglamlik/options/sd1.title
 #: saglamlik/options/sd2.title
 #: saglamlik/options/sd3.title
@@ -6786,6 +7108,7 @@ msgstr "SS %{ci} GA üst"
 msgid "SD of the differences"
 msgstr "Farkların SS'si"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/tanimlayici.b.R
 #: roc/results/aucTable.columns.title
@@ -6869,6 +7192,7 @@ msgid ""
 "intervals and the share of red intervals."
 msgstr "Güven düzeyini %90 ve %99 yapın: aralıkların genişliğini ve kırmızı aralıkların payını karşılaştırın."
 
+#: R/learneslestirme.b.R
 #: veriseti/ui[1].label
 msgid "Settings"
 msgstr "Ayarlar"
@@ -6942,10 +7266,12 @@ msgstr "Anlamlılık düzeyi (α)"
 msgid "Significant pairwise differences: {pairs}."
 msgstr "Anlamlı ikili farklar: {pairs}."
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "significant: difference detected ✓"
 msgstr "anlamlı: fark yakalandı ✓"
 
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 msgid "significant: false alarm ✗"
 msgstr "anlamlı: yanlış alarm ✗"
@@ -6954,6 +7280,23 @@ msgstr "anlamlı: yanlış alarm ✗"
 msgid "significant: the medians differ ✓"
 msgstr "anlamlı: medyanlar farklı ✓"
 
+#: package/datasets/akamedika_cohort.description
+msgid ""
+"Simulated clinical cohort (160 patients, treatment vs control) with "
+"demographics, skewed and paired measures, an ordinal stage and a binary "
+"outcome. Try Dataset Analysis, Descriptives and Table 1, the comparison "
+"analyses, Correlation and Risk Measures. Simulated data, no real patients."
+msgstr "Benzetimle üretilmiş klinik kohort (160 hasta, tedavi ve kontrol): demografik bilgiler, çarpık ve eşleştirilmiş ölçümler, ordinal evre ve ikili sonuç. Veri Seti Analizi, Tanımlayıcılar ve Tablo 1, karşılaştırma analizleri, Korelasyon ve Risk Ölçütleri ile deneyin. Benzetim verisidir, gerçek hasta yoktur."
+
+#: package/datasets/akamedika_diagnostic.description
+msgid ""
+"Simulated diagnostic accuracy and agreement data (120 cases): a reference "
+"standard, a continuous marker and its dichotomized test, two measurement "
+"methods and two raters. Try Diagnostic Test, ROC Analysis and the agreement "
+"analyses (kappa, ICC, Bland-Altman). Simulated data, no real patients."
+msgstr "Benzetimle üretilmiş tanısal doğruluk ve uyum verisi (120 olgu): referans standart, sürekli bir belirteç ve ondan türetilen ikili test, iki ölçüm yöntemi ve iki puanlayıcı. Tanısal Test, ROC Analizi ve uyum analizleri (kappa, ICC, Bland-Altman) ile deneyin. Benzetim verisidir, gerçek hasta yoktur."
+
+#: learneslestirme/results/sim.title
 #: ornekdagilim/results/sim.title
 #: saglamlik/results/sim.title
 msgid "Simulation"
@@ -6994,6 +7337,7 @@ msgstr "Çok zayıf"
 msgid "Slope = {b}; suggested power transformation = {p}"
 msgstr "Eğim = {b}; önerilen kuvvet dönüşümü = {p}"
 
+#: learneslestirme/options/speed/slow.title
 #: ornekdagilim/options/speed/slow.title
 #: saglamlik/options/speed/slow.title
 msgid "Slow"
@@ -7027,27 +7371,6 @@ msgstr "SMD: standardize ortalama farkı (kategorik değişkenlerde Yang-Dalton)
 #: R/tanimlayici.b.R
 msgid "Solid line: density."
 msgstr "Düz çizgi: yoğunluk."
-
-#: iliski/options/lang.title
-#: kategorikbagimli/options/lang.title
-#: kategorikbagimsiz/options/lang.title
-#: ornekdagilim/options/lang.title
-#: orneklem/options/lang.title
-#: risk/options/lang.title
-#: riskhesap/options/lang.title
-#: roc/options/lang.title
-#: saglamlik/options/lang.title
-#: sayisalbagimli/options/lang.title
-#: sayisalbagimsiz/options/lang.title
-#: tanimlayici/options/lang.title
-#: tanisal/options/lang.title
-#: tanisalhesap/options/lang.title
-#: testsihirbaz/options/lang.title
-#: uyumkategorik/options/lang.title
-#: uyumsayisal/options/lang.title
-#: veriseti/options/lang.title
-msgid "Sonuç dili / Results language"
-msgstr "Sonuç dili / Results language"
 
 #: R/decision.R
 msgid "Spearman's rho"
@@ -7184,6 +7507,7 @@ msgstr "Ortalamanın SH'si"
 msgid "Stem-and-leaf"
 msgstr "Gövde-yaprak"
 
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/saglamlik.b.R
 msgid "Stop"
@@ -7204,6 +7528,10 @@ msgid ""
 "> 0.7 strong."
 msgstr "İlişkinin gücü (|katsayı|): < 0,3 zayıf, 0,3–0,7 orta, > 0,7 güçlü."
 
+#: R/learneslestirme.b.R
+msgid "Strong correlation (ρ 0.8)"
+msgstr "Güçlü korelasyon (ρ 0.8)"
+
 #: saglamlik/options/shape/skewStrong.title
 msgid "Strongly right-skewed (e.g. CRP)"
 msgstr "Belirgin sağa çarpık (ör. CRP)"
@@ -7223,6 +7551,10 @@ msgstr "Belirgin çarpık, küçük n"
 #: sayisalbagimsiz/options/twoGroupTest/levene.title
 msgid "Student or Welch by Levene"
 msgstr "Levene'e göre Student veya Welch"
+
+#: learneslestirme/options/indepTest/student.title
+msgid "Student t"
+msgstr "Student t"
 
 #: R/saglamlik.b.R
 msgid "Student t and unequal variances"
@@ -7420,11 +7752,13 @@ msgstr "hedef özgüllük"
 msgid "Target value"
 msgstr "Hedef değer"
 
+#: learneslestirme/results/notes.title
 #: ornekdagilim/results/notes.title
 #: saglamlik/results/notes.title
 msgid "Teaching notes"
 msgstr "Öğretim notları"
 
+#: learneslestirme/options/showNotes.title
 #: ornekdagilim/options/showNotes.title
 #: saglamlik/options/showNotes.title
 msgid "Teaching notes and exercises"
@@ -7443,6 +7777,7 @@ msgid "Template text: check it against your study and edit before use."
 msgstr "Şablon metindir: kullanmadan önce çalışmanıza göre kontrol edip düzenleyin."
 
 #: R/00-tanisal.R
+#: R/learneslestirme.b.R
 #: R/saglamlik.b.R
 #: iliski/results/summary.columns.title
 #: iliski/results/pairs.template/test.columns.title
@@ -7453,6 +7788,7 @@ msgstr "Şablon metindir: kullanmadan önce çalışmanıza göre kontrol edip d
 #: kategorikbagimsiz/results/summary.columns.title
 #: kategorikbagimsiz/results/deps.template/test.columns.title
 #: kategorikbagimsiz/results/deps.template/extra.columns.title
+#: learneslestirme/ui[2][0].label
 #: sayisalbagimli/results/test.columns.title
 #: sayisalbagimli/results/extra.columns.title
 #: sayisalbagimli/results/normality.columns.title
@@ -7568,11 +7904,21 @@ msgid ""
 "(harm) {h})."
 msgstr "Risk farkının güven aralığı 0’ı içerdiği için NNT’nin güven aralığı sonsuzdan geçer (NNT (yarar) {b} … ∞ … NNH (zarar) {h})."
 
+#: R/learneslestirme.b.R
+msgid "The correlation and the change set in the options panel."
+msgstr "Ayar panelindeki korelasyon ve değişim."
+
 #: R/00-secim.R
 msgid ""
 "The correlation coefficient is chosen from the types of the two variables "
 "(continuous, ordinal, dichotomous, nominal) and their distribution."
 msgstr "Korelasyon katsayısı iki değişkenin türüne (sürekli, sıralı, ikili, nominal) ve dağılımına göre seçilir."
+
+#: R/learneslestirme.b.R
+msgid ""
+"The correlation is close to zero or negative: pairing gains nothing here "
+"(with a negative correlation the paired standard error is even larger)."
+msgstr "Korelasyon sıfıra yakın ya da negatif: burada eşleştirmenin kazancı yok (korelasyon negatifse eşleştirilmiş standart hata daha da büyük)."
 
 #: R/00-secim.R
 msgid "The data were normally distributed and there were no extreme values."
@@ -7662,6 +8008,13 @@ msgstr "Gruplar {v} açısından anlamlı farklılık gösterdi; diğer özellik
 #: R/orneklem.b.R
 msgid "The hazard ratio must differ from 1."
 msgstr "Hazard oranı 1'den farklı olmalıdır."
+
+#: R/learneslestirme.b.R
+msgid ""
+"The independent test is too cautious with these data: it overestimates the "
+"standard error, so its false alarm rate stays below α. This is also why it "
+"loses power when there is a true change."
+msgstr "Bağımsız test bu veride gereğinden temkinli: standart hatayı büyük bulduğu için yanlış alarm oranı α'nın altında kalıyor. Gerçek bir değişim olduğunda gücünü kaybetmesinin nedeni de bu."
 
 #: R/00-tanisal.R
 msgid "The index test and the reference standard must each have at least two levels."
@@ -7796,6 +8149,12 @@ msgid ""
 "a true difference, small p values pile up in the first bar."
 msgstr "Bütün deneylerin p değerleri. Gerçekte fark yoksa 0 ile 1 arasındaki her p değeri eşit olasılıklıdır; çubuklar kesikli çizgi hizasında olmalıdır. İlk (turuncu) çubuk 0.05'ten küçük p değerlerini toplar: diğerlerinden çok yüksekse test fazla yanlış alarm veriyor demektir. Gerçek bir fark varsa küçük p değerleri ilk çubukta toplanır."
 
+#: R/learneslestirme.b.R
+msgid ""
+"The people are very consistent: whoever is high before is high after. The "
+"paired standard error is less than half of the independent one."
+msgstr "Kişiler çok tutarlı: öncesi yüksek olanın sonrası da yüksek. Eşleştirilmiş standart hata bağımsız olanın yarısından az."
+
 #: R/ornekdagilim.b.R
 msgid ""
 "The population is the whole group we want to learn about, for example the "
@@ -7872,6 +8231,26 @@ msgstr "Gereken örneklem büyüklüğü 10 milyonu aşıyor; etki büyüklüğ�
 msgid "The risk of {out} was {r1} in {e} and {r0} in {u} ({test}: {p})."
 msgstr "{out} riski {e} grubunda {r1}, {u} grubunda {r0} idi ({test}: {p})."
 
+#: R/learneslestirme.b.R
+msgid ""
+"The same people are measured twice (before and after a treatment, two eyes, "
+"two methods), or each person is compared with a matched partner. Each "
+"person's own difference is analysed, so the lasting differences between "
+"people (age, build, starting level) drop out of the comparison."
+msgstr "Aynı kişiler iki kez ölçülür (tedavi öncesi ve sonrası, iki göz, iki yöntem) ya da her kişi kendisiyle eşleştirilmiş bir başka kişiyle karşılaştırılır. Her kişinin kendi farkı analiz edildiği için kişiler arasındaki kalıcı farklar (yaş, yapı, başlangıç düzeyi) karşılaştırmadan düşer."
+
+#: R/learneslestirme.b.R
+msgid ""
+"The same people are measured twice, for example before and after a "
+"treatment. Left: the values before (dark) and after (purple); the two curves "
+"overlap a lot, because people differ from each other much more than the "
+"treatment changes them. Right: the distribution of each person's change "
+"(blue). It is much narrower than the grey dashed curve, which shows the "
+"difference between two unrelated people. The stronger the correlation ρ "
+"between the two measurements, the narrower the blue curve. The orange dashed "
+"line is the true change, the grey line is 0."
+msgstr "Aynı kişiler iki kez ölçülür, örneğin bir tedaviden önce ve sonra. Solda öncesi (koyu) ve sonrası (mor) değerler: iki eğri büyük ölçüde üst üste biner, çünkü kişiler birbirinden, tedavinin onları değiştirdiğinden çok daha fazla farklıdır. Sağda her kişinin değişiminin dağılımı (mavi). Bu dağılım, birbiriyle ilgisiz iki kişinin farkını gösteren gri kesikli eğriden çok daha dardır. İki ölçüm arasındaki korelasyon (ρ) ne kadar güçlüyse mavi eğri o kadar daralır. Turuncu kesikli çizgi gerçek değişim, gri çizgi 0'dır."
+
 #: R/00-secim.R
 msgid ""
 "The sample size was large enough (n ≥ {n} in every group) to be robust to "
@@ -7947,6 +8326,12 @@ msgid ""
 "writes out the calculation step by step."
 msgstr "Kalın yatay çizgi bu örneklemin güven aralığıdır: gerçek değeri kapsıyorsa yeşil, kaçırıyorsa kırmızı. Altındaki mavi kutu hesabı adım adım yazar."
 
+#: R/learneslestirme.b.R
+msgid ""
+"The treatment has no effect: every significant result is a false alarm. Look "
+"at the false alarm rate of the independent test."
+msgstr "Tedavinin etkisi yok: anlamlı çıkan her sonuç yanlış alarmdır. Bağımsız testin yanlış alarm oranına bakın."
+
 #: R/00-table1.R
 msgid "The trend test needs an ordinal grouping variable with at least three groups."
 msgstr "Trend testi en az üç gruplu sıralı bir gruplama değişkeni gerektirir."
@@ -7971,6 +8356,14 @@ msgid ""
 "result is a false alarm. Change the shape, the group sizes and the spreads "
 "in the options panel or with the scenario buttons."
 msgstr "Grupların değerleri bu evrenlerden gelir; her eğri bir gruptur. Eğri ne kadar genişse o gruptaki değerler o kadar çok değişir. Ortalama farkı 0 ise gruplar gerçekte farklı değildir; bu durumda “anlamlı” çıkan her sonuç yanlış alarmdır. Evrenlerin şeklini, grup büyüklüklerini ve yayılımlarını ayar panelinden ya da senaryo düğmeleriyle değiştirebilirsiniz."
+
+#: R/learneslestirme.b.R
+msgid ""
+"The variance of a difference is Var(after − before) = σ²(before) + σ²(after) "
+"− 2ρ·σ(before)·σ(after). Independent groups have no covariance term. With "
+"equal SDs the paired standard error is √(1 − ρ) times the independent one: "
+"29% smaller at ρ = 0.5, 45% at ρ = 0.7, 55% at ρ = 0.8."
+msgstr "Bir farkın varyansı: Var(sonrası − öncesi) = σ²(öncesi) + σ²(sonrası) − 2ρ·σ(öncesi)·σ(sonrası). Bağımsız gruplarda kovaryans terimi yoktur. SS'ler eşitken eşleştirilmiş standart hata bağımsız olanın √(1 − ρ) katıdır: ρ = 0.5'te %29, ρ = 0.7'de %45, ρ = 0.8'de %55 daha küçük."
 
 #: ornekdagilim/options/showTheory.title
 msgid "Theoretical normal curve on the sampling distribution"
@@ -8269,6 +8662,7 @@ msgstr "Tukey biweight"
 #: iliski/options/lang/tr.title
 #: kategorikbagimli/options/lang/tr.title
 #: kategorikbagimsiz/options/lang/tr.title
+#: learneslestirme/options/lang/tr.title
 #: ornekdagilim/options/lang/tr.title
 #: orneklem/options/lang/tr.title
 #: risk/options/lang/tr.title
@@ -8316,6 +8710,13 @@ msgstr "İki bağımsız ortalama (t testi)"
 #: orneklem/ui[3][0][0].label
 msgid "Two independent proportions"
 msgstr "İki bağımsız oran"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Two measurements of the same people: the paired t-test when the differences "
+"are normal or n ≥ 30 and there are no extreme values, otherwise the Wilcoxon "
+"signed-rank test. Two independent groups: the Welch t-test."
+msgstr "Aynı kişilerden iki ölçüm: farklar normal dağılıyorsa ya da n ≥ 30 ise ve aşırı değer yoksa eşleştirilmiş t testi, değilse Wilcoxon işaretli sıralar testi. Bağımsız iki grup: Welch t testi."
 
 #: R/uyumkategorik.b.R
 msgid ""
@@ -8545,6 +8946,7 @@ msgstr "Değişken 2"
 msgid "Variable 2 is normally distributed"
 msgstr "Değişken 2 normal dağılıyor"
 
+#: learneslestirme/options/varName.title
 #: ornekdagilim/options/varName.title
 msgid "Variable name"
 msgstr "Değişken adı"
@@ -8679,6 +9081,10 @@ msgstr "Ağırlıklar"
 msgid "Welch ANOVA"
 msgstr "Welch ANOVA"
 
+#: learneslestirme/options/indepTest/welch.title
+msgid "Welch t"
+msgstr "Welch t"
+
 #: sayisalbagimsiz/options/twoGroupTest/welch.title
 msgid "Welch t-test (recommended)"
 msgstr "Welch t testi (önerilen)"
@@ -8730,10 +9136,19 @@ msgstr "Welch testi hesaplanamadı: gruplarda değişkenlik yok."
 msgid "What does a {level}% confidence interval mean?"
 msgstr "%{level} güven aralığı ne demektir?"
 
+#: R/learneslestirme.b.R
+msgid "What does the wrong test do?"
+msgstr "Yanlış test ne yapar?"
+
+#: R/learneslestirme.b.R
 #: R/ornekdagilim.b.R
 #: R/saglamlik.b.R
 msgid "What does this panel show?"
 msgstr "Bu panel ne gösteriyor?"
+
+#: R/learneslestirme.b.R
+msgid "What is a paired design?"
+msgstr "Eşleştirilmiş tasarım nedir?"
 
 #: R/saglamlik.b.R
 msgid "What is robustness?"
@@ -8744,6 +9159,24 @@ msgid ""
 "When H0 is true every p value is equally likely, so the bars should follow "
 "the dashed line; a tall first bar means too many false alarms."
 msgstr "H0 doğruyken her p değeri eşit olasılıklıdır, bu yüzden sütunlar kesikli çizgiyi izlemelidir; yüksek bir ilk sütun çok fazla yanlış alarm demektir."
+
+#: R/learneslestirme.b.R
+msgid "When the correlation is low"
+msgstr "Korelasyon düşükse"
+
+#: R/learneslestirme.b.R
+msgid ""
+"Why does pairing help? The curve shows how large the paired standard error "
+"is compared with the independent one, for every correlation between the two "
+"measurements. At ρ = 0 they are equal and pairing gains nothing. The higher "
+"the correlation, the smaller the paired error; with a negative correlation "
+"(rare) it is even larger. The dots are the ratios observed in the "
+"simulation, the orange circle is the current ρ."
+msgstr "Eşleştirme neden işe yarar? Eğri, iki ölçüm arasındaki her korelasyon için eşleştirilmiş standart hatanın bağımsız olana göre ne kadar büyük olduğunu gösterir. ρ = 0'da ikisi eşittir ve eşleştirmenin kazancı yoktur. Korelasyon arttıkça eşleştirilmiş hata küçülür; negatif korelasyonda (nadir) daha da büyür. Noktalar simülasyonda gözlenen oranlar, turuncu halka şu anki ρ'dur."
+
+#: R/learneslestirme.b.R
+msgid "Why is the standard error smaller?"
+msgstr "Standart hata neden küçülür?"
 
 #: tanimlayici/results/detail.columns.title
 msgid "Wilcoxon p"
@@ -8860,6 +9293,13 @@ msgid ""
 "point, so it cannot contain p. This is why the Wald interval fails with "
 "small samples and rare events; compare with the Wilson interval."
 msgstr "p̂ = 0 (veya 1) olduğunda Wald SH'si 0 olur ve aralık tek bir noktaya küçülür; bu yüzden p'yi içeremez. Wald aralığının küçük örneklemlerde ve nadir olaylarda başarısız olmasının nedeni budur; Wilson aralığıyla karşılaştırın."
+
+#: R/learneslestirme.b.R
+msgid ""
+"With ρ close to 0 pairing gains nothing; the paired test even loses a little "
+"power, because it has n − 1 degrees of freedom instead of 2n − 2. A negative "
+"correlation (rare) makes the paired standard error larger."
+msgstr "ρ 0'a yakınsa eşleştirmenin kazancı yoktur; eşleştirilmiş test 2n − 2 yerine n − 1 serbestlik derecesiyle çalıştığı için biraz güç bile kaybeder. Negatif korelasyon (nadir) eşleştirilmiş standart hatayı büyütür."
 
 #: R/00-table1.R
 msgid "within columns"
@@ -8979,6 +9419,18 @@ msgstr "ε²: 0,01 küçük, 0,08 orta, 0,26 büyük etki."
 #: R/00-secim.R
 msgid "η² (partial η²): 0.01 small, 0.06 medium, 0.14 large effect."
 msgstr "η² (kısmi η²): 0,01 küçük, 0,06 orta, 0,14 büyük etki."
+
+#: R/learneslestirme.b.R
+msgid ""
+"ρ = {rho}: the paired standard error is {r} times the independent one, "
+"{pct}% larger."
+msgstr "ρ = {rho}: eşleştirilmiş standart hata bağımsız olanın {r} katı, %{pct} daha büyük."
+
+#: R/learneslestirme.b.R
+msgid ""
+"ρ = {rho}: the paired standard error is {r} times the independent one, "
+"{pct}% smaller."
+msgstr "ρ = {rho}: eşleştirilmiş standart hata bağımsız olanın {r} katı, %{pct} daha küçük."
 
 #: R/ornekdagilim.b.R
 msgid ""

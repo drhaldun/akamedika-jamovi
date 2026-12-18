@@ -83,6 +83,16 @@
     S.pf = function (F, d1, d2) { return F <= 0 ? 1 : ibeta(d2 / (d2 + d1 * F), d2 / 2, d1 / 2); };
     S.pchisq = function (x, df) { return gammaQ(df / 2, x / 2); };
     S.pz2 = function (z) { return gammaQ(0.5, z * z / 2); };
+    // critical t with a two-sided tail area alpha (qt(1 - alpha / 2, df)), by bisection
+    S.qt2 = function (alpha, df) {
+        var lo = 0, hi = 2;
+        while (S.pt2(hi, df) > alpha && hi < 1e6) hi *= 2;
+        for (var i = 0; i < 80; i++) {
+            var mid = (lo + hi) / 2;
+            if (S.pt2(mid, df) > alpha) lo = mid; else hi = mid;
+        }
+        return (lo + hi) / 2;
+    };
     S.lgamma = lgamma;
     S.ibeta = ibeta;
 
@@ -170,14 +180,21 @@
     S.studentT = function (x, y) {
         var n1 = x.length, n2 = y.length, m1 = mean(x), m2 = mean(y);
         var sp = ((n1 - 1) * variance(x, m1) + (n2 - 1) * variance(y, m2)) / (n1 + n2 - 2);
-        var t = (m1 - m2) / Math.sqrt(sp * (1 / n1 + 1 / n2)), df = n1 + n2 - 2;
-        return { stat: t, df: df, p: S.pt2(t, df) };
+        var se = Math.sqrt(sp * (1 / n1 + 1 / n2)), t = (m1 - m2) / se, df = n1 + n2 - 2;
+        return { est: m1 - m2, se: se, stat: t, df: df, p: S.pt2(t, df) };
     };
     S.welchT = function (x, y) {
         var n1 = x.length, n2 = y.length, m1 = mean(x), m2 = mean(y);
         var a = variance(x, m1) / n1, b = variance(y, m2) / n2;
         var t = (m1 - m2) / Math.sqrt(a + b), df = (a + b) * (a + b) / (a * a / (n1 - 1) + b * b / (n2 - 1));
-        return { stat: t, df: df, p: S.pt2(t, df) };
+        return { est: m1 - m2, se: Math.sqrt(a + b), stat: t, df: df, p: S.pt2(t, df) };
+    };
+    // paired t-test of y - x (t.test(y, x, paired = TRUE))
+    S.pairedT = function (x, y) {
+        var n = x.length, d = new Array(n);
+        for (var i = 0; i < n; i++) d[i] = y[i] - x[i];
+        var m = mean(d), se = Math.sqrt(variance(d, m) / n), t = m / se, df = n - 1;
+        return { est: m, se: se, stat: t, df: df, p: S.pt2(t, df) };
     };
     // normal approximation with continuity and tie corrections (wilcox.test, exact = FALSE)
     S.mannWhitney = function (x, y) {

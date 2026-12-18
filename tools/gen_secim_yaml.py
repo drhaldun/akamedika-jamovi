@@ -5,7 +5,7 @@ which share most options and results. Run from the module root:
 
 LANG = '''
     - name: lang
-      title: Sonuç dili / Results language
+      title: Results language
       type: List
       options:
         - name: auto

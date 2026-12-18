@@ -1,5 +1,79 @@
-AKAMEDIKA jamovi MODÜLÜ — KURULUM (sürüm @VERSION@)
-================================================
+AKAMEDIKA jamovi MODULE — INSTALLATION (version @VERSION@)
+==========================================================
+
+The .jmo files in this folder add the "Akamedika" analysis menu and the
+"Akamedika Learn" teaching simulation menu to jamovi, as used in the Akamedika
+courses. Pick the ONE file that matches your setup and install it.
+(Türkçe açıklama aşağıda.)
+
+
+1) Which file?
+--------------
+
+First check your jamovi version: open jamovi; the empty results panel (right)
+shows a line such as "version 28.13" or "version 2.7.x".
+
+  jamovi 28.x  +  Mac (Apple M1/M2/M3/M4 processor)
+      -> akamedika_@VERSION@_jamovi28_macOS-AppleSilicon.jmo
+
+  jamovi 28.x  +  Windows, Intel Mac or Linux
+      -> akamedika_@VERSION@_jamovi28_Windows-IntelMac-Linux.jmo
+
+  jamovi 2.7.x +  Mac (Apple M1/M2/M3/M4 processor)
+      -> akamedika_@VERSION@_jamovi2.7_macOS-AppleSilicon.jmo
+
+  jamovi 2.7.x +  Windows, Intel Mac or Linux
+      -> akamedika_@VERSION@_jamovi2.7_Windows-IntelMac-Linux.jmo
+
+To see your Mac's processor:  menu > About This Mac. "Chip: Apple M..."
+means Apple Silicon, "Processor: Intel" means Intel.
+
+With an older jamovi (2.6 or earlier), first update jamovi from www.jamovi.org.
+
+
+2) Installation
+---------------
+
+  1. Open jamovi.
+  2. Click "Modules" (the + icon, top right).
+  3. Choose "Manage installed".
+  4. Switch to the "Sideload" tab.
+  5. Click the large arrow in the middle and select the .jmo file chosen above.
+  6. Installation takes a few seconds. Close the window: the "Analyses" tab
+     now shows the "Akamedika" and "Akamedika Learn" menus.
+
+
+3) Updating and removing
+------------------------
+
+Install a new version the same way; it replaces the old one.
+
+To remove: Modules > Manage installed > "Installed" tab > Akamedika > Remove.
+
+
+4) Common problems
+------------------
+
+- "Missing or incompatible module" warning, or greyed-out analyses: the file
+  does not match your jamovi version or computer. Remove the module, then
+  install the right file from the table in section 1.
+
+- Results are in English or Turkish: the module follows jamovi's language
+  (three dots, top right > Preferences > Language), or use the
+  "Results language" option at the bottom of each analysis panel.
+
+- Menu not visible: close and reopen jamovi.
+
+- If you installed the separate "Akamedika Learn" module earlier, remove it
+  (Installed tab > Akamedika Learn > Remove); the simulations are now part of
+  this module. Otherwise two "Akamedika Learn" buttons appear in the menu.
+
+
+Prepared by Haldun Akoğlu · Akamedika — www.akamedika.com
+
+
+TÜRKÇE — KURULUM
+================
 
 Bu klasördeki .jmo dosyaları, Akamedika kurslarında kullanılan "Akamedika" analiz
 menüsünü ve "Akamedika Learn" öğretim simülasyonları menüsünü jamovi'ye ekler.
@@ -65,7 +139,7 @@ Akamedika > Kaldır.
 
 - Sonuç tabloları İngilizce çıkıyorsa: jamovi'nin dilini Türkçe yapın
   (sağ üstteki üç nokta > Seçenekler > Dil), ya da analiz panelinin en altındaki
-  "Sonuç dili / Results language" seçeneğini kullanın.
+  "Sonuç dili" (Results language) seçeneğini kullanın.
 
 - Menü görünmüyorsa jamovi'yi kapatıp yeniden açın.
 
@@ -73,5 +147,3 @@ Akamedika > Kaldır.
   (Yüklenmiş sekmesi > Akamedika Learn > Kaldır); simülasyonlar artık bu
   modülün içindedir. Yoksa menüde iki "Akamedika Learn" düğmesi görünür.
 
-
-Hazırlayan: Haldun Akoğlu · Akamedika — www.akamedika.com

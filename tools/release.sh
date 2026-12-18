@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the four .jmo files given to course participants and zips them with
-# KURULUM.txt into the workspace release folder:
+# INSTALL.txt into the workspace release folder:
 #     jamovi 28 / jamovi 2.7  x  macOS Apple Silicon / Windows, Intel Mac, Linux
 #   tools/release.sh                  -> ../../plugin-releases/akamedika-jamovi-v<version>.zip
 #   OUT=/path tools/release.sh
@@ -41,7 +41,7 @@ build() {
 }
 build "$J28" jamovi28
 build "$J27" jamovi2.7
-sed "s/@VERSION@/$VER/g" tools/KURULUM.txt > "$STAGE/KURULUM.txt"
+sed "s/@VERSION@/$VER/g" tools/INSTALL.txt > "$STAGE/INSTALL.txt"
 
 for f in "$OUT"/akamedika-jamovi-v*.zip; do
     if [ -e "$f" ] && [ "$f" != "$ZIP" ]; then

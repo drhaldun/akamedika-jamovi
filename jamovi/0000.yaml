@@ -1,13 +1,13 @@
 ---
 title: Akamedika Medical Statistics
 name: akamedika
-version: 0.4.41
+version: 0.4.42
 jms: '1.0'
 authors:
   - Haldun Akoğlu
   - Akamedika
 maintainer: Haldun Akoğlu <haldunakoglu@akamedika.com>
-date: '2026-12-17'
+date: '2026-12-18'
 type: R
 description: >-
   Medical statistics toolkit prepared for Akamedika courses: descriptives and
@@ -262,6 +262,19 @@ analyses:
       test, Welch's test and the rank test, and their false alarm rates (type I
       error) or power are compared with Bradley's robustness criterion. No data
       are needed.
+  - title: Paired vs Independent Groups
+    name: learneslestirme
+    ns: akamedika
+    category: analyses
+    menuGroup: Akamedika Learn
+    menuTitle: Paired vs Independent Groups
+    description: >-
+      Interactive simulation of a before-after study: the same people are
+      measured twice and every experiment is analysed with the paired t-test and
+      with an independent-samples t-test. The two tests find the same mean
+      difference but different standard errors, confidence intervals and power;
+      the gain of pairing depends on the correlation between the two
+      measurements. No data are needed.
 usesNative: true
 minApp: 2.6.0
 
