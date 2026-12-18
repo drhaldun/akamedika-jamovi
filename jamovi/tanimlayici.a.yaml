@@ -87,8 +87,9 @@ options:
       default: general
       description:
           R: >
-            `rct` hides the p values and shows SMDs (CONSORT); `obs` shows SMDs
-            next to the p values (STROBE)
+            `rct` shows SMDs and gives p values for information only, without
+            significance statements (CONSORT); `obs` shows SMDs next to the p values
+            (STROBE)
 
     - name: meanFormat
       title: Mean
@@ -188,7 +189,7 @@ options:
           title: Weighted average (SPSS)
         - name: r7
           title: Linear (jamovi, R)
-      default: spss
+      default: r7
 
     - name: showTable1
       title: Show table
@@ -604,15 +605,15 @@ options:
       title: Extreme values
       type: List
       options:
-        - name: both
-          title: 3×IQR or modified Z > 3.5
         - name: iqr
-          title: Box plot 3×IQR
-        - name: mz
-          title: Modified Z > 3.5
+          title: Box plot 3×IQR (Tukey)
         - name: none
           title: Do not check
-      default: both
+        - name: both
+          title: Tukey 3×IQR (setting from an earlier version)
+        - name: mz
+          title: Tukey 3×IQR (setting from an earlier version)
+      default: iqr
 
     - name: plotHist
       title: Histogram

@@ -197,12 +197,16 @@ akmRiskPrivate <- function() list(
             add("r0", jmvcore::format(.('Risk in {g} (%)'), g = k$unexpName), rm$r0, TRUE)
             rd <- rm$rd
             if (rd[1] < 0) add("rd", .('Absolute risk reduction, ARR (%)'), -rd[c(1, 3, 2)], TRUE)
-            else add("rd", .('Absolute risk increase, ARI (%)'), rd, TRUE)
+            else if (rd[1] > 0) add("rd", .('Absolute risk increase, ARI (%)'), rd, TRUE)
+            else add("rd", .('Risk difference (%)'), rd, TRUE)
             mt$addFormat(rowKey = "rd", col = 1, jmvcore::Cell.BEGIN_GROUP)
             add("rr", .('Relative risk (RR)'), rm$rr)
-            if (rm$rr[1] < 1) add("rrr", .('Relative risk reduction, RRR (%)'), 1 - rm$rr[c(1, 3, 2)], TRUE)
+            if (isTRUE(rm$noContrast)) add("rrr", .('Relative risk reduction, RRR (%)'), rep(NA_real_, 3), TRUE)
+            else if (rm$rr[1] < 1) add("rrr", .('Relative risk reduction, RRR (%)'), 1 - rm$rr[c(1, 3, 2)], TRUE)
             else add("rrr", .('Relative risk increase, RRI (%)'), rm$rr - 1, TRUE)
             add("or", .('Odds ratio (OR)'), rm$or)
+            if (isTRUE(rm$noContrast))
+                mt$setNote("none", .('The outcome does not vary (no events at all, or events in everyone): RR and OR cannot be estimated.'))
             nnt <- akmNNT(rm$rd, harmful = o$eventType == "harmful")
             lab <- if (nnt$type == "benefit") .('Number needed to treat, NNT (benefit)') else .('Number needed to harm, NNH')
             akmAddRow(mt, rowKey = "nnt", values = list(measure = lab, value = nnt$nnt, lower = nnt$lower, upper = nnt$upper))
@@ -217,20 +221,26 @@ akmRiskPrivate <- function() list(
             add("or", .('Odds ratio (OR)'), rm$or)
             mt$setNote("cc", .('In a case-control design risks, RR, risk difference and NNT cannot be estimated; the OR is reported.'))
         }
-        if (rm$zeroCorrected)
-            mt$setNote("zero", .('A cell contains zero: 0.5 was added to every cell to compute the ratios.'))
+        if (rm$rrCorrected && cohort)
+            mt$setNote("zero", .('An event cell (a or c) is zero: 0.5 was added to every cell for the RR and the OR.'))
+        else if (rm$orCorrected)
+            mt$setNote("zero", if (cohort) .('A cell is zero: 0.5 was added to every cell for the OR; the RR needed no correction.')
+                               else .('A cell contains zero: 0.5 was added to every cell to compute the ratios.'))
 
         # ---- tests (Fisher's exact test is reported when an expected count is below 5)
         tab <- matrix(c(a, c, b, d), 2)
-        ch <- suppressWarnings(stats::chisq.test(tab, correct = FALSE))
+        # 2 x 2 table: chi-square with Yates continuity correction (course decision 2026-11-01)
+        ch <- suppressWarnings(stats::chisq.test(tab, correct = TRUE))
         fi <- stats::fisher.test(tab)
         useF <- any(ch$expected < 5)
         tst <- list(p = if (useF) fi$p.value else ch$p.value,
-                    name = if (useF) .("Fisher's exact test") else .('Pearson chi-square'))
+                    name = if (useF) .("Fisher's exact test") else .('the chi-square test with Yates continuity correction'))
         if (o$showTests) {
             tt <- private$.R$tests
-            akmAddRow(tt, rowKey = "chi", values = list(test = .('Pearson chi-square'), stat = unname(ch$statistic),
-                                                    df = 1, p = ch$p.value))
+            chiOK <- is.finite(ch$statistic)   # a margin of 0 leaves the chi-square undefined
+            akmAddRow(tt, rowKey = "chi", values = list(test = .('Chi-square (Yates continuity correction)'),
+                                                    stat = if (chiOK) unname(ch$statistic) else NA,
+                                                    df = if (chiOK) 1 else "", p = if (chiOK) ch$p.value else NA))
             akmAddRow(tt, rowKey = "fisher", values = list(test = .("Fisher's exact test"), stat = "", df = "", p = fi$p.value))
             if (any(ch$expected < 5))
                 tt$setNote("exp", .('At least one expected count is below 5: report Fisher’s exact test.'))
@@ -238,7 +248,9 @@ akmRiskPrivate <- function() list(
 
         if (o$showReport)
             private$.R$report$setContent(private$.report(k, rm, nnt, lvl, cohort, tst))
-        if (o$showPlot) {
+        if (o$showPlot && isTRUE(rm$noContrast)) {
+            private$.R$forest$setVisible(FALSE)
+        } else if (o$showPlot) {
             rows <- if (cohort)
                 data.frame(m = c("RR", "OR"), est = c(rm$rr[1], rm$or[1]), lo = c(rm$rr[2], rm$or[2]), hi = c(rm$rr[3], rm$or[3]))
             else data.frame(m = "OR", est = rm$or[1], lo = rm$or[2], hi = rm$or[3])
@@ -268,19 +280,29 @@ akmRiskPrivate <- function() list(
             s <- c(s, jmvcore::format(.('The absolute risk difference was {rd} ({ci}% CI {lo} to {hi}).'),
                 rd = pc(rm$rd[1]), ci = ci, lo = pc(rm$rd[2]), hi = pc(rm$rd[3])))
             rr <- rm$rr
-            s <- c(s, if (rr[2] > 1) {
+            # 0.4.41: the verdict follows the P value of the reported test; the CI can
+            # disagree near the threshold, and a note then says so
+            sig <- tst$p < 1 - lvl
+            s <- c(s, if (isTRUE(rm$noContrast)) {
+                .('The outcome did not vary (no events at all, or events in everyone), so the RR and OR cannot be estimated; report the risks and their difference.')
+            } else if (rm$rrCorrected) {
+                jmvcore::format(.('Because one group had no events, the RR could only be calculated after adding 0.5 to every cell (RR = {rr}, {ci}% CI {lo}–{hi}); it is not reliable for direction or size, so report the risk difference.'),
+                                rr = f2(rr[1]), ci = ci, lo = f2(rr[2]), hi = f2(rr[3]))
+            } else if (sig && rr[1] >= 1) {
                 jmvcore::format(.('Risk was {x} times higher in the exposed (RR = {rr}, {ci}% CI {lo}–{hi}).'),
                                 x = f2(rr[1]), rr = f2(rr[1]), ci = ci, lo = f2(rr[2]), hi = f2(rr[3]))
-            } else if (rr[3] < 1) {
+            } else if (sig) {
                 jmvcore::format(.('Risk was {x} lower in the exposed (RR = {rr}, {ci}% CI {lo}–{hi}).'),
                                 x = akmFmtPct(1 - rr[1], .('{}%')), rr = f2(rr[1]), ci = ci, lo = f2(rr[2]), hi = f2(rr[3]))
             } else {
-                jmvcore::format(.('No association was shown, because the confidence interval of the RR includes 1 (RR = {rr}, {ci}% CI {lo}–{hi}).'),
+                jmvcore::format(.('No statistically significant difference in risk was shown between the groups (RR = {rr}, {ci}% CI {lo}–{hi}).'),
                                 rr = f2(rr[1]), ci = ci, lo = f2(rr[2]), hi = f2(rr[3]))
             })
+            if (!isTRUE(rm$noContrast) && ((rm$rd[2] > 0 || rm$rd[3] < 0) != sig || (!rm$rrCorrected && (rr[2] > 1 || rr[3] < 1) != sig)))
+                s <- c(s, .('The P value and the confidence interval come from different methods and disagree near the threshold in these data; the result is borderline: report the P value together with the confidence interval.'))
             if (!is.null(nnt) && is.finite(nnt$nnt)) {
                 s <- c(s, if (nnt$crosses) {
-                    jmvcore::format(.('The confidence interval of the risk difference includes 0, so the NNT is not statistically significant (NNT (benefit) {b} … ∞ … NNH (harm) {h}).'),
+                    jmvcore::format(.('The confidence interval of the risk difference includes 0, so the confidence interval of the NNT passes through infinity (NNT (benefit) {b} … ∞ … NNH (harm) {h}).'),
                                     b = akmFmt(nnt$nntb, 1), h = akmFmt(nnt$nnth, 1))
                 } else if (nnt$type == "benefit") {
                     jmvcore::format(.('For every {n} people treated (exposed), one additional favourable outcome is obtained (NNT = {n}, {ci}% CI {lo}–{hi}).'),
@@ -294,16 +316,22 @@ akmRiskPrivate <- function() list(
             or <- rm$or
             s <- c(s, jmvcore::format(.('Exposure was present in {r1} of cases and {r0} of controls ({test}: {p}).'),
                 r1 = pc(k$a / (k$a + k$c)), r0 = pc(k$b / (k$b + k$d)), test = tst$name, p = akmFmtP(tst$p)))
-            s <- c(s, if (or[2] > 1) {
+            sig <- tst$p < 1 - lvl
+            s <- c(s, if (rm$orCorrected) {
+                jmvcore::format(.('Because a cell is zero, the OR could only be calculated after adding 0.5 to every cell (OR = {or}, {ci}% CI {lo}–{hi}); its size is not reliable, so base the interpretation on the P value.'),
+                                or = f2(or[1]), ci = ci, lo = f2(or[2]), hi = f2(or[3]))
+            } else if (sig && or[1] >= 1) {
                 jmvcore::format(.('The odds of exposure were {x} times higher in cases than in controls (OR = {or}, {ci}% CI {lo}–{hi}).'),
                                 x = f2(or[1]), or = f2(or[1]), ci = ci, lo = f2(or[2]), hi = f2(or[3]))
-            } else if (or[3] < 1) {
+            } else if (sig) {
                 jmvcore::format(.('The odds of exposure were lower in cases than in controls (OR = {or}, {ci}% CI {lo}–{hi}).'),
                                 or = f2(or[1]), ci = ci, lo = f2(or[2]), hi = f2(or[3]))
             } else {
-                jmvcore::format(.('No association was shown, because the confidence interval of the OR includes 1 (OR = {or}, {ci}% CI {lo}–{hi}).'),
+                jmvcore::format(.('No statistically significant difference in exposure was shown between cases and controls (OR = {or}, {ci}% CI {lo}–{hi}).'),
                                 or = f2(or[1]), ci = ci, lo = f2(or[2]), hi = f2(or[3]))
             })
+            if (!rm$orCorrected && (or[2] > 1 || or[3] < 1) != sig)
+                s <- c(s, .('The P value and the confidence interval come from different methods and disagree near the threshold in these data; the result is borderline: report the P value together with the confidence interval.'))
         }
         paste0("<div style='line-height:1.5;border:1px solid #d7ecf7;border-radius:6px;padding:10px 14px'>",
                paste0("<p>", akmEsc(s), "</p>", collapse = ""),

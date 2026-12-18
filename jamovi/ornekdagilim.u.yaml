@@ -1,0 +1,85 @@
+title: "Sampling Distribution: Standard Error and Confidence Interval"
+name: ornekdagilim
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Population
+        children:
+          - type: ComboBox
+            name: shape
+          - type: TextBox
+            name: mu
+            format: number
+            enable: (!shape:binary)
+          - type: TextBox
+            name: sigma
+            format: number
+            enable: (!shape:binary)
+          - type: TextBox
+            name: p
+            format: number
+            enable: (shape:binary)
+          - type: TextBox
+            name: varName
+            format: string
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Samples
+        children:
+          - type: TextBox
+            name: n
+            format: number
+          - type: ComboBox
+            name: stat
+            enable: (!shape:binary)
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Confidence interval
+        children:
+          - type: TextBox
+            name: ciLevel
+            format: number
+          - type: ComboBox
+            name: ciMethod
+            enable: (!shape:binary && stat:mean)
+          - type: ComboBox
+            name: propCI
+            enable: (shape:binary)
+  - type: CollapseBox
+    label: Display
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: speed
+          - type: CheckBox
+            name: showTheory
+          - type: CheckBox
+            name: showCI
+          - type: CheckBox
+            name: showSEN
+          - type: CheckBox
+            name: zoom
+          - type: CheckBox
+            name: showTable
+          - type: CheckBox
+            name: showNotes
+          - type: CheckBox
+            name: showHelp
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: lang

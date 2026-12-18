@@ -67,6 +67,18 @@ msgid ""
 "distributed."
 msgstr "{b} sayısal ölçümün (7’den fazla farklı değer) {a} tanesi normal dağılım gösterdi."
 
+#: R/roc.b.R
+msgid ""
+"{a} vs {b}: the variance of the AUC difference is zero (a perfect or a "
+"constant marker), so the DeLong test cannot be computed."
+msgstr "{a} – {b}: AUC farkının varyansı sıfır (kusursuz ya da sabit bir belirteç), bu nedenle DeLong testi hesaplanamaz."
+
+#: R/00-secim.R
+msgid ""
+"{c} correction (Greenhouse-Geisser if ε < 0.75, otherwise Huynh-Feldt): "
+"Greenhouse-Geisser ε = {e}, Huynh-Feldt ε = {h}; Mauchly sphericity test {p}."
+msgstr "{c} düzeltmesi (ε < 0,75 ise Greenhouse-Geisser, aksi hâlde Huynh-Feldt): Greenhouse-Geisser ε = {e}, Huynh-Feldt ε = {h}; Mauchly küresellik testi {p}."
+
 #: R/tanimlayici.b.R
 msgid "{ci}% CI for the geometric mean"
 msgstr "Geometrik ortalama için %{ci} GA"
@@ -100,9 +112,35 @@ msgstr "%{ci} güven aralığı"
 msgid "{g} (n = {n})"
 msgstr "{g} (n = {n})"
 
+#: R/saglamlik.b.R
+msgid ""
+"{k} experiments with a true difference: power of each test (higher is "
+"better):"
+msgstr "Gerçek fark varken {k} deney: testlerin gücü (yüksek olan daha iyi):"
+
+#: R/saglamlik.b.R
+msgid ""
+"{k} experiments with equal means (H0 true); expected share of significant "
+"results: {alpha}%."
+msgstr "Ortalamalar eşitken (H0 doğru) {k} deney; beklenen anlamlı sonuç payı: %{alpha}."
+
+#: R/saglamlik.b.R
+msgid ""
+"{k} experiments. Green band: Bradley's robustness criterion ({lo}%–{hi}%); "
+"whiskers: 95% CI of the simulated rate."
+msgstr "{k} deney. Yeşil bant: Bradley robustluk ölçütü (%{lo}–%{hi}); bıyıklar: simüle edilen oranın %95 GA'sı."
+
+#: R/saglamlik.b.R
+msgid "{k} experiments. Whiskers: 95% CI of the simulated power."
+msgstr "{k} deney. Bıyıklar: simüle edilen gücün %95 GA'sı."
+
 #: R/00-secim.R
 msgid "{label}: {d} ({ci}% CI {lo} to {hi})"
 msgstr "{label}: {d} (%{ci} GA {lo} – {hi})"
+
+#: R/ornekdagilim.b.R
+msgid "{level}% CI"
+msgstr "%{level} GA"
 
 #: R/veriseti.b.R
 msgid "{m} of {total} ({pct})"
@@ -111,6 +149,10 @@ msgstr "{total} hücrenin {m} tanesi ({pct})"
 #: R/00-secim.R
 msgid "{measure} ({a} − {b}): {est} (95% CI {lo} to {hi})."
 msgstr "{measure} ({a} − {b}): {est} (%95 GA {lo} – {hi})."
+
+#: R/00-secim.R
+msgid "{measure} ({a} − {b}): {est} (95% CI not computable)."
+msgstr "{measure} ({a} − {b}): {est} (%95 GA hesaplanamadı)."
 
 #: R/veriseti.b.R
 msgid "{n} cases with a missing {v} are counted in the total only."
@@ -182,6 +224,18 @@ msgstr "%{p} trimmed ortalama"
 msgid "{p}% winsorized mean"
 msgstr "%{p} winsorize ortalama"
 
+#: R/ornekdagilim.b.R
+msgid ""
+"{pct}% of the sample statistics lie within the true value ± {z} × SE "
+"(expected: {level}%)."
+msgstr "Örneklem istatistiklerinin %{pct}'i gerçek değer ± {z} × SH aralığında (beklenen: %{level})."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"{shape} population: μ = {mu}, σ = {sigma}, median = {median}. The red bar "
+"shows μ ± σ, the spread of the individual values."
+msgstr "{shape} evren: μ = {mu}, σ = {sigma}, medyan = {median}. Kırmızı çubuk μ ± σ'yı, yani tek tek değerlerin yayılımını gösterir."
+
 #: R/orneklem.b.R
 msgid "{side} significance level of {a}"
 msgstr "{side} {a} anlamlılık düzeyi"
@@ -194,6 +248,40 @@ msgstr "{t} negatif"
 msgid "{t} positive"
 msgstr "{t} pozitif"
 
+#: R/saglamlik.b.R
+msgid "{test}: {pct}%: conservative, fewer false alarms than α at the cost of power."
+msgstr "{test}: %{pct}: tutucu; α'dan az yanlış alarm, ama güç kaybı pahasına."
+
+#: R/saglamlik.b.R
+msgid ""
+"{test}: {pct}%: just outside Bradley's band, but the 95% CI of the simulated "
+"rate ({lo}%–{hi}%) still reaches it: add more experiments before judging."
+msgstr "{test}: %{pct}: Bradley bandının hemen dışında, ama simüle edilen oranın %95 GA'sı (%{lo}–%{hi}) banda hâlâ değiyor: karar vermeden önce deney ekleyin."
+
+#: R/saglamlik.b.R
+msgid "{test}: {pct}%: liberal, too many false alarms."
+msgstr "{test}: %{pct}: liberal; yanlış alarm çok fazla."
+
+#: R/saglamlik.b.R
+msgid ""
+"{test}: {pct}%: the medians differ in this scenario, so these are real "
+"differences, not false alarms; Bradley's criterion does not apply."
+msgstr "{test}: %{pct}: bu senaryoda medyanlar farklı; bu sonuçlar yanlış alarm değil, gerçek farktır. Bradley ölçütü uygulanmaz."
+
+#: R/saglamlik.b.R
+msgid "{test}: {pct}%: within Bradley's criterion, the test keeps its α."
+msgstr "{test}: %{pct}: Bradley ölçütü içinde; test α'sını koruyor."
+
+#: R/saglamlik.b.R
+msgid "{test}: power {pct}%"
+msgstr "{test}: güç %{pct}"
+
+#: R/00-secim.R
+msgid ""
+"{v} has only one value in the complete cases: no relationship can be "
+"computed."
+msgstr "{v} eksiksiz vakalarda tek bir değer alıyor: ilişki hesaplanamaz."
+
 #: R/roc.b.R
 msgid "{v}: at least two cases with and two without the disease are needed."
 msgstr "{v}: hastalığı olan ve olmayan en az ikişer vaka gereklidir."
@@ -201,6 +289,10 @@ msgstr "{v}: hastalığı olan ve olmayan en az ikişer vaka gereklidir."
 #: R/roc.b.R
 msgid "{v}: diagnostic accuracy at cut-off {cut}"
 msgstr "{v}: {cut} eşik değerinde tanısal doğruluk"
+
+#: R/saglamlik.b.R
+msgid "{v}%"
+msgstr "%{v}"
 
 #: risk/ui[3][0]/ciWidth.suffix
 #: riskhesap/ui[2][0]/ciWidth.suffix
@@ -250,6 +342,18 @@ msgstr "1 (referans)"
 msgid "1 − Specificity (false positive rate)"
 msgstr "1 − Özgüllük (yanlış pozitif oranı)"
 
+#: R/ornekdagilim.b.R
+msgid "1. Population: the samples are drawn from here"
+msgstr "1. Evren (popülasyon): örneklemler buradan çekilir"
+
+#: R/saglamlik.b.R
+msgid "1. Populations: the means are equal (H0 is true)"
+msgstr "1. Evrenler: ortalamalar eşit (H0 doğru)"
+
+#: R/saglamlik.b.R
+msgid "1. Populations: the means differ by {d} (H0 is false)"
+msgstr "1. Evrenler: ortalamalar arasında {d} fark var (H0 yanlış)"
+
 #: testsihirbaz/ui[0][0].label
 msgid "1. What is your aim?"
 msgstr "1. Amacınız nedir?"
@@ -257,6 +361,18 @@ msgstr "1. Amacınız nedir?"
 #: tanimlayici/options/pcValues.default
 msgid "10,90"
 msgstr "10,90"
+
+#: R/00-secim.R
+msgid "2 × 2 table: χ² with Yates continuity correction."
+msgstr "2 × 2 tablo: Yates süreklilik düzeltmeli ki-kare."
+
+#: R/saglamlik.b.R
+msgid "2. Latest experiment: one sample from each group and the p value of each test"
+msgstr "2. Son deney: her gruptan bir örneklem ve her testin p değeri"
+
+#: R/ornekdagilim.b.R
+msgid "2. Latest sample (n = {n}): its statistic and its confidence interval"
+msgstr "2. Son örneklem (n = {n}): istatistiği ve güven aralığı"
 
 #: testsihirbaz/ui[1][0][0].label
 msgid "2. Outcome variable"
@@ -292,9 +408,33 @@ msgstr "3 ve üstü"
 msgid "3 or more (k = {k})"
 msgstr "3 ve üstü (k = {k})"
 
+#: R/saglamlik.b.R
+msgid ""
+"3. False alarm rate (type I error): share of experiments with p < {alpha} "
+"although H0 is true"
+msgstr "3. Yanlış alarm oranı (I. tip hata): H0 doğru olduğu halde p < {alpha} bulunan deneylerin payı"
+
 #: testsihirbaz/ui[1][0][1].label
 msgid "3. Number of groups / measurements"
 msgstr "3. Grup / ölçüm sayısı"
+
+#: R/saglamlik.b.R
+msgid ""
+"3. Power: share of experiments with p < {alpha}, detecting the true "
+"difference"
+msgstr "3. Güç: gerçek farkı yakalayan (p < {alpha}) deneylerin payı"
+
+#: R/ornekdagilim.b.R
+msgid "3. Sampling distribution of the mean: one observation per sample"
+msgstr "3. Ortalamanın örnekleme dağılımı: her örneklem bir gözlem"
+
+#: R/ornekdagilim.b.R
+msgid "3. Sampling distribution of the median: one observation per sample"
+msgstr "3. Medyanın örnekleme dağılımı: her örneklem bir gözlem"
+
+#: R/ornekdagilim.b.R
+msgid "3. Sampling distribution of the proportion: one observation per sample"
+msgstr "3. Oranın örnekleme dağılımı: her örneklem bir gözlem"
 
 #: sayisalbagimsiz/options/multiNonpar.title
 #: testsihirbaz/options/multiNonpar.title
@@ -305,11 +445,15 @@ msgstr "3+ grup, parametrik olmayan"
 msgid "3+ means (one-way ANOVA)"
 msgstr "3+ ortalama (tek yönlü ANOVA)"
 
-#: sayisalbagimli/options/outlierMethod/both.title
-#: sayisalbagimsiz/options/outlierMethod/both.title
-#: tanimlayici/options/outlierMethod/both.title
-msgid "3×IQR or modified Z > 3.5"
-msgstr "3×İKA veya modifiye Z > 3,5"
+#: R/ornekdagilim.b.R
+msgid ""
+"4. {level}% confidence intervals of the last {k} samples (green: contains "
+"the true value, red: misses it)"
+msgstr "4. Son {k} örneklemin %{level} güven aralıkları (yeşil: gerçek değeri içeriyor, kırmızı: kaçırıyor)"
+
+#: R/saglamlik.b.R
+msgid "4. Distribution of the p values (orange: the first bin, p < 0.05)"
+msgstr "4. p değerlerinin dağılımı (turuncu: ilk dilim, p < 0.05)"
 
 #: testsihirbaz/ui[1][0][2].label
 msgid "4. Groups are"
@@ -330,6 +474,10 @@ msgstr "5. Sayısal sonuç değişkeni"
 #: testsihirbaz/ui[1][0][4].label
 msgid "5. Nominal outcome"
 msgstr "5. Nominal sonuç değişkeni"
+
+#: R/ornekdagilim.b.R
+msgid "5. Standard error and sample size"
+msgstr "5. Standart hata ve örneklem büyüklüğü"
 
 #: R/tanimlayici.b.R
 msgid "75p {ci}% CI lower"
@@ -403,12 +551,31 @@ msgstr "Bir hücrede sıfır var: olabilirlik oranları ve tanısal odds oranı 
 msgid "A cell contains zero: 0.5 was added to every cell to compute the ratios."
 msgstr "Bir hücrede sıfır var: oranlar hesaplanırken tüm hücrelere 0,5 eklendi."
 
+#: R/00-risk.R
+msgid ""
+"A cell is zero: 0.5 was added to every cell for the OR; the RR needed no "
+"correction."
+msgstr "Bir hücre sıfır: OR için her hücreye 0,5 eklendi; RR düzeltmesiz hesaplandı."
+
+#: R/00-tanisal.R
+msgid ""
+"A cell is zero: post-test probabilities use the uncorrected likelihood "
+"ratios, so they match the sensitivity and specificity shown; the LR table "
+"above adds 0.5 to every cell."
+msgstr "Bir hücre sıfır: test sonrası olasılıklar düzeltmesiz olabilirlik oranlarıyla hesaplandı, böylece gösterilen duyarlılık ve özgüllükle uyumlu; yukarıdaki LR tablosu her hücreye 0,5 ekler."
+
 #: R/decision.R
 msgid ""
 "A continuous variable and a nominal variable with more than two categories "
 "are not correlated; compare the groups instead (Comparison of Numerical "
 "Outcome ▸ Independent Groups)."
 msgstr "Sayısal bir değişken ile ikiden fazla kategorili nominal bir değişken arasında korelasyon hesaplanmaz; bunun yerine grupları karşılaştırın (Sayısal Sonuç Değişkeni Karşılaştırması ▸ Bağımsız Gruplar)."
+
+#: R/decision.R
+msgid ""
+"A group (or the paired differences) has no variation: a parametric test "
+"cannot be computed"
+msgstr "Bir grupta (ya da eşleştirilmiş farklarda) değişkenlik yok: parametrik test hesaplanamaz"
 
 #: R/roc.b.R
 msgid ""
@@ -425,6 +592,13 @@ msgstr "tek yönlü"
 msgid "A p value below 0.05 was considered statistically significant."
 msgstr "p değerinin 0,05'in altında olması istatistiksel olarak anlamlı kabul edildi."
 
+#: R/ornekdagilim.b.R
+msgid ""
+"A proportion cannot be below 0 or above 1: where p ± z × SE crosses a limit "
+"the range is cut there. With so few expected events the normal approximation "
+"is poor."
+msgstr "Oran 0'dan küçük ya da 1'den büyük olamaz: p ± z × SH bir sınırı aşıyorsa aralık o sınırda kesilir. Beklenen olay sayısı bu kadar azken normal yaklaşım iyi çalışmaz."
+
 #: R/veriseti.b.R
 msgid ""
 "A row with several variables: they are missing in exactly the same cases "
@@ -440,6 +614,13 @@ msgid ""
 "A statistically significant {dir} relationship was found between {a} and {b} "
 "({stats})."
 msgstr "{a} ile {b} arasında istatistiksel olarak anlamlı, {dir} yönde bir ilişki bulundu ({stats})."
+
+#: R/saglamlik.b.R
+msgid ""
+"A test is robust when its false alarm rate stays close to α although an "
+"assumption such as normality or equal variances is violated. Bradley's "
+"criterion accepts rates between 0.5α and 1.5α (2.5%–7.5% for α = 5%)."
+msgstr "Normallik ya da eşit varyans gibi bir varsayım bozulduğu halde yanlış alarm oranı α'ya yakın kalan teste robust denir. Bradley ölçütü 0.5α ile 1.5α arasındaki oranları kabul eder (α = %5 için %2.5–%7.5)."
 
 #: R/orneklem.b.R
 msgid "a two-sided"
@@ -479,6 +660,12 @@ msgstr "Doğruluk"
 msgid "Accuracy at the cut-off"
 msgstr "Eşik değerde doğruluk"
 
+#: R/saglamlik.b.R
+msgid ""
+"Add at least {n} experiments to evaluate the tests (the smaller α, the more "
+"experiments are needed)."
+msgstr "Testleri değerlendirmek için en az {n} deney ekleyin (α küçüldükçe gereken deney sayısı artar)."
+
 #: R/tanimlayici.b.R
 msgid "Additional normality tests: {tests}."
 msgstr "Ek normallik testleri: {tests}."
@@ -501,6 +688,16 @@ msgid ""
 "groups of variables was related to other variables (e.g. {ex})."
 msgstr "Çoklu test düzeltmesinden sonra {n} değişkenin ya da değişken grubunun eksikliği başka değişkenlerle ilişkiliydi (ör. {ex})."
 
+#: R/ornekdagilim.b.R
+msgid ""
+"After many samples you see how these values scatter around the true value "
+"(orange dashed line): this is the sampling distribution. Its width is the "
+"standard error (SE): how far the result of a single study typically lies "
+"from the truth. The black curve, if shown, is what the formula predicts; if "
+"the bars follow it, the formula works. Most values fall between the grey "
+"dashed lines (true value ± {z} × SE)."
+msgstr "Çok sayıda örneklem çektikçe bu değerlerin gerçek değerin (turuncu kesikli çizgi) çevresinde nasıl dağıldığı ortaya çıkar; buna örnekleme dağılımı denir. Bu dağılımın genişliği standart hatadır (SH): tek bir araştırmanın sonucunun gerçek değerden genellikle ne kadar uzağa düştüğü. Siyah eğri, gösteriliyorsa, formülün beklediği dağılımdır; çubuklar eğriye uyuyorsa formül doğru çalışıyor demektir. Değerlerin çoğu gri kesikli çizgilerin arasına düşer (gerçek değer ± {z} × SH)."
+
 #: uyumkategorik/results/kappaTable.title
 msgid "Agreement"
 msgstr "Uyum"
@@ -517,6 +714,20 @@ msgid ""
 "Agreement between {raters} was assessed with {m}. Agreement was {level} (κ = "
 "{k}, {ci}% CI {lo}–{hi}; {p}; n = {n})."
 msgstr "{raters} arasındaki uyum {m} ile değerlendirildi. Uyum {level} düzeydeydi (κ = {k}, %{ci} GA {lo}–{hi}; {p}; n = {n})."
+
+#: R/uyumkategorik.b.R
+msgid ""
+"Agreement between {raters} was assessed with {m}. Agreement was {level} (κ = "
+"{k}; {p}; n = {n}); a confidence interval cannot be given because the "
+"standard error is 0."
+msgstr "{raters} arasındaki uyum {m} ile değerlendirildi. Uyum {level} düzeydeydi (κ = {k}; {p}; n = {n}); standart hata 0 olduğu için güven aralığı verilemez."
+
+#: R/uyumkategorik.b.R
+msgid ""
+"Agreement between {raters} was assessed with {m}. Kappa could not be "
+"computed because the raters used only one category (expected agreement "
+"100%); report the observed agreement instead (n = {n})."
+msgstr "{raters} arasındaki uyum {m} ile değerlendirildi. Puanlayıcılar yalnız bir kategori kullandığı için (beklenen uyum %100) kappa hesaplanamadı; bunun yerine gözlenen uyumu raporlayın (n = {n})."
 
 #: package/analyses/uyumsayisal.description
 #: uyumsayisal/options.description.main
@@ -593,6 +804,13 @@ msgstr "Amaç"
 #: veriseti/options.menuGroup
 msgid "Akamedika"
 msgstr "Akamedika"
+
+#: package/analyses/ornekdagilim.menuGroup
+#: package/analyses/saglamlik.menuGroup
+#: ornekdagilim/options.menuGroup
+#: saglamlik/options.menuGroup
+msgid "Akamedika Learn"
+msgstr "Akamedika Learn"
 
 #: package.title
 msgid "Akamedika Medical Statistics"
@@ -679,6 +897,19 @@ msgstr "Boş ya da neredeyse boş satır ({r}. satır): silin"
 msgid "An empty or almost empty row was found (row {r}) and should be deleted."
 msgstr "Boş ya da neredeyse boş bir satır bulundu ({r}. satır) ve silinmelidir."
 
+#: R/00-risk.R
+msgid ""
+"An event cell (a or c) is zero: 0.5 was added to every cell for the RR and "
+"the OR."
+msgstr "Olay hücrelerinden biri (a ya da c) sıfır: RR ve OR için her hücreye 0,5 eklendi."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"An order-statistic interval cannot have exactly {level}% coverage: at n = "
+"{n}, x({k}) to x({k2}) contains the median in {cov}% of samples, so this is "
+"the share to expect."
+msgstr "Sıra istatistiklerine dayanan aralığın kapsaması tam olarak %{level} olamaz. n = {n} iken x({k})–x({k2}) aralığının medyanı içerme oranı %{cov}; beklenmesi gereken oran budur."
+
 #: R/decision.R
 msgid "AND"
 msgstr "VE"
@@ -691,6 +922,11 @@ msgstr "Anderson-Darling"
 #: tanimlayici/results/detail.columns.title
 msgid "Anderson-Darling p"
 msgstr "Anderson-Darling p"
+
+#: ornekdagilim/options/speed.title
+#: saglamlik/options/speed.title
+msgid "Animation speed"
+msgstr "Animasyon hızı"
 
 #: R/decision.R
 msgid ""
@@ -716,9 +952,9 @@ msgstr "ANOVA ▸ Tek Yönlü ANOVA ▸ Eşit varsayma (Welch'ın); Post-Hoc Tes
 
 #: R/decision.R
 msgid ""
-"ANOVA ▸ Repeated Measures ANOVA ▸ Sphericity corrections: "
-"Greenhouse-Geisser; Post Hoc Tests ▸ Bonferroni"
-msgstr "ANOVA ▸ Tekrarlı Ölçümler ANOVA ▸ Küresellik düzeltmeleri: Greenhouse-Geisser; Post Hoc Testler ▸ Bonferroni"
+"ANOVA ▸ Repeated Measures ANOVA ▸ Sphericity corrections: Greenhouse-Geisser "
+"and Huynh-Feldt (GG if ε < 0.75); Post Hoc Tests ▸ Holm"
+msgstr "ANOVA ▸ Tekrarlı Ölçümler ANOVA ▸ Küresellik düzeltmeleri: Greenhouse-Geisser ve Huynh-Feldt (ε < 0,75 ise GG); Post Hoc Testler ▸ Holm"
 
 #: package/analyses/testsihirbaz.description
 #: testsihirbaz/options.description.main
@@ -795,6 +1031,10 @@ msgstr "Duyarlılığın {se}, özgüllüğün {sp} ve prevalansın {pr} olduğu
 msgid "Assumptions"
 msgstr "Varsayımlar"
 
+#: R/saglamlik.b.R
+msgid "Assumptions met"
+msgstr "Varsayımlar sağlanıyor"
+
 #: R/00-secim.R
 msgid "At least four complete cases are needed."
 msgstr "En az dört eksiksiz vaka gereklidir."
@@ -817,7 +1057,7 @@ msgid "At least two complete cases are needed."
 msgstr "En az iki eksiksiz vaka gereklidir."
 
 #: R/roc.b.R
-msgid "At the optimal cut-off ({crit}), {metrics}."
+msgid "At the selected cut-off ({crit}), {metrics}."
 msgstr "Seçilen eşik değerde ({crit}) {metrics} saptandı."
 
 #: roc/results/aucTable.columns.title
@@ -835,6 +1075,11 @@ msgstr "H0'daki AUC"
 #: R/orneklem.b.R
 msgid "AUC under the null hypothesis"
 msgstr "Sıfır hipotezindeki AUC"
+
+#: R/ornekdagilim.b.R
+#: R/saglamlik.b.R
+msgid "Auto"
+msgstr "Otomatik"
 
 #: roc/options/direction/auto.title
 msgid "Automatic"
@@ -872,11 +1117,38 @@ msgid ""
 "final choice also depends on the study design and clinical judgement."
 msgstr "Akamedika akış şemalarına ve EZStatistics test seçicisine dayanır. Son karar çalışma tasarımına ve klinik değerlendirmeye de bağlıdır."
 
+#: R/tanimlayici.b.R
+msgid ""
+"Baseline characteristics of the randomised groups are shown with P values "
+"for information only; following CONSORT, imbalance was judged by the "
+"standardized mean difference."
+msgstr "Randomize grupların başlangıç özellikleri yalnız bilgi amaçlı p değerleriyle verilmiş; CONSORT'a uygun olarak dengesizlik standardize ortalama farkıyla değerlendirilmiştir."
+
+#: R/00-risk.R
+msgid ""
+"Because a cell is zero, the OR could only be calculated after adding 0.5 to "
+"every cell (OR = {or}, {ci}% CI {lo}–{hi}); its size is not reliable, so "
+"base the interpretation on the P value."
+msgstr "Bir hücre sıfır olduğu için OR ancak her hücreye 0,5 eklenerek hesaplanabildi (OR = {or}, %{ci} GA {lo}–{hi}); büyüklüğü güvenilir değildir, yorumu p değerine dayandırın."
+
+#: R/00-secim.R
+msgid ""
+"Because a group (or the paired differences) had no variation, a rank-based "
+"(non-parametric) test was used."
+msgstr "Bir grupta (ya da eşleştirilmiş farklarda) değişkenlik olmadığı için sıralamaya dayalı (parametrik olmayan) bir test kullanıldı."
+
 #: R/00-secim.R
 msgid ""
 "Because extreme values were present, a non-parametric (or robust) method was "
 "used."
 msgstr "Aşırı değerler bulunduğu için parametrik olmayan (ya da robust) bir yöntem kullanıldı."
+
+#: R/00-risk.R
+msgid ""
+"Because one group had no events, the RR could only be calculated after "
+"adding 0.5 to every cell (RR = {rr}, {ci}% CI {lo}–{hi}); it is not reliable "
+"for direction or size, so report the risk difference."
+msgstr "Gruplardan birinde hiç olay olmadığı için RR ancak her hücreye 0,5 eklenerek hesaplanabildi (RR = {rr}, %{ci} GA {lo}–{hi}); bu değer yön ve büyüklük için güvenilir değildir, risk farkını raporlayın."
 
 #: R/00-secim.R
 msgid "Because the outcome was ordinal, a rank-based (non-parametric) test was used."
@@ -912,13 +1184,40 @@ msgstr "Yanlılık"
 msgid "Bias (mean difference)"
 msgstr "Yanlılık (ortalama fark)"
 
+#: R/ornekdagilim.b.R
+#: ornekdagilim/options/shape/bimodal.title
+msgid "Bimodal"
+msgstr "İki tepeli"
+
+#: R/ornekdagilim.b.R
+msgid "Binary"
+msgstr "İkili"
+
+#: ornekdagilim/options/shape/binary.title
+msgid "Binary (proportion, e.g. prevalence)"
+msgstr "İkili (oran, ör. prevalans)"
+
 #: tanimlayici/options/binaryOneRow.title
 msgid "Binary in one row"
 msgstr "İki kategori tek satır"
 
+#: R/ornekdagilim.b.R
+msgid ""
+"Binary population with p = 0.05 and n = 10: what percentage of the Wald "
+"intervals contain p? Repeat with the Wilson interval."
+msgstr "p = 0.05 ve n = 10 olan ikili evrende Wald aralıklarının yüzde kaçı p'yi içeriyor? Wilson aralığıyla tekrarlayın."
+
+#: R/ornekdagilim.b.R
+msgid "Binary population: p = {p} (proportion of 1s), σ = √(p(1−p)) = {sd}."
+msgstr "İkili evren: p = {p} (1'lerin oranı), σ = √(p(1−p)) = {sd}."
+
 #: tanimlayici/options/plotBins.title
 msgid "Bins"
 msgstr "Sütun sayısı"
+
+#: R/saglamlik.b.R
+msgid "Black lines: mean ± SD of each sample."
+msgstr "Siyah çizgiler: her örneklemin ortalaması ± SS."
 
 #: uyumsayisal/ui[1][2].label
 #: uyumsayisal/results/baTable.title
@@ -958,12 +1257,6 @@ msgstr "Her ikisi"
 msgid "Both diseased and non-diseased cases (reference standard) are needed."
 msgstr "Referans standarda göre hem hasta hem de hasta olmayan vakalar gereklidir."
 
-#: R/uyumsayisal.b.R
-msgid ""
-"Both limits of agreement lie within the clinically acceptable difference of "
-"±{d}: the methods can be used interchangeably."
-msgstr "Her iki uyum sınırı da klinik olarak kabul edilebilir ±{d} farkın içinde: yöntemler birbirinin yerine kullanılabilir."
-
 #: R/00-risk.R
 msgid "Both the exposed and the unexposed group need cases."
 msgstr "Hem maruz kalan hem de kalmayan grupta vaka gereklidir."
@@ -983,8 +1276,8 @@ msgstr "Kutu-çizgi (Tukey)"
 #: sayisalbagimli/options/outlierMethod/iqr.title
 #: sayisalbagimsiz/options/outlierMethod/iqr.title
 #: tanimlayici/options/outlierMethod/iqr.title
-msgid "Box plot 3×IQR"
-msgstr "Kutu-çizgi 3×İKA"
+msgid "Box plot 3×IQR (Tukey)"
+msgstr "Kutu-çizgi 3×İKA (Tukey)"
 
 #: tanimlayici/ui[5][1][0].label
 msgid "Box plots"
@@ -1109,6 +1402,12 @@ msgstr "Kategorik değişkenler Pearson ki-kare testi ile karşılaştırıldı.
 
 #: R/00-secim.R
 msgid ""
+"Categorical variables were compared with the chi-square test with Yates "
+"continuity correction (2 × 2 table)."
+msgstr "Kategorik değişkenler Yates süreklilik düzeltmeli ki-kare testiyle (2 × 2 tablo) karşılaştırılmıştır."
+
+#: R/00-secim.R
+msgid ""
 "Categorical variables were compared with the Fisher-Freeman-Halton exact "
 "test because more than 20% of the cells had expected counts below 5 (or a "
 "cell below 1)."
@@ -1186,6 +1485,10 @@ msgid ""
 "negative, d = true negative (lower row)."
 msgstr "Hücreler: a = doğru pozitif, b = yanlış pozitif (üst satır); c = yanlış negatif, d = doğru negatif (alt satır)."
 
+#: R/ornekdagilim.b.R
+msgid "Central limit theorem"
+msgstr "Merkezi limit teoremi"
+
 #: tanimlayici/ui[2][2][0].label
 msgid "Central tendency"
 msgstr "Merkezi eğilim"
@@ -1202,6 +1505,10 @@ msgstr "Kontroller"
 msgid "Chi-square"
 msgstr "Ki-kare"
 
+#: R/00-risk.R
+msgid "Chi-square (Yates continuity correction)"
+msgstr "Ki-kare (Yates süreklilik düzeltmeli)"
+
 #: risk/options/showTests.title
 #: riskhesap/options/showTests.title
 msgid "Chi-square and Fisher tests"
@@ -1215,9 +1522,34 @@ msgstr "Ki-kare şartları sağlanıyor"
 msgid "Chi-square test (effect size w)"
 msgstr "Ki-kare testi (etki büyüklüğü w)"
 
+#: R/decision.R
+#: R/tanimlayici.b.R
+msgid "Chi-square test (Yates correction in 2 × 2 tables)"
+msgstr "Ki-kare testi (2 × 2 tabloda Yates düzeltmeli)"
+
 #: R/orneklem.b.R
 msgid "Chi-square test, non-central chi-square distribution."
 msgstr "Ki-kare testi, merkezi olmayan ki-kare dağılımı."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Choose the median as the statistic in a normal population: is its SE larger "
+"or smaller than that of the mean?"
+msgstr "Normal evrende istatistik olarak medyanı seçin: SH'si ortalamanınkinden büyük mü, küçük mü?"
+
+#: R/saglamlik.b.R
+msgid ""
+"Choose the outlier scenario: which test has the highest power? Then set up "
+"the same situation in the left panel without a difference (population with "
+"5% outliers, n = 20 and SD = 1 in both groups, mean difference 0) and run "
+"1000 experiments: do all tests keep α?"
+msgstr "Aykırı değer senaryosunu seçin: en güçlü test hangisi? Sonra aynı durumu farksız olarak soldaki panelde kurun (evrenin dağılımı: normal, %5 aykırı değerli; iki grupta da n = 20 ve SS = 1; gerçek ortalama farkı 0) ve 1000 deney çalıştırın: bütün testler α'yı koruyor mu?"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Choose the right-skewed population and look at the shape of the sampling "
+"distribution for n = 2, 10 and 50."
+msgstr "Sağa çarpık evreni seçin ve n = 2, 10 ve 50 için örnekleme dağılımının şekline bakın."
 
 #: tanimlayici/options/detCI.title
 msgid "CI for mean"
@@ -1265,6 +1597,16 @@ msgstr "SS için GA: ki-kare yöntemi, normal dağılan verilerde geçerlidir."
 #: riskhesap/options/rdMethod.title
 msgid "CI of the risk difference"
 msgstr "Risk farkının GA'sı"
+
+#: R/saglamlik.b.R
+msgid "Classic ANOVA"
+msgstr "Klasik ANOVA"
+
+#: R/saglamlik.b.R
+msgid ""
+"Classic ANOVA pools the variances: when the small groups vary most, false "
+"alarms increase (liberal). Welch ANOVA is not affected."
+msgstr "Klasik ANOVA varyansları havuzlar: en çok değişkenlik küçük gruplardaysa yanlış alarm artar (liberal). Welch ANOVA etkilenmez."
 
 #: uyumsayisal/options/baLimit.title
 msgid "Clinically acceptable difference (±, 0 = none)"
@@ -1363,6 +1705,12 @@ msgstr "AUC'leri karşılaştır (DeLong)"
 msgid "Compare groups"
 msgstr "Grupları karşılaştır"
 
+#: R/saglamlik.b.R
+msgid ""
+"Compare power only between tests that keep their false alarm rate: run the "
+"same scenario with a mean difference of 0 first."
+msgstr "Gücü yalnızca yanlış alarm oranını koruyan testler arasında karşılaştırın: önce aynı senaryoyu ortalama farkı 0 iken çalıştırın."
+
 #: package/analyses/kategorikbagimsiz.description
 #: kategorikbagimsiz/options.description.main
 msgid ""
@@ -1459,6 +1807,7 @@ msgid ""
 "extreme values)"
 msgstr "Parametrik test şartları sağlanıyor (normal VEYA büyük örneklem, VE aşırı değer yok)"
 
+#: ornekdagilim/ui[2][0].label
 #: risk/results/exposures.template/measures.columns.superTitle
 #: riskhesap/results/measures.columns.superTitle
 #: roc/results/aucTable.columns.superTitle
@@ -1475,9 +1824,27 @@ msgstr "Güven aralığı"
 
 #: R/uyumkategorik.b.R
 msgid ""
+"Confidence interval not shown: the standard error is 0 (perfect agreement, "
+"or a rater used a single category)."
+msgstr "Güven aralığı gösterilmedi: standart hata 0 (tam uyum ya da bir puanlayıcı tek kategori kullanmış)."
+
+#: R/uyumkategorik.b.R
+msgid ""
 "Confidence interval of Fleiss’ kappa: percentile bootstrap (1000 resamples "
 "of cases)."
 msgstr "Fleiss kappanın güven aralığı: yüzdelik bootstrap (vakalardan 1000 yeniden örnekleme)."
+
+#: ornekdagilim/options/ciMethod.title
+msgid "Confidence interval of the mean"
+msgstr "Ortalamanın güven aralığı"
+
+#: ornekdagilim/options/propCI.title
+msgid "Confidence interval of the proportion"
+msgstr "Oranın güven aralığı"
+
+#: ornekdagilim/options/showCI.title
+msgid "Confidence interval panel"
+msgstr "Güven aralığı paneli"
 
 #: R/00-secim.R
 msgid "Confidence intervals are not adjusted for multiple comparisons."
@@ -1494,6 +1861,7 @@ msgstr "Güven aralıkları çoklu karşılaştırma için düzeltilmemiştir."
 msgid "Confidence level"
 msgstr "Güven düzeyi"
 
+#: ornekdagilim/options/ciLevel.title
 #: tanimlayici/options/ciWidth.title
 msgid "Confidence level (%)"
 msgstr "Güven düzeyi (%)"
@@ -1571,9 +1939,10 @@ msgstr "Sayısal değişkenler normal dağıldığında {mean}, aksi halde {medi
 msgid ""
 "Continuous variables are shown as mean (SD) when normally distributed, "
 "otherwise as median (IQR); categorical variables as n (%). Normality: "
-"Shapiro-Wilk p > 0.05; with n ≥ 30 and p ≤ 0.05 it is judged on the "
-"histogram and Q-Q plot (skewness and kurtosis)."
-msgstr "Sayısal değişkenler normal dağılıyorsa ortalama (SS), aksi halde medyan (İKA); kategorik değişkenler n (%) olarak gösterilir. Normallik: Shapiro-Wilk p > 0,05; n ≥ 30 ve p ≤ 0,05 ise histogram ve Q-Q grafiğine (çarpıklık ve basıklık) göre karar verilir."
+"Shapiro-Wilk p > 0.05; with n ≥ 30 and p ≤ 0.05 it is judged on skewness and "
+"kurtosis (Kim 2013) and, for variables that cannot be negative, on whether "
+"the mean was at least twice the standard deviation (Altman and Bland 1996)."
+msgstr "Sayısal değişkenler normal dağılıyorsa ortalama (SS), aksi halde medyan (İKA); kategorik değişkenler n (%) olarak gösterilir. Normallik: Shapiro-Wilk p > 0,05; n ≥ 30 ve p ≤ 0,05 ise çarpıklık ve basıklığa (Kim 2013), negatif değer almayan değişkende ayrıca ortalama ≥ 2 SS ölçütüne (Altman ve Bland 1996) göre karar verilir."
 
 #: R/veriseti.b.R
 msgid "Continuous? (numbers stored as categories)"
@@ -1629,6 +1998,10 @@ msgstr "Cramér-von Mises p"
 msgid "Cramér's V"
 msgstr "Cramér V"
 
+#: R/ornekdagilim.b.R
+msgid "Critical value"
+msgstr "Kritik değer"
+
 #: R/tanimlayici.b.R
 #: tanimlayici/results/freq.columns.title
 msgid "Cumulative %"
@@ -1649,6 +2022,12 @@ msgstr "Birikimli oran"
 #: R/tanimlayici.b.R
 msgid "Cumulative valid %"
 msgstr "Birikimli geçerli %"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Curve: theoretical SE = {formula}. Points: observed SE (SD of the statistic) "
+"at each n you tried; orange = current n. Quadrupling n halves the SE."
+msgstr "Eğri: kuramsal SH = {formula}. Noktalar: denediğiniz her n için gözlenen SH (istatistiğin SS'si); turuncu = şimdiki n. n'yi 4 katına çıkarmak SH'yi yarıya indirir."
 
 #: tanimlayici/options/detPcEq.title
 msgid "Cut points for"
@@ -1750,6 +2129,7 @@ msgstr "Ondalık basamak"
 msgid "Decimals"
 msgstr "Ondalıklar"
 
+#: R/saglamlik.b.R
 #: iliski/results/pairs.template/checks.columns.title
 #: kategorikbagimli/results/checks.columns.title
 #: kategorikbagimsiz/results/deps.template/checks.columns.title
@@ -1835,6 +2215,10 @@ msgstr "Tanımlayıcılar"
 #: sayisalbagimsiz/results/deps.template/groupChecks.title
 msgid "Descriptives, normality and extreme values"
 msgstr "Tanımlayıcılar, normallik ve aşırı değerler"
+
+#: saglamlik/options/k.title
+msgid "Design"
+msgstr "Tasarım"
 
 #: tanimlayici/options/plotDQQ.title
 msgid "Detrended Q-Q"
@@ -2074,6 +2458,18 @@ msgstr "Hastalık var"
 msgid "Dispersion"
 msgstr "Yayılım"
 
+#: ornekdagilim/ui[3].label
+#: saglamlik/ui[3].label
+msgid "Display"
+msgstr "Görünüm"
+
+#: iliski/results/pairs.template/outliers.columns.title
+#: sayisalbagimli/results/outliers.columns.title
+#: sayisalbagimsiz/results/deps.template/outliers.columns.title
+#: tanimlayici/results/outliers.columns.title
+msgid "Distance (×IQR)"
+msgstr "Uzaklık (×İKA)"
+
 #: veriseti/results/values.columns.title
 #: veriseti/results/text.columns.title
 msgid "Distinct values"
@@ -2087,6 +2483,10 @@ msgstr "farklı değer"
 msgid "Distribution"
 msgstr "Dağılım"
 
+#: saglamlik/options/showPHist.title
+msgid "Distribution of the p values"
+msgstr "p değerlerinin dağılımı"
+
 #: sayisalbagimli/options/outlierMethod/none.title
 #: sayisalbagimsiz/options/outlierMethod/none.title
 #: tanimlayici/options/outlierMethod/none.title
@@ -2096,6 +2496,16 @@ msgstr "Kontrol etme"
 #: R/decision.R
 msgid "Do the data contain ties (repeated values)?"
 msgstr "Veride bağlı değerler (tekrarlayan değerler) var mı?"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Draw 1000 samples with n = 5 and with n = 20. How does the SD of the means "
+"change? Compare it with σ/√n in panel 3."
+msgstr "n = 5 ve n = 20 ile 1000'er örneklem çekin. Ortalamaların SS'si nasıl değişiyor? 3. paneldeki σ/√n ile karşılaştırın."
+
+#: R/ornekdagilim.b.R
+msgid "Draw one sample"
+msgstr "Bir örneklem çek"
 
 #: orneklem/options/dropout.title
 msgid "Dropout (%)"
@@ -2122,11 +2532,32 @@ msgstr "Yinelenen satırlar (bu değişkenlerde aynı)"
 msgid "Each group"
 msgstr "Her grup"
 
+#: R/ornekdagilim.b.R
+msgid ""
+"Each line is the confidence interval of one sample, as if many researchers "
+"had each done the same study. Green intervals contain the true value (orange "
+"dashed line), red ones miss it. A {level}% confidence interval means that in "
+"the long run about {level}% of such intervals contain the true value. In a "
+"single study you cannot know whether your interval is a green or a red one."
+msgstr "Her çizgi bir örneklemin güven aralığıdır; sanki birçok araştırmacı aynı çalışmayı ayrı ayrı yapmış gibi. Yeşil aralıklar gerçek değeri (turuncu kesikli çizgi) kapsar, kırmızılar kaçırır. %{level} güven aralığı, uzun vadede bu tür aralıkların yaklaşık %{level} kadarının gerçek değeri kapsaması demektir. Tek bir çalışmada kendi aralığınızın yeşil mi kırmızı mı olduğunu bilemezsiniz."
+
 #: R/veriseti.b.R
 msgid ""
 "Each row is a combination of variables that are missing together; a few "
 "large patterns are easier to handle than many small ones."
 msgstr "Her satır birlikte eksik olan değişkenlerin bir birleşimidir; az sayıda büyük örüntüyü ele almak çok sayıda küçük örüntüden kolaydır."
+
+#: R/ornekdagilim.b.R
+msgid "Each sample's mean is added here as one small block."
+msgstr "Her örneklemin ortalaması bu grafiğe küçük bir kutucuk olarak eklenir."
+
+#: R/ornekdagilim.b.R
+msgid "Each sample's median is added here as one small block."
+msgstr "Her örneklemin medyanı bu grafiğe küçük bir kutucuk olarak eklenir."
+
+#: R/ornekdagilim.b.R
+msgid "Each sample's proportion is added here as one small block."
+msgstr "Her örneklemdeki oran bu grafiğe küçük bir kutucuk olarak eklenir."
 
 #: tanimlayici/options/plotECDF.title
 msgid "ECDF"
@@ -2193,13 +2624,20 @@ msgstr "Boş sütunlar ve tasarım gereği eksik (uygulanamaz) değişkenler ör
 msgid "Empty or almost empty rows"
 msgstr "Boş ya da neredeyse boş satırlar"
 
+#: R/ornekdagilim.b.R
+#: R/saglamlik.b.R
+msgid "en-US"
+msgstr "tr-TR"
+
 #: iliski/options/lang/en.title
 #: kategorikbagimli/options/lang/en.title
 #: kategorikbagimsiz/options/lang/en.title
+#: ornekdagilim/options/lang/en.title
 #: orneklem/options/lang/en.title
 #: risk/options/lang/en.title
 #: riskhesap/options/lang/en.title
 #: roc/options/lang/en.title
+#: saglamlik/options/lang/en.title
 #: sayisalbagimli/options/lang/en.title
 #: sayisalbagimsiz/options/lang/en.title
 #: tanimlayici/options/lang/en.title
@@ -2220,6 +2658,10 @@ msgstr "Elle gir"
 #: tanimlayici/ui[2][1][1][3]/detPcEq/pcNEqGr.suffix
 msgid "equal groups"
 msgstr "eşit grup"
+
+#: R/saglamlik.b.R
+msgid "Equal n, unequal variances"
+msgstr "n eşit, varyanslar farklı"
 
 #: R/decision.R
 msgid "Equal variances (Levene p > 0.05)?"
@@ -2244,6 +2686,13 @@ msgstr "Hata oranları ve örneklem"
 #: sayisalbagimsiz/results/deps.template/estimates.columns.title
 msgid "Estimate"
 msgstr "Kestirim"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Even when the population is skewed, the distribution of the sample means "
+"approaches a normal distribution as n grows. This is why the mean ± 1.96 SE "
+"rule works for large samples."
+msgstr "Evren çarpık olsa bile n büyüdükçe örneklem ortalamalarının dağılımı normal dağılıma yaklaşır. Ortalama ± 1.96 SH kuralının büyük örneklemlerde işe yaramasının nedeni budur."
 
 #: R/00-risk.R
 #: risk/results/exposures.template/table2x2.columns.title
@@ -2307,6 +2756,11 @@ msgstr "Excel formül hataları: {ex}; formülü Excel’de düzeltin (hücre an
 msgid "Excellent"
 msgstr "Mükemmel"
 
+#: R/ornekdagilim.b.R
+#: R/saglamlik.b.R
+msgid "Exercises"
+msgstr "Alıştırmalar"
+
 #: R/orneklem.b.R
 #: orneklem/options/auc.title
 msgid "Expected AUC"
@@ -2336,6 +2790,14 @@ msgstr "Beklenen oran"
 #: orneklem/options/r.title
 msgid "Expected r"
 msgstr "Beklenen r"
+
+#: R/ornekdagilim.b.R
+msgid "Expected sample means"
+msgstr "Beklenen örneklem ortalamaları"
+
+#: R/ornekdagilim.b.R
+msgid "Expected sample proportions"
+msgstr "Beklenen örneklem oranları"
 
 #: R/orneklem.b.R
 #: orneklem/options/sens.title
@@ -2430,16 +2892,12 @@ msgid "Extreme Values"
 msgstr "Aşırı Değerler"
 
 #: testsihirbaz/options/extremes.title
-msgid "Extreme values present (3×IQR or modified Z > 3.5)"
-msgstr "Aşırı değer var (3×İKA veya modifiye Z > 3,5)"
+msgid "Extreme values present (beyond 3×IQR from the box edges)"
+msgstr "Aşırı değer var (kutu kenarlarından 3×İKA'dan uzak)"
 
 #: R/decision.R
 msgid "Extreme values present: a parametric test is not appropriate"
 msgstr "Aşırı değer var: parametrik test uygun değil"
-
-#: R/00-secim.R
-msgid "Extreme values: beyond 3×IQR from the box edges or modified Z-score > 3.5."
-msgstr "Aşırı değer: kutu kenarlarından 3×İKA'dan uzak veya modifiye Z-skoru > 3,5."
 
 #: R/00-secim.R
 msgid "Extreme values: beyond 3×IQR from the box edges."
@@ -2448,10 +2906,6 @@ msgstr "Aşırı değer: kutu kenarlarından 3×İKA'dan uzak."
 #: tanimlayici/results/extremeN.title
 msgid "Extreme values: highest and lowest"
 msgstr "Aşırı değerler: en yüksek ve en düşük"
-
-#: R/00-secim.R
-msgid "Extreme values: modified Z-score > 3.5."
-msgstr "Aşırı değer: modifiye Z-skoru > 3,5."
 
 #: tanimlayici/results/outliers.title
 msgid "Extreme values: outlier list"
@@ -2475,6 +2929,11 @@ msgstr "Yanlış negatif (c)"
 #: tanisalhesap/options/fp.title
 msgid "False positive (b)"
 msgstr "Yanlış pozitif (b)"
+
+#: ornekdagilim/options/speed/fast.title
+#: saglamlik/options/speed/fast.title
+msgid "Fast"
+msgstr "Hızlı"
 
 #: R/veriseti.b.R
 msgid "Few integer values: check whether it is a coded category"
@@ -2517,12 +2976,28 @@ msgid ""
 "groups were not compared with significance tests."
 msgstr "CONSORT bildirimi doğrultusunda randomize grupların başlangıç özellikleri anlamlılık testleriyle karşılaştırılmadı."
 
+#: R/ornekdagilim.b.R
+msgid ""
+"For a non-normal population the sampling distribution approaches the normal "
+"distribution as n grows (central limit theorem); with small n compare the "
+"histogram with the curve."
+msgstr "Normal olmayan evrende örnekleme dağılımı n büyüdükçe normale yaklaşır (merkezi limit teoremi); küçük n'de histogramı eğriyle karşılaştırın."
+
 #: R/00-tanisal.R
 msgid ""
 "For a patient with a pre-test probability of {pre}{src}, a positive result "
 "raises the probability of disease to {pp}, and a negative result lowers it "
 "to {pn}."
 msgstr "Test öncesi olasılığı {pre}{src} olan bir hastada pozitif sonuç hastalık olasılığını {pp} düzeyine yükseltir, negatif sonuç ise {pn} düzeyine indirir."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"For a proportion SE = √(p(1−p)/n). The Wald interval p̂ ± {z} × SE contains "
+"the true p less often than promised when n is small or p is close to 0 or 1. "
+"The Wilson interval stays much closer to the promised level and fluctuates "
+"around it; with a very small n or p close to 0 or 1 it can also fall to "
+"about 90%."
+msgstr "Oran için SH = √(p(1−p)/n). Wald aralığı p̂ ± {z} × SH, n küçükken ya da p 0'a veya 1'e yakınken gerçek p'yi vaat ettiğinden daha seyrek içerir. Wilson aralığı vaat edilen düzeye çok daha yakın kalır ve onun çevresinde dalgalanır; n çok küçükken ya da p 0'a veya 1'e yakınken o da %90 dolayına düşebilir."
 
 #: R/00-secim.R
 #: R/tanimlayici.b.R
@@ -2554,9 +3029,10 @@ msgstr "Her değişken için: tür ve önerilen tür, etiket, eksik değerler (M
 #: R/00-table1.R
 msgid ""
 "For groups with n ≥ 30 and Shapiro-Wilk p ≤ 0.05 the format was chosen on "
-"skewness and kurtosis (Kim 2013) in place of the visual check; confirm with "
-"the histogram and Q-Q plot."
-msgstr "n ≥ 30 ve Shapiro-Wilk p ≤ 0,05 olan gruplarda sunum biçimi görsel kontrol yerine çarpıklık ve basıklığa göre seçilmiştir (Kim 2013); histogram ve Q-Q grafiğiyle doğrulayın."
+"skewness and kurtosis (Kim 2013) and, for variables that cannot be negative, "
+"on whether the mean was at least twice the standard deviation (Altman and "
+"Bland 1996)."
+msgstr "n ≥ 30 ve Shapiro-Wilk p ≤ 0,05 olan gruplarda sunum biçimi çarpıklık ve basıklığa (Kim 2013), negatif değer almayan değişkenlerde ayrıca ortalamanın standart sapmanın en az iki katı olup olmadığına (Altman ve Bland 1996) göre seçilmiştir."
 
 #: R/orneklem.b.R
 msgid "For sensitivity"
@@ -2587,15 +3063,19 @@ msgstr "Maruziyetlerin forest grafiği"
 msgid "Format and value"
 msgstr "Biçim ve değer"
 
+#: ornekdagilim/results/values.columns.title
+msgid "Formula"
+msgstr "Formül"
+
 #: R/veriseti.b.R
 msgid "Free text"
 msgstr "Serbest metin"
 
 #: R/decision.R
 msgid ""
-"Frequencies ▸ Independent Samples (χ² test of association) ▸ Cells: Expected "
-"counts"
-msgstr "Frekanslar ▸ Bağımsız Örneklemler (χ² ilişki testi) ▸ Hücreler: Beklenen sayılar"
+"Frequencies ▸ Independent Samples (χ² test of association) ▸ Statistics: χ² "
+"continuity correction (2 × 2 table); Cells: Expected counts"
+msgstr "Frekanslar ▸ Bağımsız Örneklemler (χ² ilişki testi) ▸ İstatistikler: χ² süreklilik düzeltmesi (2 × 2 tablo); Hücreler: Beklenen sayılar"
 
 #: R/decision.R
 msgid ""
@@ -2622,6 +3102,13 @@ msgstr "Frekans ağırlığı uygulandı: {w}."
 #: R/decision.R
 msgid "Friedman test + post-hoc"
 msgstr "Friedman testi + post-hoc"
+
+#: R/00-secim.R
+msgid ""
+"Games-Howell p values are adjusted for all pairwise comparisons by "
+"construction (studentized range distribution); there is no separate "
+"unadjusted p."
+msgstr "Games-Howell p değerleri yapısı gereği bütün ikili karşılaştırmalar için düzeltilmiştir (studentize aralık dağılımı); ayrıca düzeltilmemiş p yoktur."
 
 #: tanimlayici/options/design/general.title
 msgid "General"
@@ -2656,20 +3143,21 @@ msgstr "Geometrik SS"
 msgid "Good"
 msgstr "İyi"
 
-#: R/00-secim.R
-msgid "Greenhouse-Geisser ε = {e}; Mauchly sphericity test {p}."
-msgstr "Greenhouse-Geisser ε = {e}; Mauchly küresellik testi {p}."
-
 #: tanimlayici/results/outliers.columns.title
 #: tanimlayici/results/extremeN.columns.title
 msgid "Group"
 msgstr "Grup"
+
+#: R/saglamlik.b.R
+msgid "group {g}: n = {n}, σ = {sd}, mean = {m}"
+msgstr "grup {g}: n = {n}, σ = {sd}, ortalama = {m}"
 
 #: R/00-secim.R
 #: R/orneklem.b.R
 #: iliski/results/pairs.template/estimates.columns.title
 #: kategorikbagimli/results/estimates.columns.title
 #: kategorikbagimsiz/results/deps.template/estimates.columns.title
+#: saglamlik/ui[1][0].label
 #: sayisalbagimli/results/estimates.columns.title
 #: sayisalbagimsiz/results/deps.template/estimates.columns.title
 msgid "Group 1"
@@ -2686,10 +3174,15 @@ msgstr "1. grup ve 2. grup sütunları: ortalama farkında ortalamalar, diğerle
 #: iliski/results/pairs.template/estimates.columns.title
 #: kategorikbagimli/results/estimates.columns.title
 #: kategorikbagimsiz/results/deps.template/estimates.columns.title
+#: saglamlik/ui[1][1].label
 #: sayisalbagimli/results/estimates.columns.title
 #: sayisalbagimsiz/results/deps.template/estimates.columns.title
 msgid "Group 2"
 msgstr "Grup 2"
+
+#: saglamlik/ui[1][2].label
+msgid "Group 3"
+msgstr "Grup 3"
 
 #: R/veriseti.b.R
 msgid "Group columns: n (%) within each group of {g}."
@@ -2795,6 +3288,14 @@ msgstr "Harmonik ortalama"
 msgid "Hazard ratio"
 msgstr "Hazard oranı (HR)"
 
+#: saglamlik/options/shape/heavy.title
+msgid "Heavy-tailed (t, 3 df)"
+msgstr "Kalın kuyruklu (t, 3 sd)"
+
+#: R/saglamlik.b.R
+msgid "Heavy-tailed population (t, 3 df)"
+msgstr "Kalın kuyruklu evren (t, 3 sd)"
+
 #: R/veriseti.b.R
 msgid "High missingness ({pct})"
 msgstr "Yüksek eksiklik ({pct})"
@@ -2851,16 +3352,17 @@ msgid ""
 "Hodges-Lehmann difference: the median of all differences between a value of "
 "the first group and a value of the second group. It is the estimate that "
 "belongs to the Mann-Whitney test and the one usually reported with it; its "
-"95% CI comes from the same test, so it excludes 0 exactly when p < 0.05."
-msgstr "Hodges-Lehmann farkı: birinci gruptaki bir değer ile ikinci gruptaki bir değer arasındaki tüm farkların medyanı. Mann-Whitney testine ait kestirimdir ve bu testle birlikte genellikle raporlanan farktır; %95 GA'sı aynı testten gelir, bu yüzden 0'ı tam olarak p < 0,05 olduğunda dışlar."
+"95% CI comes from the same test, so it normally excludes 0 when p < 0.05 "
+"(with tied values a limit can lie at 0)."
+msgstr "Hodges-Lehmann farkı: birinci gruptaki bir değer ile ikinci gruptaki bir değer arasındaki tüm farkların medyanı. Mann-Whitney testine ait kestirimdir ve bu testle birlikte genellikle raporlanan farktır; %95 GA'sı aynı testten gelir, bu yüzden p < 0,05 olduğunda genellikle 0'ı dışlar (eşit değerler çoksa bir sınır 0'a denk gelebilir)."
 
 #: R/00-secim.R
 msgid ""
 "Hodges-Lehmann difference: the pseudo-median of the paired differences (the "
 "median of the averages of all pairs of differences); its 95% CI comes from "
-"the Wilcoxon signed-rank test, so for two measurements it excludes 0 exactly "
-"when p < 0.05."
-msgstr "Hodges-Lehmann farkı: eşleştirilmiş farkların sözde medyanı (tüm fark çiftlerinin ortalamalarının medyanı); %95 GA'sı Wilcoxon işaretli sıralar testinden gelir, bu yüzden iki ölçümde 0'ı tam olarak p < 0,05 olduğunda dışlar."
+"the Wilcoxon signed-rank test (which leaves out zero differences), so for "
+"two measurements it normally excludes 0 when p < 0.05."
+msgstr "Hodges-Lehmann farkı: eşleştirilmiş farkların sözde medyanı (tüm fark çiftlerinin ortalamalarının medyanı); %95 GA'sı Wilcoxon işaretli sıralar testinden gelir (sıfır farkları dışarıda bırakır), bu yüzden iki ölçümde p < 0,05 olduğunda genellikle 0'ı dışlar."
 
 #: kategorikbagimli/options/padjust/holm.title
 #: kategorikbagimsiz/options/padjust/holm.title
@@ -2878,6 +3380,29 @@ msgid ""
 "Homogeneity of variances was assessed with Levene's test and its "
 "median-based Brown-Forsythe version."
 msgstr "Varyansların homojenliği Levene testi ve medyana dayalı Brown-Forsythe sürümüyle değerlendirildi."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"How does the sample size change the precision? The curve shows the standard "
+"error the formula predicts for each n; the points are the standard errors "
+"observed in the simulation at the sizes you tried (orange: the current n). "
+"Larger samples give a smaller standard error, but slowly: halving the error "
+"takes four times as many people. A study of 100 people has half the error of "
+"a study of 25, not a quarter."
+msgstr "Örneklem büyüklüğü kesinliği nasıl değiştirir? Eğri her n için formülün beklediği standart hatayı, noktalar denediğiniz örneklem büyüklüklerinde simülasyonda gözlenen standart hatayı gösterir (turuncu: şu anki n). Örneklem büyüdükçe standart hata küçülür, ama yavaş: hatayı yarıya indirmek için dört kat kişi gerekir. 100 kişilik bir çalışmanın hatası 25 kişilik bir çalışmanınkinin dörtte biri değil, yarısıdır."
+
+#: R/saglamlik.b.R
+msgid ""
+"How often each test says “significant” over all experiments. When there is "
+"no true difference this is the false alarm rate, and it should be close to α "
+"(usually 5%); the green band is the acceptable range (Bradley's criterion). "
+"A bar above the band means too many false alarms, a bar below it a test that "
+"is more cautious than needed. The whiskers show the uncertainty of the "
+"simulation itself. Bar colours: green inside the band, red outside, orange "
+"not yet clear, grey not enough experiments yet. When there is a true "
+"difference the same panel shows power: the share of experiments in which the "
+"test found the difference (higher is better)."
+msgstr "Her testin bütün deneylerde ne sıklıkla “anlamlı” dediği. Gerçekte fark yoksa bu oran yanlış alarm oranıdır ve α'ya (genellikle %5) yakın olmalıdır; yeşil bant kabul edilebilir aralıktır (Bradley ölçütü). Bandın üstündeki çubuk fazla yanlış alarm, altındaki gereğinden temkinli bir test demektir. Bıyıklar simülasyonun kendi belirsizliğini gösterir. Çubuk renkleri: yeşil bandın içinde, kırmızı dışında, turuncu henüz belirsiz, gri karar için deney henüz yetersiz. Gerçek bir fark varsa aynı panel gücü gösterir: testin farkı yakaladığı deneylerin oranı (yüksek olan iyidir)."
 
 #: iliski/results/instructions.title
 #: kategorikbagimli/results/instructions.title
@@ -2906,6 +3431,7 @@ msgstr "Huber M-tahmincisi"
 
 #: R/orneklem.b.R
 #: orneklem/options/sides.title
+#: saglamlik/ui[2][0].label
 msgid "Hypothesis"
 msgstr "Hipotez"
 
@@ -2937,24 +3463,24 @@ msgid "ID? (every value is unique)"
 msgstr "Kimlik? (her değer farklı)"
 
 #: R/testsihirbaz.b.R
-msgid "If significant, compare the measurements pairwise with Bonferroni correction."
-msgstr "Anlamlıysa ölçümleri Bonferroni düzeltmesiyle ikili karşılaştırın."
+msgid "If significant, compare the measurements pairwise with Holm correction."
+msgstr "Anlamlıysa ölçümleri Holm düzeltmesiyle ikişer ikişer karşılaştırın."
 
 #: R/testsihirbaz.b.R
 msgid ""
 "If significant, compare the measurements pairwise with McNemar tests and "
-"Bonferroni correction."
-msgstr "Anlamlıysa ölçümleri McNemar testleri ve Bonferroni düzeltmesiyle ikili karşılaştırın."
+"Holm correction."
+msgstr "Anlamlıysa ölçümleri McNemar testleri ve Holm düzeltmesiyle ikişer ikişer karşılaştırın."
 
 #: R/testsihirbaz.b.R
 msgid ""
-"If significant, report Dunn (or pairwise Wilcoxon) comparisons with "
-"Bonferroni correction."
-msgstr "Anlamlıysa Bonferroni düzeltmeli Dunn (ya da ikili Wilcoxon) karşılaştırmalarını raporlayın."
+"If significant, report Dunn (or pairwise Wilcoxon) comparisons with Holm "
+"correction."
+msgstr "Anlamlıysa Dunn (ya da ikili Wilcoxon) karşılaştırmalarını Holm düzeltmesiyle raporlayın."
 
 #: R/testsihirbaz.b.R
-msgid "If significant, report Dunn pairwise comparisons with Bonferroni correction."
-msgstr "Anlamlıysa Bonferroni düzeltmeli Dunn ikili karşılaştırmalarını raporlayın."
+msgid "If significant, report Dunn pairwise comparisons with Holm correction."
+msgstr "Anlamlıysa Dunn ikili karşılaştırmalarını Holm düzeltmesiyle raporlayın."
 
 #: R/testsihirbaz.b.R
 msgid ""
@@ -2977,6 +3503,18 @@ msgid ""
 "In a case-control design risks, RR, risk difference and NNT cannot be "
 "estimated; the OR is reported."
 msgstr "Vaka-kontrol tasarımında risk, RR, risk farkı ve NNT hesaplanamaz; OR raporlanır."
+
+#: R/saglamlik.b.R
+msgid "In practice (Akamedika decision rules)"
+msgstr "Uygulamada (Akamedika karar kuralları)"
+
+#: R/saglamlik.b.R
+msgid ""
+"In skewed populations equal means with different SDs mean different medians. "
+"A significant rank test is then a correct decision about the distributions "
+"(the medians), not a false alarm, so the simulation does not judge it by "
+"Bradley's criterion."
+msgstr "Çarpık evrenlerde ortalamalar eşit, SS'ler farklıysa medyanlar farklıdır. Sıralama testinin anlamlı çıkması bu durumda dağılımlar (medyanlar) hakkında doğru bir karardır, yanlış alarm değildir; bu yüzden simülasyon onu Bradley ölçütüyle değerlendirmez."
 
 #: R/uyumsayisal.b.R
 msgid ""
@@ -3027,9 +3565,35 @@ msgstr "İndeks test(ler)"
 msgid "Index tests"
 msgstr "İndeks testler"
 
+#: R/ornekdagilim.b.R
+msgid "inside the interval ✓"
+msgstr "aralığın içinde ✓"
+
 #: R/veriseti.b.R
 msgid "Integer"
 msgstr "Tam sayı"
+
+#: package/analyses/ornekdagilim.description
+#: ornekdagilim/options.description.main
+msgid ""
+"Interactive simulation for teaching the standard error and confidence "
+"intervals. Samples are drawn from a population (normal, skewed, uniform, "
+"bimodal or binary); the sampling distribution of the mean, median or "
+"proportion builds up, its spread is compared with the theoretical standard "
+"error, and the confidence interval of every sample is shown with the running "
+"coverage. No data are needed."
+msgstr "Standart hata ve güven aralığını öğretmek için etkileşimli simülasyon. Bir evrenden (normal, çarpık, düzgün, iki tepeli veya ikili) örneklemler çekilir; ortalamanın, medyanın veya oranın örnekleme dağılımı oluşur, yayılımı kuramsal standart hatayla karşılaştırılır ve her örneklemin güven aralığı birikimli kapsamayla gösterilir. Veri gerekmez."
+
+#: package/analyses/saglamlik.description
+#: saglamlik/options.description.main
+msgid ""
+"Interactive simulation of what happens when the assumptions of the t-test or "
+"ANOVA are violated. Experiments are drawn from two or three populations "
+"(shape, n and SD per group); every experiment is analysed with the classic "
+"test, Welch's test and the rank test, and their false alarm rates (type I "
+"error) or power are compared with Bradley's robustness criterion. No data "
+"are needed."
+msgstr "t testi veya ANOVA'nın varsayımları bozulduğunda ne olduğunu gösteren etkileşimli simülasyon. Deneyler iki ya da üç evrenden çekilir (her grup için şekil, n ve SS); her deney klasik test, Welch testi ve sıralama testiyle analiz edilir; yanlış alarm oranları (I. tip hata) ya da güçleri Bradley robustluk ölçütüyle karşılaştırılır. Veri gerekmez."
 
 #: uyumkategorik/results/kappaTable.columns.title
 #: uyumkategorik/results/pairwise.columns.title
@@ -3050,6 +3614,12 @@ msgid ""
 "0.41–0.60 moderate, 0.61–0.80 substantial (good), 0.81–1.00 almost perfect."
 msgstr "Yorum: Landis & Koch (1977): ≤0,20 çok zayıf, 0,21–0,40 zayıf, 0,41–0,60 orta, 0,61–0,80 iyi, 0,81–1,00 çok iyi."
 
+#: R/ornekdagilim.b.R
+msgid ""
+"Intervals containing the true value: {c} of {k} ({pct}%); expected {level}%. "
+"Mean width of the intervals shown: {w}."
+msgstr "Gerçek değeri içeren aralıklar: {k} aralığın {c} tanesi (%{pct}); beklenen %{level}. Gösterilen aralıkların ortalama genişliği: {w}."
+
 #: uyumsayisal/options/showICC.title
 msgid "Intraclass correlation (ICC)"
 msgstr "Sınıf içi korelasyon (ICC)"
@@ -3068,6 +3638,13 @@ msgstr "İKA"
 #: tanimlayici/results/detail.columns.title
 msgid "IQR / 1.349"
 msgstr "İKA / 1,349"
+
+#: R/00-secim.R
+#: R/tanimlayici.b.R
+msgid ""
+"IQR = 0 (at least half of the values are equal): every value outside the box "
+"counts as extreme, and its distance cannot be given in IQR units."
+msgstr "İKA = 0 (değerlerin en az yarısı aynı): kutunun dışındaki her değer aşırı değer sayılır ve uzaklığı İKA biriminde verilemez."
 
 #: R/tanimlayici.b.R
 #: iliski/results/pairs.template/groupChecks.columns.title
@@ -3098,10 +3675,11 @@ msgstr "Normal mi?"
 #: R/tanimlayici.b.R
 msgid ""
 "Is it normal? (Akamedika flowchart): Shapiro-Wilk p > {a} → yes; p ≤ {a} "
-"with n < {n} → no; p ≤ {a} with n ≥ {n} → decide on the histogram and Q-Q "
-"plot (the suggestion uses skewness and kurtosis, Kim 2013). Suggested "
-"summary: mean (SD) if normal, otherwise median (IQR)."
-msgstr "Normal mi? (Akamedika akış şeması): Shapiro-Wilk p > {a} → evet; p ≤ {a} ve n < {n} → hayır; p ≤ {a} ve n ≥ {n} → histogram ve Q-Q grafiğine göre karar (öneri çarpıklık ve basıklığa dayanır, Kim 2013). Önerilen özet: normalse ortalama (SS), değilse medyan (İKA)."
+"with n < {n} → no; p ≤ {a} with n ≥ {n} → skewness and kurtosis (Kim 2013) "
+"and, if the variable cannot be negative, mean ≥ 2 SD (Altman and Bland "
+"1996); the histogram and Q-Q plot show the shape. Suggested summary: mean "
+"(SD) if normal, otherwise median (IQR)."
+msgstr "Normal mi? (Akamedika akış şeması): Shapiro-Wilk p > {a} → evet; p ≤ {a} ve n < {n} → hayır; p ≤ {a} ve n ≥ {n} → çarpıklık ve basıklık (Kim 2013) ve değişken negatif değer alamıyorsa ortalama ≥ 2 SS (Altman ve Bland 1996); histogram ve Q-Q grafiği biçimi gösterir. Önerilen özet: normalse ortalama (SS), değilse medyan (İKA)."
 
 #: R/decision.R
 msgid "Is the continuous variable normally distributed?"
@@ -3110,10 +3688,12 @@ msgstr "Sayısal değişken normal dağılıyor mu?"
 #: iliski/options/lang/auto.title
 #: kategorikbagimli/options/lang/auto.title
 #: kategorikbagimsiz/options/lang/auto.title
+#: ornekdagilim/options/lang/auto.title
 #: orneklem/options/lang/auto.title
 #: risk/options/lang/auto.title
 #: riskhesap/options/lang/auto.title
 #: roc/options/lang/auto.title
+#: saglamlik/options/lang/auto.title
 #: sayisalbagimli/options/lang/auto.title
 #: sayisalbagimsiz/options/lang/auto.title
 #: tanimlayici/options/lang/auto.title
@@ -3232,6 +3812,14 @@ msgstr "Büyük örneklem (her grupta n ≥ {n})?"
 msgid "Large sample (n per group ≥)"
 msgstr "Büyük örneklem (grup başına n ≥)"
 
+#: R/saglamlik.b.R
+msgid "Larger group has the larger variance"
+msgstr "Büyük grubun varyansı büyük"
+
+#: R/saglamlik.b.R
+msgid "Larger groups have the larger variances"
+msgstr "Büyük grupların varyansı büyük"
+
 #: tanimlayici/results/homog.columns.title
 msgid "Largest / smallest variance"
 msgstr "En büyük / en küçük varyans"
@@ -3239,6 +3827,11 @@ msgstr "En büyük / en küçük varyans"
 #: R/00-secim.R
 msgid "Left out of the comparison (fewer than two cases): {groups}."
 msgstr "Karşılaştırmaya alınmadı (ikiden az vaka): {groups}."
+
+#: R/ornekdagilim.b.R
+#: ornekdagilim/options/shape/left.title
+msgid "Left-skewed"
+msgstr "Sola çarpık"
 
 #: veriseti/results/text.columns.title
 msgid "Length (min–max)"
@@ -3291,8 +3884,8 @@ msgstr "Değerleri listele: en çok"
 #: R/tanimlayici.b.R
 msgid ""
 "Listed: values beyond 1.5×IQR (outlier) or 3×IQR (extreme) from the box "
-"edges (Tukey box plot), or with |Z| > 3 or |modified Z| > 3.5."
-msgstr "Listelenen: kutu kenarlarından 1,5×İKA (aykırı) veya 3×İKA (aşırı) uzaktaki değerler (Tukey kutu-çizgi) ya da |Z| > 3 veya |modifiye Z| > 3,5 olan değerler."
+"edges (Tukey box plot). Distance: from the nearer box edge, in IQR units."
+msgstr "Listelenen: kutu kenarlarından 1,5×İKA (aykırı) veya 3×İKA (aşırı) uzaktaki değerler (Tukey kutu-çizgi). Uzaklık: yakın kutu kenarından, İKA biriminde."
 
 #: veriseti/results/little.title
 msgid "Little's MCAR test"
@@ -3396,6 +3989,10 @@ msgstr "MAD × 1,4826"
 msgid "MAD: median of the absolute deviations from the median (unscaled)."
 msgstr "MAD: medyandan mutlak sapmaların medyanı (ölçeklenmemiş)."
 
+#: R/saglamlik.b.R
+msgid "Mann-Whitney and Kruskal-Wallis"
+msgstr "Mann-Whitney ve Kruskal-Wallis"
+
 #: R/decision.R
 #: R/tanimlayici.b.R
 msgid "Mann-Whitney U test"
@@ -3417,6 +4014,7 @@ msgid ""
 "of variables."
 msgstr "Çok sayıda değişkende uyarı olduğu için uyarılar türe göre gruplandı; [n] değişken sayısıdır."
 
+#: R/ornekdagilim.b.R
 #: R/orneklem.b.R
 msgid "Margin of error"
 msgstr "Hata payı"
@@ -3451,10 +4049,15 @@ msgstr "McNemar kesin (binom) testi"
 msgid "McNemar test"
 msgstr "McNemar testi"
 
+#: R/00-secim.R
+msgid "McNemar-Bowker test of symmetry"
+msgstr "McNemar-Bowker simetri testi"
+
 #: R/tanimlayici.b.R
 #: iliski/results/pairs.template/groupChecks.columns.title
 #: kategorikbagimli/results/groupChecks.columns.title
 #: kategorikbagimsiz/results/deps.template/groupChecks.columns.title
+#: ornekdagilim/options/stat/mean.title
 #: sayisalbagimli/results/groupChecks.columns.title
 #: sayisalbagimsiz/results/deps.template/groupChecks.columns.title
 #: tanimlayici/options/meanFormat.title
@@ -3575,10 +4178,15 @@ msgid "Measurement level of the outcome"
 msgstr "Sonuç değişkeninin ölçüm düzeyi"
 
 #: R/00-table1.R
+#: ornekdagilim/options/stat/median.title
 #: tanimlayici/options/medFormat.title
 #: tanimlayici/options/detMedian.title
 msgid "Median"
 msgstr "Medyan"
+
+#: R/ornekdagilim.b.R
+msgid "median"
+msgstr "medyan"
 
 #: R/tanimlayici.b.R
 msgid "median (25th–75th percentile)"
@@ -3683,8 +4291,11 @@ msgid ""
 "Table 1, sample size, test selection and analysis following the Akamedika "
 "decision rules for numeric and categorical outcomes, correlation, risk "
 "measures (RR, OR, NNT/NNH), agreement (kappa, ICC, Bland-Altman), diagnostic "
-"accuracy and ROC analyses, with reporting suggestions. Turkish and English."
-msgstr "Akamedika kursları için hazırlanmış medikal istatistik araç seti: tanımlayıcılar ve Tablo 1, örneklem büyüklüğü, sayısal ve kategorik sonuç değişkenleri için Akamedika karar kurallarına göre test seçimi ve analiz, korelasyon, risk ölçütleri (RR, OR, NNT/NNH), uyum (kappa, ICC, Bland-Altman), tanısal doğruluk ve ROC analizleri; raporlama önerileriyle. Türkçe ve İngilizce."
+"accuracy and ROC analyses, with reporting suggestions. The Akamedika Learn "
+"menu holds interactive teaching simulations (sampling distribution, standard "
+"error and confidence interval; robustness of the t-test and ANOVA). Turkish "
+"and English."
+msgstr "Akamedika kursları için hazırlanmış medikal istatistik araç seti: tanımlayıcılar ve Tablo 1, örneklem büyüklüğü, sayısal ve kategorik sonuç değişkenleri için Akamedika karar kurallarına göre test seçimi ve analiz, korelasyon, risk ölçütleri (RR, OR, NNT/NNH), uyum (kappa, ICC, Bland-Altman), tanısal doğruluk ve ROC analizleri; raporlama önerileriyle. Akamedika Learn menüsünde etkileşimli öğretim simülasyonları vardır (örnekleme dağılımı, standart hata ve güven aralığı; t testi ve ANOVA'nın robustluğu). Türkçe ve İngilizce."
 
 #: R/00-secim.R
 #: R/veriseti.b.R
@@ -3723,6 +4334,14 @@ msgid ""
 "method), the risk difference with the {rd} interval and the NNT/NNH by "
 "Altman’s method; the groups were compared with {test}."
 msgstr "Yöntem: {out} riski {e} ve {u} arasında karşılaştırılmıştır. Göreli risk (RR) ve odds oranı (OR) %{ci} güven aralıklarıyla (log yöntemi), risk farkı {rd} aralığıyla, NNT/NNH Altman yöntemiyle verilmiştir; gruplar {test} ile karşılaştırılmıştır."
+
+#: saglamlik/options/shape/skewMild.title
+msgid "Mildly right-skewed"
+msgstr "Hafif sağa çarpık"
+
+#: R/saglamlik.b.R
+msgid "Mildly right-skewed population"
+msgstr "Hafif sağa çarpık evren"
 
 #: R/tanimlayici.b.R
 #: tanimlayici/results/detail.columns.title
@@ -3880,19 +4499,6 @@ msgstr "Model"
 msgid "Moderate"
 msgstr "Orta"
 
-#: iliski/results/pairs.template/outliers.columns.title
-#: sayisalbagimli/results/outliers.columns.title
-#: sayisalbagimsiz/results/deps.template/outliers.columns.title
-#: tanimlayici/results/outliers.columns.title
-msgid "Modified Z"
-msgstr "Modifiye Z"
-
-#: sayisalbagimli/options/outlierMethod/mz.title
-#: sayisalbagimsiz/options/outlierMethod/mz.title
-#: tanimlayici/options/outlierMethod/mz.title
-msgid "Modified Z > 3.5"
-msgstr "Modifiye Z > 3,5"
-
 #: R/00-secim.R
 msgid "More than 20% of the expected counts are below 5; interpret with caution."
 msgstr "Beklenen değerlerin %20'sinden fazlası 5'in altında; dikkatle yorumlayın."
@@ -3935,8 +4541,22 @@ msgid "n (−)"
 msgstr "n (−)"
 
 #: R/orneklem.b.R
+msgid "n = (zσ/d)² with finite population correction."
+msgstr "n = (zσ/d)², sonlu evren düzeltmesiyle."
+
+#: R/orneklem.b.R
 msgid "n = (zσ/d)²."
 msgstr "n = (zσ/d)²."
+
+#: R/uyumsayisal.b.R
+msgid ""
+"n = {n} pairs; {d} pair(s) with a mean of 0 were left out of the percentage "
+"differences."
+msgstr "n = {n} çift; ortalaması 0 olan {d} çift yüzde farklara alınmadı."
+
+#: R/uyumsayisal.b.R
+msgid "n = {n} pairs."
+msgstr "n = {n} çift."
 
 #: R/orneklem.b.R
 msgid "n = z²p(1−p)/d² with finite population correction."
@@ -4022,18 +4642,6 @@ msgstr "Hayır (en küçük beklenen değer {e})"
 msgid "No (smallest n = {n})"
 msgstr "Hayır (en küçük n = {n})"
 
-#: R/00-risk.R
-msgid ""
-"No association was shown, because the confidence interval of the OR includes "
-"1 (OR = {or}, {ci}% CI {lo}–{hi})."
-msgstr "OR'nin güven aralığı 1'i içerdiği için ilişki gösterilemedi (OR = {or}, %{ci} GA {lo}–{hi})."
-
-#: R/00-risk.R
-msgid ""
-"No association was shown, because the confidence interval of the RR includes "
-"1 (RR = {rr}, {ci}% CI {lo}–{hi})."
-msgstr "RR'nin güven aralığı 1'i içerdiği için ilişki gösterilemedi (RR = {rr}, %{ci} GA {lo}–{hi})."
-
 #: R/00-secim.R
 msgid "No confidence interval is given for Cramér V."
 msgstr "Cramér V için güven aralığı verilmez."
@@ -4060,9 +4668,17 @@ msgstr "Veri kalitesi uyarısı yok."
 msgid "No event"
 msgstr "Olay yok"
 
+#: R/saglamlik.b.R
+msgid "No experiments yet."
+msgstr "Henüz deney yok."
+
 #: R/decision.R
 msgid "No extreme values?"
 msgstr "Aşırı değer yok mu?"
+
+#: R/ornekdagilim.b.R
+msgid "No intervals yet."
+msgstr "Henüz aralık yok."
 
 #: R/veriseti.b.R
 msgid "No missing values"
@@ -4076,6 +4692,22 @@ msgstr "Aykırı veya aşırı değer yok"
 #: R/tanimlayici.b.R
 msgid "No outliers or extreme values: {v}"
 msgstr "Aykırı veya aşırı değer yok: {v}"
+
+#: R/ornekdagilim.b.R
+msgid "No samples yet."
+msgstr "Henüz örneklem yok."
+
+#: R/00-risk.R
+msgid ""
+"No statistically significant difference in exposure was shown between cases "
+"and controls (OR = {or}, {ci}% CI {lo}–{hi})."
+msgstr "Vaka ve kontroller arasında maruziyette istatistiksel olarak anlamlı bir fark gösterilemedi (OR = {or}, %{ci} GA {lo}–{hi})."
+
+#: R/00-risk.R
+msgid ""
+"No statistically significant difference in risk was shown between the groups "
+"(RR = {rr}, {ci}% CI {lo}–{hi})."
+msgstr "Gruplar arasında riskte istatistiksel olarak anlamlı bir fark gösterilemedi (RR = {rr}, %{ci} GA {lo}–{hi})."
 
 #: R/00-secim.R
 msgid ""
@@ -4111,6 +4743,10 @@ msgstr "Nominal (kategorik)"
 msgid "Nominal (more than 2 categories)"
 msgstr "Nominal (2'den fazla kategori)"
 
+#: R/saglamlik.b.R
+msgid "Non-normal data and outliers"
+msgstr "Normal olmayan veri ve aykırı değerler"
+
 #: R/00-secim.R
 #: R/tanimlayici.b.R
 #: R/veriseti.b.R
@@ -4133,9 +4769,35 @@ msgstr "Sayısal değişkenlerin hiçbiri normal dağılmıyordu."
 msgid "None of the pairwise comparisons remained significant after correction."
 msgstr "Düzeltme sonrasında ikili karşılaştırmaların hiçbiri anlamlı kalmadı."
 
+#: R/ornekdagilim.b.R
+#: ornekdagilim/options/shape/normal.title
+#: ornekdagilim/options/speed/normal.title
+#: saglamlik/options/shape/normal.title
+#: saglamlik/options/speed/normal.title
+msgid "Normal"
+msgstr "Normal"
+
 #: tanimlayici/options/plotNorm.title
 msgid "Normal curve"
 msgstr "Normal eğri"
+
+#: R/saglamlik.b.R
+msgid ""
+"Normal data, equal n and equal variances: all three tests give about 5% "
+"false alarms."
+msgstr "Normal veri, eşit n ve eşit varyans: üç test de yaklaşık %5 yanlış alarm verir."
+
+#: R/saglamlik.b.R
+msgid "Normal population"
+msgstr "Normal evren"
+
+#: R/saglamlik.b.R
+msgid "Normal population with 5% outliers"
+msgstr "%5 aykırı değerli normal evren"
+
+#: saglamlik/options/shape/outliers.title
+msgid "Normal with 5% outliers"
+msgstr "Normal, %5 aykırı değerli"
 
 #: tanimlayici/ui[2][4][1].label
 msgid "Normality"
@@ -4168,24 +4830,30 @@ msgstr "Normallik testleri"
 #: R/00-secim.R
 msgid ""
 "Normality was assessed with the Shapiro-Wilk test, histograms and Q-Q plots; "
-"extreme values were checked with the box plot (3×IQR) and modified Z-score "
-"(>3.5) methods."
-msgstr "Normal dağılıma uygunluk Shapiro-Wilk testi, histogram ve Q-Q grafikleriyle; aşırı değerler kutu-çizgi grafiği (3×İKA) ve modifiye Z-skoru (>3,5) yöntemleriyle değerlendirildi."
+"extreme values were identified with the Tukey box plot criterion (beyond "
+"3×IQR from the box edges)."
+msgstr "Normal dağılıma uygunluk Shapiro-Wilk testi, histogram ve Q-Q grafikleriyle değerlendirildi; aşırı değerler Tukey kutu-çizgi ölçütüyle (kutu kenarlarından 3×İKA'dan uzak) belirlendi."
+
+#: R/00-secim.R
+msgid "Normality was assessed with the Shapiro-Wilk test, histograms and Q-Q plots."
+msgstr "Normal dağılım Shapiro-Wilk testi, histogram ve Q-Q grafikleriyle değerlendirilmiştir."
 
 #: R/veriseti.b.R
 msgid ""
 "Normality was assessed with the Shapiro-Wilk test; for n ≥ {n} with a "
-"significant test it was judged on the histogram, Q-Q plot, skewness and "
-"kurtosis. Outliers and extreme values were identified with the Tukey box "
-"plot (1.5 and 3 × IQR) and Z / modified Z-scores."
-msgstr "Normallik Shapiro-Wilk testiyle değerlendirilmiş; n ≥ {n} ve test anlamlıysa histogram, Q-Q grafiği, çarpıklık ve basıklığa göre karar verilmiştir. Aykırı ve aşırı değerler Tukey kutu-çizgi grafiği (1,5 ve 3 × İKA) ve Z / modifiye Z skorlarıyla belirlenmiştir."
+"significant test it was judged on skewness and kurtosis (Kim 2013) and, for "
+"variables that cannot be negative, on whether the mean was at least twice "
+"the standard deviation (Altman and Bland 1996). Outliers and extreme values "
+"were identified with the Tukey box plot (1.5 and 3 × IQR)."
+msgstr "Normallik Shapiro-Wilk testiyle değerlendirilmiş; n ≥ {n} ve test anlamlıysa çarpıklık ve basıklığa (Kim 2013), negatif değer almayan değişkenlerde ayrıca ortalamanın standart sapmanın en az iki katı olup olmadığına (Altman ve Bland 1996) göre karar verilmiştir. Aykırı ve aşırı değerler Tukey kutu-çizgi grafiğiyle (1,5 ve 3 × İKA) belirlenmiştir."
 
 #: R/tanimlayici.b.R
 msgid ""
 "Normality was assessed with the Shapiro-Wilk test; in groups with at least "
-"{n} cases and a significant Shapiro-Wilk test it was judged on the "
-"histogram, Q-Q plot, skewness and kurtosis."
-msgstr "Normallik Shapiro-Wilk testiyle değerlendirilmiş; en az {n} vakalı ve Shapiro-Wilk testi anlamlı gruplarda histogram, Q-Q grafiği, çarpıklık ve basıklığa göre karar verilmiştir."
+"{n} cases and a significant Shapiro-Wilk test it was judged on skewness and "
+"kurtosis (Kim 2013) and, for variables that cannot be negative, on whether "
+"the mean was at least twice the standard deviation (Altman and Bland 1996)."
+msgstr "Normallik Shapiro-Wilk testiyle değerlendirilmiş; en az {n} vakalı ve Shapiro-Wilk testi anlamlı gruplarda çarpıklık ve basıklığa (Kim 2013), negatif değer almayan değişkenlerde ayrıca ortalamanın standart sapmanın en az iki katı olup olmadığına (Altman ve Bland 1996) göre karar verilmiştir."
 
 #: testsihirbaz/options/normal.title
 msgid "Normally distributed (Shapiro-Wilk p > 0.05 in every group)"
@@ -4221,6 +4889,16 @@ msgid ""
 "required): {v}."
 msgstr "Uygulanmadı (Değişkenler listesinde yok ya da gereken türde — sayısal / kategorik — değil): {v}."
 
+#: R/00-secim.R
+msgid "Not computable (no variation)"
+msgstr "Hesaplanamadı (değişkenlik yok)"
+
+#: R/00-secim.R
+msgid ""
+"Not computed (Shapiro-Wilk is limited to n ≤ 5000; the large-sample rule "
+"applies)"
+msgstr "Hesaplanmadı (Shapiro-Wilk n ≤ 5000 ile sınırlı; büyük örneklem kuralı geçerli)"
+
 #: R/diagshared.R
 msgid "Not defined: the confidence interval of J includes 0."
 msgstr "Tanımsız: J'nin güven aralığı 0'ı içeriyor."
@@ -4238,6 +4916,18 @@ msgstr "Listelenmedi ({k}’den fazla kategori: serbest metin, kimlik ya da tari
 msgid "Not MCAR: missingness depends on the data (MAR or MNAR)"
 msgstr "MCAR değil: eksiklik veriye bağlı (MAR veya MNAR)"
 
+#: R/saglamlik.b.R
+msgid "not significant ✓"
+msgstr "anlamlı değil ✓"
+
+#: R/saglamlik.b.R
+msgid "not significant: difference missed ✗"
+msgstr "anlamlı değil: fark kaçırıldı ✗"
+
+#: R/saglamlik.b.R
+msgid "not significant: median difference missed"
+msgstr "anlamlı değil: medyan farkı kaçırıldı"
+
 #: R/00-table1.R
 msgid "Note."
 msgstr "Not."
@@ -4245,6 +4935,16 @@ msgstr "Not."
 #: testsihirbaz/results/guide.title
 msgid "Notes"
 msgstr "Notlar"
+
+#: R/saglamlik.b.R
+msgid ""
+"Now the pooled SD is too large: Student t becomes conservative (fewer false "
+"alarms, but also less power)."
+msgstr "Bu kez havuzlanmış SS fazla büyük: Student t tutucu olur (yanlış alarm azalır, ama güç de düşer)."
+
+#: R/saglamlik.b.R
+msgid "Now the pooled variance is too large: classic ANOVA becomes conservative."
+msgstr "Bu kez havuzlanmış varyans fazla büyük: klasik ANOVA tutucu olur."
 
 #: roc/results/cutoff.columns.title
 #: tanisal/results/summary.columns.title
@@ -4394,13 +5094,42 @@ msgstr "Odds oranı (OR)"
 msgid "Odds ratio (OR)"
 msgstr "Odds oranı (OR)"
 
+#: R/00-secim.R
+msgid ""
+"Odds ratio: odds of ‘{lvl}’ in {g1} divided by the odds in {g2} (sample odds "
+"ratio)."
+msgstr "OR: {g1} grubunda ‘{lvl}’ odds'unun {g2} grubundaki odds'a oranı (örneklem odds oranı)."
+
 #: R/00-table1.R
 msgid "of the total"
 msgstr "toplama göredir"
 
+#: R/saglamlik.b.R
+msgid "One experiment"
+msgstr "Bir deney"
+
+#: R/saglamlik.b.R
+msgid ""
+"One experiment is like one real study: a sample is drawn from each group "
+"(each dot is one person; black lines: mean ± SD) and the same data are "
+"analysed with three different tests. The table shows the p value and the "
+"decision of each test. A single experiment can be lucky or unlucky; what "
+"matters is how the tests behave over thousands of experiments (panel 3)."
+msgstr "Tek bir deney tek bir gerçek araştırma gibidir: her gruptan bir örneklem çekilir (her nokta bir kişi; siyah çizgiler: ortalama ± SS) ve aynı veri üç ayrı testle analiz edilir. Tabloda her testin p değeri ve kararı var. Tek bir deney şanslı ya da şanssız olabilir; önemli olan, testlerin binlerce deneydeki davranışıdır (panel 3)."
+
+#: R/saglamlik.b.R
+msgid "One experiment: compare the p values of the three tests in panel 2."
+msgstr "Bir deney: 2. paneldeki üç testin p değerlerini karşılaştırın."
+
 #: tanimlayici/options/autoDecimals.title
 msgid "One more than the data"
 msgstr "Veriden bir fazla"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"One study: n people are drawn at random from the population; each dot is one "
+"person."
+msgstr "Tek bir araştırma: evrenden rastgele n kişi seçilir; her nokta bir kişidir."
 
 #: tanimlayici/results/detail.columns.title
 msgid "One-sample t p"
@@ -4456,11 +5185,6 @@ msgstr "Yalnızca iki değer: nominal olarak tanımlayın"
 #: R/veriseti.b.R
 msgid "Only two values: define it as nominal"
 msgstr "Yalnızca iki değer: nominal olarak tanımlayın"
-
-#: roc/options/cutMethod.title
-#: roc/results/cutoff.title
-msgid "Optimal cut-off"
-msgstr "Seçilen eşik değer"
 
 #: R/decision.R
 msgid "OR"
@@ -4597,6 +5321,10 @@ msgstr "Aykırı işaretleri"
 msgid "Outlier list"
 msgstr "Aykırı değer listesi"
 
+#: R/saglamlik.b.R
+msgid "Outliers (power)"
+msgstr "Aykırı değerler (güç)"
+
 #: iliski/results/pairs.template/outliers.title
 #: sayisalbagimli/results/outliers.title
 #: sayisalbagimsiz/results/deps.template/outliers.title
@@ -4606,8 +5334,8 @@ msgstr "Aykırı ve aşırı değerler"
 #: R/tanimlayici.b.R
 msgid ""
 "Outliers and extreme values were identified with the Tukey box plot (1.5 and "
-"3 × IQR) and with Z and modified Z-scores (|Z| > 3, |modified Z| > 3.5)."
-msgstr "Aykırı ve aşırı değerler Tukey kutu grafiği (1,5 ve 3 × İKA) ile Z ve modifiye Z skorlarıyla (|Z| > 3, |modifiye Z| > 3,5) belirlenmiştir."
+"3 × IQR)."
+msgstr "Aykırı ve aşırı değerler Tukey kutu-çizgi grafiğiyle (1,5 ve 3 × İKA) belirlenmiştir."
 
 #: R/tanimlayici.b.R
 msgid "Outliers are identified within each group."
@@ -4628,6 +5356,10 @@ msgstr "Aykırı ya da aşırı değer bulunan değişkenler: {v}."
 #: uyumkategorik/ui[1][1].label
 msgid "Output"
 msgstr "Çıktı"
+
+#: R/ornekdagilim.b.R
+msgid "outside the interval ✗ (expected in about {miss}% of samples)"
+msgstr "aralığın dışında ✗ (örneklemlerin yaklaşık %{miss}'inde beklenir)"
 
 #: package/analyses/veriseti.description
 #: veriseti/options.description.main
@@ -4670,6 +5402,12 @@ msgid ""
 "p for trend across the ordered groups: Jonckheere-Terpstra (numeric), "
 "Cochran-Armitage (each category) or linear-by-linear association (ordinal)."
 msgstr "Sıralı gruplar boyunca trend p: Jonckheere-Terpstra (sayısal), Cochran-Armitage (her kategori) veya doğrusal-doğrusal ilişki (sıralı)."
+
+#: R/00-secim.R
+msgid ""
+"p from Fisher’s exact test (Fisher-Freeman-Halton for larger tables) because "
+"expected counts are small, as in the comparison of groups."
+msgstr "Beklenen değerler küçük olduğu için p, grup karşılaştırmasında olduğu gibi Fisher kesin testinden (büyük tablolarda Fisher-Freeman-Halton) alındı."
 
 #: R/uyumsayisal.b.R
 msgid ""
@@ -4760,10 +5498,22 @@ msgstr "İkili farklar %95 güven aralıklarıyla tabloda verilmiştir."
 msgid "Pairwise kappas (3+ raters)"
 msgstr "İkili kappalar (3+ puanlayıcı)"
 
+#: R/00-secim.R
+msgid ""
+"Pairwise tables: Fisher’s exact test when an expected count is small (the "
+"rule of the main test), otherwise χ² (with Yates continuity correction in 2 "
+"× 2 tables)."
+msgstr "İkili tablolar: beklenen değer küçükse Fisher kesin testi (ana testin kuralı), değilse χ² (2 × 2 tablolarda Yates süreklilik düzeltmeli)."
+
 #: kategorikbagimli/options/friedmanPost/wilcoxon.title
 #: sayisalbagimli/options/friedmanPost/wilcoxon.title
 msgid "Pairwise Wilcoxon"
 msgstr "İkili Wilcoxon"
+
+#: ornekdagilim/options/showHelp.title
+#: saglamlik/options/showHelp.title
+msgid "Panel explanations"
+msgstr "Panel açıklamaları"
 
 #: orneklem/results/inputs.columns.title
 msgid "Parameter"
@@ -4790,18 +5540,9 @@ msgstr "Kısmi η²"
 msgid "Participants (pairs)"
 msgstr "Katılımcı (çift)"
 
-#: R/00-risk.R
-msgid "Pearson chi-square"
-msgstr "Pearson ki-kare"
-
 #: R/00-secim.R
 msgid "Pearson chi-square (for reference)"
 msgstr "Pearson ki-kare (bilgi için)"
-
-#: R/decision.R
-#: R/tanimlayici.b.R
-msgid "Pearson chi-square test"
-msgstr "Pearson ki-kare testi"
 
 #: R/decision.R
 msgid "Pearson correlation"
@@ -4859,6 +5600,7 @@ msgstr "Yüzdelik değerleri"
 msgid "Percentiles"
 msgstr "Yüzdelikler"
 
+#: R/00-secim.R
 #: R/tanimlayici.b.R
 msgid "Percentiles and quartiles: linear interpolation (as in jamovi and R)."
 msgstr "Yüzdelikler ve çeyreklikler: doğrusal interpolasyon (jamovi ve R’daki gibi)."
@@ -4866,10 +5608,6 @@ msgstr "Yüzdelikler ve çeyreklikler: doğrusal interpolasyon (jamovi ve R’da
 #: R/tanimlayici.b.R
 msgid "Percentiles and quartiles: weighted average method (as in SPSS)."
 msgstr "Yüzdelikler ve çeyrekler: ağırlıklı ortalama yöntemi (SPSS'teki gibi)."
-
-#: R/00-secim.R
-msgid "Percentiles computed with the weighted average method (as in SPSS)."
-msgstr "Yüzdelikler ağırlıklı ortalama yöntemiyle (SPSS'teki gibi) hesaplandı."
 
 #: R/00-secim.R
 msgid ""
@@ -4956,6 +5694,43 @@ msgstr "Zayıf"
 #: R/uyumkategorik.b.R
 msgid "Poor (worse than chance)"
 msgstr "Uyum yok (şanstan kötü)"
+
+#: ornekdagilim/ui[0][0].label
+msgid "Population"
+msgstr "Evren"
+
+#: ornekdagilim/options/shape.title
+#: saglamlik/options/shape.title
+msgid "Population distribution"
+msgstr "Evrenin dağılımı"
+
+#: R/ornekdagilim.b.R
+msgid "Population mean"
+msgstr "Evren ortalaması"
+
+#: ornekdagilim/options/mu.title
+msgid "Population mean (μ)"
+msgstr "Evren ortalaması (μ)"
+
+#: R/ornekdagilim.b.R
+msgid "Population median"
+msgstr "Evren medyanı"
+
+#: R/ornekdagilim.b.R
+msgid "Population proportion"
+msgstr "Evren oranı"
+
+#: ornekdagilim/options/p.title
+msgid "Population proportion (p)"
+msgstr "Evren oranı (p)"
+
+#: R/ornekdagilim.b.R
+msgid "Population SD"
+msgstr "Evren SS'si"
+
+#: ornekdagilim/options/sigma.title
+msgid "Population SD (σ)"
+msgstr "Evren SS'si (σ)"
 
 #: R/orneklem.b.R
 msgid "Population size"
@@ -5104,6 +5879,10 @@ msgstr "Güç eğrisi"
 msgid "PPV"
 msgstr "PPD"
 
+#: R/00-tanisal.R
+msgid "PPV and NPV for the specified prevalence of {p}."
+msgstr "PPD ve NPD, belirtilen {p} prevalans için."
+
 #: tanisal/options/pretestMode.title
 #: tanisal/results/tests.template/posttest.columns.title
 #: tanisalhesap/options/pretestMode.title
@@ -5141,8 +5920,10 @@ msgid ""
 msgstr "Prediktif değerler çalışma örneklemindeki prevalansa bağlıdır; klinik yorum için olabilirlik oranları tercih edilir."
 
 #: R/00-tanisal.R
-msgid "Predictive values were calculated for a prevalence of {p}."
-msgstr "Prediktif değerler {p} prevalans için hesaplandı."
+msgid ""
+"Predictive values were calculated for a prevalence of {p} from the "
+"sensitivity and specificity (Bayes’ theorem, logit confidence interval)."
+msgstr "Prediktif değerler {p} prevalans için duyarlılık ve özgüllükten hesaplandı (Bayes teoremi, logit güven aralığı)."
 
 #: R/veriseti.b.R
 msgid "Present"
@@ -5170,6 +5951,20 @@ msgid ""
 "Presented as: the format used for the variable in Table 1, with its value in "
 "each group."
 msgstr "Sunum: değişkenin Tablo 1'de kullanılan biçimi ve her gruptaki değeri."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Press “Draw one sample”: n values are drawn from the population, their "
+"statistic is computed and added to the sampling distribution below. Then add "
+"100 or 1000 samples at once."
+msgstr "“Bir örneklem çek” düğmesine basın: evrenden n değer çekilir, istatistiği hesaplanır ve aşağıdaki örnekleme dağılımına eklenir. Ardından tek seferde 100 veya 1000 örneklem ekleyin."
+
+#: R/saglamlik.b.R
+msgid ""
+"Press “One experiment”: a sample is drawn from each group and analysed with "
+"three tests. Then add 1000 experiments and compare how often each test is "
+"significant. Try the ready-made scenarios as well."
+msgstr "“Bir deney” düğmesine basın: her gruptan bir örneklem çekilir ve üç testle analiz edilir. Ardından 1000 deney ekleyin ve her testin ne sıklıkla anlamlı bulduğunu karşılaştırın. Hazır senaryoları da deneyin."
 
 #: R/diagshared.R
 #: R/orneklem.b.R
@@ -5210,6 +6005,10 @@ msgstr "Orantısal yanlılık (farkın ortalamaya göre eğimi)"
 #: uyumsayisal/options/baRegression.title
 msgid "Proportional bias line"
 msgstr "Orantısal yanlılık çizgisi"
+
+#: R/ornekdagilim.b.R
+msgid "Proportions"
+msgstr "Oranlar"
 
 #: orneklem/ui[3].label
 msgid "Proportions and correlation"
@@ -5305,6 +6104,15 @@ msgstr "Randomize çalışma (CONSORT)"
 
 #: R/00-table1.R
 msgid ""
+"Randomised trial: baseline differences between the groups arise by chance; P "
+"values are shown for information only and do not test the success of "
+"randomisation (CONSORT does not recommend significance testing of baseline "
+"differences). Judge clinically important imbalance by the standardized mean "
+"difference (SMD)."
+msgstr "Randomize çalışma: gruplar arasındaki başlangıç farkları şansa bağlıdır; p değerleri yalnız bilgi amaçlıdır ve randomizasyonun başarısını sınamaz (CONSORT başlangıç farkları için anlamlılık testi önermez). Klinik önemi olan dengesizliği standardize ortalama farkıyla (SMD) değerlendirin."
+
+#: R/00-table1.R
+msgid ""
 "Randomised trial: following CONSORT, baseline differences are not tested for "
 "significance; standardized mean differences (SMD) are shown instead."
 msgstr "Randomize çalışma: CONSORT doğrultusunda başlangıç farkları anlamlılık testiyle sınanmaz; bunun yerine standardize ortalama farkları (SMD) verilir."
@@ -5314,6 +6122,13 @@ msgstr "Randomize çalışma: CONSORT doğrultusunda başlangıç farkları anla
 #: tanimlayici/results/detail.columns.title
 msgid "Range"
 msgstr "Aralık"
+
+#: R/saglamlik.b.R
+msgid ""
+"Rank tests do not need normality, but they compare whole distributions, not "
+"means: with equal medians and different spreads they also give false alarms. "
+"They are not a remedy for unequal variances."
+msgstr "Sıralama testleri normallik gerektirmez, ama ortalamaları değil dağılımların bütününü karşılaştırır: medyanlar eşit, yayılımlar farklıyken onlar da yanlış alarm verir. Eşit olmayan varyansın çaresi değildir."
 
 #: R/decision.R
 msgid "Rank-based (non-parametric) test"
@@ -5476,6 +6291,10 @@ msgstr "Rölatif risk artışı, RRİ (%)"
 msgid "Relative risk reduction, RRR (%)"
 msgstr "Rölatif risk azalması, RRA (%)"
 
+#: R/saglamlik.b.R
+msgid "Repeat the scenarios with three groups (ANOVA)."
+msgstr "Senaryoları üç grupla (ANOVA) tekrarlayın."
+
 #: R/veriseti.b.R
 msgid "Repeated IDs"
 msgstr "Tekrarlayan kimlikler"
@@ -5492,10 +6311,10 @@ msgstr "Tekrarlı ölçümler (her zaman noktası bir sütun)"
 
 #: R/00-secim.R
 msgid ""
-"Repeated measurements were compared with repeated measures ANOVA with "
-"Greenhouse-Geisser correction; pairwise comparisons were made with paired "
-"t-tests ({adj} correction)."
-msgstr "Tekrarlı ölçümler Greenhouse-Geisser düzeltmeli tekrarlı ölçümler ANOVA ile karşılaştırıldı; ikili karşılaştırmalar eşleştirilmiş t testleriyle yapıldı ({adj} düzeltmesi)."
+"Repeated measurements were compared with repeated measures ANOVA "
+"(Greenhouse-Geisser correction when ε < 0.75, Huynh-Feldt otherwise); "
+"pairwise comparisons were made with paired t-tests ({adj} correction)."
+msgstr "Tekrarlı ölçümler, tekrarlı ölçümler ANOVA ile (ε < 0,75 ise Greenhouse-Geisser, aksi hâlde Huynh-Feldt düzeltmesi) karşılaştırılmış; ikili karşılaştırmalar eşleştirilmiş t testleriyle ({adj} düzeltmesi) yapılmıştır."
 
 #: R/00-secim.R
 msgid ""
@@ -5518,8 +6337,12 @@ msgid ""
 msgstr "Tekrarlı ölçümler: aynı vakalarda ölçülmüş iki veya daha fazla sütun, her zaman noktası için bir sütun (geniş format)."
 
 #: R/decision.R
-msgid "Repeated measures ANOVA (Greenhouse-Geisser) + Bonferroni"
-msgstr "Tekrarlı ölçümler ANOVA (Greenhouse-Geisser) + Bonferroni"
+msgid "Repeated measures ANOVA (Greenhouse-Geisser or Huynh-Feldt) + Bonferroni"
+msgstr "Tekrarlı ölçümler ANOVA (Greenhouse-Geisser ya da Huynh-Feldt) + Bonferroni"
+
+#: R/decision.R
+msgid "Repeated measures ANOVA (Greenhouse-Geisser or Huynh-Feldt) + Holm"
+msgstr "Tekrarlı ölçümler ANOVA (Greenhouse-Geisser ya da Huynh-Feldt) + Holm"
 
 #: veriseti/results/text.columns.title
 msgid "Repeated values"
@@ -5530,6 +6353,12 @@ msgid ""
 "Repeated values: the number of values that occur more than once beyond their "
 "first occurrence."
 msgstr "Tekrarlanan değer: birden çok kez geçen değerlerin ilk görülmesinden sonraki tekrar sayısı."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Report the SD to describe the data (mean ± SD) and the SE, or better the "
+"confidence interval, to show how precisely the mean is estimated."
+msgstr "Veriyi tanımlamak için SS'yi (ortalama ± SS), ortalamanın ne kadar hassas kestirildiğini göstermek için SH'yi ya da daha iyisi güven aralığını verin."
 
 #: iliski/options/showReport.title
 #: iliski/results/pairs.template/report.title
@@ -5571,6 +6400,11 @@ msgstr "Gerekli örneklem büyüklüğü"
 #: R/orneklem.b.R
 msgid "Required total (larger of the two)"
 msgstr "Gerekli toplam (ikisinden büyük olan)"
+
+#: R/ornekdagilim.b.R
+#: R/saglamlik.b.R
+msgid "Reset"
+msgstr "Sıfırla"
 
 #: R/00-secim.R
 #: R/tanimlayici.b.R
@@ -5617,6 +6451,14 @@ msgstr "ters"
 msgid "Reversed"
 msgstr "Ters sırayla"
 
+#: R/ornekdagilim.b.R
+msgid "Right-skewed"
+msgstr "Sağa çarpık"
+
+#: ornekdagilim/options/shape/right.title
+msgid "Right-skewed (e.g. CRP, length of stay)"
+msgstr "Sağa çarpık (ör. CRP, yatış süresi)"
+
 #: risk/results/exposures.template/table2x2.columns.title
 #: riskhesap/results/table2x2.columns.title
 msgid "Risk"
@@ -5642,6 +6484,10 @@ msgstr "Risk = olay sayısı / satırdaki vaka sayısı (olay sütununun satır 
 #: riskhesap/results.title
 msgid "Risk Calculator (2×2)"
 msgstr "Risk Hesaplayıcı (Dört Gözlü Tablo)"
+
+#: R/00-risk.R
+msgid "Risk difference (%)"
+msgstr "Risk farkı (%)"
 
 #: risk/results/summary.columns.title
 msgid "Risk difference (CI)"
@@ -5729,6 +6575,15 @@ msgid ""
 "almost all values are equal)."
 msgstr "Robust test hesaplanamadı: %20 trimming sonrası bir grupta yayılım kalmıyor (ör. değerlerin neredeyse hepsi aynı)."
 
+#: package/analyses/saglamlik.title
+#: package/analyses/saglamlik.menuTitle
+#: saglamlik/options.title
+#: saglamlik/options.menuTitle
+#: saglamlik/ui.title
+#: saglamlik/results.title
+msgid "Robustness of the t-Test and ANOVA"
+msgstr "t Testi ve ANOVA'nın Robustluğu"
+
 #: package/analyses/roc.title
 #: package/analyses/roc.menuTitle
 #: roc/options.title
@@ -5743,8 +6598,8 @@ msgstr "ROC Analizi"
 msgid ""
 "ROC analysis of one or more continuous index tests against a dichotomous "
 "reference standard: area under the curve with DeLong confidence intervals, "
-"optimal cut-off (Youden and others), full diagnostic accuracy at the cut-off "
-"and DeLong comparison of tests."
+"cut-off (Youden and others), full diagnostic accuracy at the cut-off and "
+"DeLong comparison of tests."
 msgstr "Bir veya daha fazla sayısal indeks testin iki kategorili referans standarda göre ROC analizi: DeLong güven aralıklı eğri altındaki alan, eşik değer seçimi (Youden ve diğerleri), eşik değerde tam tanısal doğruluk ve testlerin DeLong ile karşılaştırılması."
 
 #: orneklem/ui[4][0][1].label
@@ -5796,6 +6651,12 @@ msgstr "Satırlar"
 msgid "RR (CI)"
 msgstr "RR (GA)"
 
+#: R/saglamlik.b.R
+msgid ""
+"Run 1000 experiments in the scenario “Smaller group has the larger "
+"variance”. Which test leaves the green band?"
+msgstr "“Küçük grubun varyansı büyük” senaryosunda 1000 deney yapın. Hangi test yeşil bandın dışına çıkıyor?"
+
 #: iliski/options/runTest.title
 #: kategorikbagimli/options/runTest.title
 #: kategorikbagimsiz/options/runTest.title
@@ -5817,6 +6678,7 @@ msgstr "Örneklem kantilleri"
 msgid "Sample quantiles: {v}"
 msgstr "Örneklem kantilleri: {v}"
 
+#: R/ornekdagilim.b.R
 #: R/orneklem.b.R
 #: tanimlayici/ui[2][1][0].label
 msgid "Sample size"
@@ -5831,6 +6693,10 @@ msgstr "Örneklem büyüklüğü"
 msgid "Sample Size"
 msgstr "Örneklem Büyüklüğü"
 
+#: ornekdagilim/options/n.title
+msgid "Sample size (n)"
+msgstr "Örneklem büyüklüğü (n)"
+
 #: package/analyses/orneklem.description
 #: orneklem/options.description.main
 msgid ""
@@ -5840,6 +6706,44 @@ msgid ""
 "survival. No data are needed."
 msgstr "En sık kullanılan klinik çalışma tasarımları için örneklem büyüklüğü hesaplamaları: ortalama ve oranların karşılaştırılması, ANOVA, ki-kare, korelasyon, tanımlayıcı (hassasiyet) çalışmalar, tanısal doğruluk, ROC eğrileri ve sağkalım. Veri gerekmez."
 
+#: R/ornekdagilim.b.R
+msgid "Sample size that halves the SE"
+msgstr "SH'yi yarıya indiren örneklem büyüklüğü"
+
+#: ornekdagilim/ui[1][0].label
+msgid "Samples"
+msgstr "Örneklemler"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Samples: {k} · mean of the sample means: {mean} · SD of the sample means "
+"(observed SE): {sd} · theoretical SE = {formula} = {se}"
+msgstr "Örneklem sayısı: {k} · örneklem ortalamalarının ortalaması: {mean} · örneklem ortalamalarının SS'si (gözlenen SH): {sd} · kuramsal SH = {formula} = {se}"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Samples: {k} · mean of the sample medians: {mean} · SD of the sample medians "
+"(observed SE): {sd} · theoretical SE ≈ {formula} = {se}"
+msgstr "Örneklem sayısı: {k} · örneklem medyanlarının ortalaması: {mean} · örneklem medyanlarının SS'si (gözlenen SH): {sd} · kuramsal SH ≈ {formula} = {se}"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Samples: {k} · mean of the sample proportions: {mean} · SD of the sample "
+"proportions (observed SE): {sd} · theoretical SE = {formula} = {se}"
+msgstr "Örneklem sayısı: {k} · örneklem oranlarının ortalaması: {mean} · örneklem oranlarının SS'si (gözlenen SH): {sd} · kuramsal SH = {formula} = {se}"
+
+#: package/analyses/ornekdagilim.menuTitle
+#: ornekdagilim/options.menuTitle
+msgid "Sampling Distribution: SE and CI"
+msgstr "Örnekleme Dağılımı: SH ve GA"
+
+#: package/analyses/ornekdagilim.title
+#: ornekdagilim/options.title
+#: ornekdagilim/ui.title
+#: ornekdagilim/results.title
+msgid "Sampling Distribution: Standard Error and Confidence Interval"
+msgstr "Örnekleme Dağılımı: Standart Hata ve Güven Aralığı"
+
 #: tanimlayici/ui[4][1][0].label
 msgid "Save to data"
 msgstr "Veriye kaydet"
@@ -5847,6 +6751,10 @@ msgstr "Veriye kaydet"
 #: tanimlayici/results/detail.columns.title
 msgid "Scale"
 msgstr "Ölçek"
+
+#: R/saglamlik.b.R
+msgid "Scenarios:"
+msgstr "Senaryolar:"
 
 #: R/tanimlayici.b.R
 #: iliski/results/pairs.template/groupChecks.columns.title
@@ -5857,6 +6765,12 @@ msgstr "Ölçek"
 #: tanimlayici/results/detail.columns.title
 msgid "SD"
 msgstr "SS"
+
+#: saglamlik/options/sd1.title
+#: saglamlik/options/sd2.title
+#: saglamlik/options/sd3.title
+msgid "SD (σ)"
+msgstr "SS (σ)"
 
 #: R/tanimlayici.b.R
 msgid "SD {ci}% CI lower"
@@ -5872,6 +6786,7 @@ msgstr "SS %{ci} GA üst"
 msgid "SD of the differences"
 msgstr "Farkların SS'si"
 
+#: R/ornekdagilim.b.R
 #: R/tanimlayici.b.R
 #: roc/results/aucTable.columns.title
 #: roc/results/delong.columns.title
@@ -5908,6 +6823,11 @@ msgid ""
 "keep the journal (APA) style."
 msgstr "Tabloyu seçip kopyalayın ve Word’e yapıştırın; çizgiler ve dipnotlar dergi (APA) biçimini korur."
 
+#: roc/options/cutMethod.title
+#: roc/results/cutoff.title
+msgid "Selected cut-off"
+msgstr "Seçilen eşik değer"
+
 #: R/diagshared.R
 #: R/orneklem.b.R
 #: R/roc.b.R
@@ -5942,6 +6862,12 @@ msgstr "Duyarlılık analizleri karşılaştırma için verilmiştir; önerilen 
 #: R/00-secim.R
 msgid "Sensitivity analyses: {tests}."
 msgstr "Duyarlılık analizleri: {tests}."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Set the confidence level to 90% and to 99%: compare the width of the "
+"intervals and the share of red intervals."
+msgstr "Güven düzeyini %90 ve %99 yapın: aralıkların genişliğini ve kırmızı aralıkların payını karşılaştırın."
 
 #: veriseti/ui[1].label
 msgid "Settings"
@@ -6008,12 +6934,30 @@ msgstr "Farkı göster (%95 GA)"
 
 #: R/orneklem.b.R
 #: orneklem/options/alpha.title
+#: saglamlik/options/alpha.title
 msgid "Significance level (α)"
 msgstr "Anlamlılık düzeyi (α)"
 
 #: R/00-secim.R
 msgid "Significant pairwise differences: {pairs}."
 msgstr "Anlamlı ikili farklar: {pairs}."
+
+#: R/saglamlik.b.R
+msgid "significant: difference detected ✓"
+msgstr "anlamlı: fark yakalandı ✓"
+
+#: R/saglamlik.b.R
+msgid "significant: false alarm ✗"
+msgstr "anlamlı: yanlış alarm ✗"
+
+#: R/saglamlik.b.R
+msgid "significant: the medians differ ✓"
+msgstr "anlamlı: medyanlar farklı ✓"
+
+#: ornekdagilim/results/sim.title
+#: saglamlik/results/sim.title
+msgid "Simulation"
+msgstr "Simülasyon"
 
 #: orneklem/options/type/onemean.title
 #: orneklem/ui[2][0][3].label
@@ -6050,11 +6994,24 @@ msgstr "Çok zayıf"
 msgid "Slope = {b}; suggested power transformation = {p}"
 msgstr "Eğim = {b}; önerilen kuvvet dönüşümü = {p}"
 
+#: ornekdagilim/options/speed/slow.title
+#: saglamlik/options/speed/slow.title
+msgid "Slow"
+msgstr "Yavaş"
+
 #: R/decision.R
 msgid ""
 "Small sample and not normally distributed: a parametric test is not "
 "appropriate"
 msgstr "Küçük örneklem ve normal dağılım yok: parametrik test uygun değil"
+
+#: R/saglamlik.b.R
+msgid "Smaller group has the larger variance"
+msgstr "Küçük grubun varyansı büyük"
+
+#: R/saglamlik.b.R
+msgid "Smaller groups have the larger variances"
+msgstr "Küçük grupların varyansı büyük"
 
 #: tanimlayici/options/showSMD.title
 msgid "SMD"
@@ -6074,10 +7031,12 @@ msgstr "Düz çizgi: yoğunluk."
 #: iliski/options/lang.title
 #: kategorikbagimli/options/lang.title
 #: kategorikbagimsiz/options/lang.title
+#: ornekdagilim/options/lang.title
 #: orneklem/options/lang.title
 #: risk/options/lang.title
 #: riskhesap/options/lang.title
 #: roc/options/lang.title
+#: saglamlik/options/lang.title
 #: sayisalbagimli/options/lang.title
 #: sayisalbagimsiz/options/lang.title
 #: tanimlayici/options/lang.title
@@ -6152,6 +7111,30 @@ msgstr "Yığılmış %100"
 msgid "Standard deviation"
 msgstr "Standart sapma"
 
+#: R/ornekdagilim.b.R
+msgid "Standard deviation or standard error?"
+msgstr "Standart sapma mı, standart hata mı?"
+
+#: R/ornekdagilim.b.R
+msgid "Standard error"
+msgstr "Standart hata"
+
+#: R/ornekdagilim.b.R
+msgid "Standard error of the mean"
+msgstr "Ortalamanın standart hatası"
+
+#: R/ornekdagilim.b.R
+msgid "Standard error of the median"
+msgstr "Medyanın standart hatası"
+
+#: ornekdagilim/options/showSEN.title
+msgid "Standard error versus sample size panel"
+msgstr "Standart hata ve örneklem büyüklüğü paneli"
+
+#: ornekdagilim/options/zoom.title
+msgid "Start zoomed in on the sampling distribution"
+msgstr "Örnekleme dağılımına yakınlaştırarak başla"
+
 #: R/00-table1.R
 #: iliski/results/summary.columns.title
 #: iliski/results/pairs.template/test.columns.title
@@ -6165,6 +7148,7 @@ msgstr "Standart sapma"
 #: kategorikbagimsiz/results/deps.template/test.columns.title
 #: kategorikbagimsiz/results/deps.template/extra.columns.title
 #: kategorikbagimsiz/results/deps.template/posthoc.columns.title
+#: ornekdagilim/options/stat.title
 #: sayisalbagimli/results/test.columns.title
 #: sayisalbagimli/results/extra.columns.title
 #: sayisalbagimli/results/posthoc.columns.title
@@ -6200,6 +7184,11 @@ msgstr "Ortalamanın SH'si"
 msgid "Stem-and-leaf"
 msgstr "Gövde-yaprak"
 
+#: R/ornekdagilim.b.R
+#: R/saglamlik.b.R
+msgid "Stop"
+msgstr "Durdur"
+
 #: tanimlayici/options/strata.title
 #: tanimlayici/ui[0][2].label
 msgid "Strata (optional)"
@@ -6215,9 +7204,45 @@ msgid ""
 "> 0.7 strong."
 msgstr "İlişkinin gücü (|katsayı|): < 0,3 zayıf, 0,3–0,7 orta, > 0,7 güçlü."
 
+#: saglamlik/options/shape/skewStrong.title
+msgid "Strongly right-skewed (e.g. CRP)"
+msgstr "Belirgin sağa çarpık (ör. CRP)"
+
+#: R/saglamlik.b.R
+msgid "Strongly right-skewed population"
+msgstr "Belirgin sağa çarpık evren"
+
+#: R/saglamlik.b.R
+msgid "Strongly skewed population with n = 50 per group: does the t-test keep α?"
+msgstr "Belirgin çarpık evrende grup başına n = 50 iken t testi α'yı koruyor mu?"
+
+#: R/saglamlik.b.R
+msgid "Strongly skewed, small n"
+msgstr "Belirgin çarpık, küçük n"
+
 #: sayisalbagimsiz/options/twoGroupTest/levene.title
 msgid "Student or Welch by Levene"
 msgstr "Levene'e göre Student veya Welch"
+
+#: R/saglamlik.b.R
+msgid "Student t and unequal variances"
+msgstr "Student t ve eşit olmayan varyanslar"
+
+#: R/saglamlik.b.R
+msgid ""
+"Student t pools the two variances. When the smaller group has the larger "
+"variance, the pooled SD is pulled towards the small variance of the large "
+"group, the standard error is underestimated and false alarms increase "
+"(liberal). In the opposite case the test becomes conservative. With equal n "
+"the effect is small."
+msgstr "Student t iki varyansı havuzlar. Küçük grubun varyansı büyükse havuzlanmış SS büyük grubun küçük varyansına doğru çekilir, standart hata olduğundan küçük hesaplanır ve yanlış alarm artar (liberal). Tersi durumda test tutucu olur. n'ler eşitken etki küçüktür."
+
+#: R/saglamlik.b.R
+msgid ""
+"Student t pools the variances: the pooled SD is pulled towards the small "
+"variance of the large group, the standard error is underestimated and false "
+"alarms increase (liberal). Welch is not affected."
+msgstr "Student t varyansları havuzlar: havuzlanmış SS büyük grubun küçük varyansına doğru çekilir, standart hata olduğundan küçük hesaplanır ve yanlış alarm artar (liberal). Welch etkilenmez."
 
 #: R/decision.R
 #: R/tanimlayici.b.R
@@ -6292,6 +7317,16 @@ msgstr "Sağkalım"
 msgid "Survival (log-rank)"
 msgstr "Sağkalım (log-rank)"
 
+#: R/saglamlik.b.R
+msgid ""
+"Swap the variances (“Larger group has the larger variance”). What happens to "
+"the false alarm rate of Student t, and why?"
+msgstr "Varyansların yerini değiştirin (“Büyük grubun varyansı büyük”). Student t'nin yanlış alarm oranına ne oluyor, neden?"
+
+#: R/ornekdagilim.b.R
+msgid "t or z?"
+msgstr "t mi, z mi?"
+
 #: R/decision.R
 msgid "T-Tests ▸ Independent Samples T-Test ▸ Mann-Whitney U"
 msgstr "T-Testleri ▸ Bağımsız Örneklemler T-Testi ▸ Mann-Whitney U"
@@ -6311,6 +7346,10 @@ msgstr "T-Testleri ▸ Eşleştirilmiş Örneklemler T-Testi ▸ Student'ın"
 #: R/decision.R
 msgid "T-Tests ▸ Paired Samples T-Test ▸ Wilcoxon rank"
 msgstr "T-Testleri ▸ Eşleştirilmiş Örneklemler T-Testi ▸ Wilcoxon sıra"
+
+#: R/ornekdagilim.b.R
+msgid "t({df}; {level}%)"
+msgstr "t({df}; %{level})"
 
 #: tanimlayici/ui[1].label
 #: tanimlayici/ui[2][4][2].label
@@ -6355,6 +7394,12 @@ msgstr "Tablolar"
 msgid "Taking {ref} as the reference standard, {test} showed {metrics}."
 msgstr "{ref} referans standart alındığında {test} için {metrics} bulundu."
 
+#: R/roc.b.R
+msgid ""
+"Target not reached for {tests}: the cut-off with the highest attainable "
+"value is shown instead."
+msgstr "{tests} için hedefe ulaşılamadı: bunun yerine ulaşılabilen en yüksek değeri veren eşik değer gösteriliyor."
+
 #: roc/options/cutMethod/sens.title
 msgid "Target sensitivity"
 msgstr "Hedef duyarlılık"
@@ -6375,6 +7420,16 @@ msgstr "hedef özgüllük"
 msgid "Target value"
 msgstr "Hedef değer"
 
+#: ornekdagilim/results/notes.title
+#: saglamlik/results/notes.title
+msgid "Teaching notes"
+msgstr "Öğretim notları"
+
+#: ornekdagilim/options/showNotes.title
+#: saglamlik/options/showNotes.title
+msgid "Teaching notes and exercises"
+msgstr "Öğretim notları ve alıştırmalar"
+
 #: R/00-risk.R
 #: R/00-secim.R
 #: R/00-tanisal.R
@@ -6388,6 +7443,7 @@ msgid "Template text: check it against your study and edit before use."
 msgstr "Şablon metindir: kullanmadan önce çalışmanıza göre kontrol edip düzenleyin."
 
 #: R/00-tanisal.R
+#: R/saglamlik.b.R
 #: iliski/results/summary.columns.title
 #: iliski/results/pairs.template/test.columns.title
 #: iliski/results/pairs.template/extra.columns.title
@@ -6454,6 +7510,10 @@ msgid ""
 "these cells empty"
 msgstr "Sayısal sütunda metin: {ex}; bunu ayrı bir değişkene kaydedip bu hücreleri boş bırakın"
 
+#: R/ornekdagilim.b.R
+msgid "The √n rule"
+msgstr "√n kuralı"
+
 #: R/00-risk.R
 msgid "The absolute risk difference was {rd} ({ci}% CI {lo} to {hi})."
 msgstr "Mutlak risk farkı {rd} idi (%{ci} GA {lo} – {hi})."
@@ -6473,6 +7533,22 @@ msgid ""
 "compared."
 msgstr "{a} ve {b} için AUC değerleri aynı: iki test vakaları aynı sırayla diziyor (ör. biri diğerinin dönüşümü), bu nedenle karşılaştırılamaz."
 
+#: R/ornekdagilim.b.R
+msgid ""
+"The black line is the mean of this sample, the orange dashed line the true "
+"mean."
+msgstr "Siyah çizgi bu örneklemin ortalaması, turuncu kesikli çizgi gerçek ortalamadır."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The black line is the median of this sample, the orange dashed line the true "
+"median."
+msgstr "Siyah çizgi bu örneklemin medyanı, turuncu kesikli çizgi gerçek medyandır."
+
+#: R/00-risk.R
+msgid "the chi-square test with Yates continuity correction"
+msgstr "Yates süreklilik düzeltmeli ki-kare testi"
+
 #: R/00-risk.R
 msgid ""
 "The CI of the risk difference includes 0: NNT (benefit) {b} … ∞ … NNH (harm) "
@@ -6487,9 +7563,10 @@ msgstr "Katsayı %95 güven aralığıyla verilmiştir (Fisher z dönüşümü).
 
 #: R/00-risk.R
 msgid ""
-"The confidence interval of the risk difference includes 0, so the NNT is not "
-"statistically significant (NNT (benefit) {b} … ∞ … NNH (harm) {h})."
-msgstr "Risk farkının güven aralığı 0'ı içerdiği için NNT istatistiksel olarak anlamlı değildir (NNT (yarar) {b} … ∞ … NNH (zarar) {h})."
+"The confidence interval of the risk difference includes 0, so the confidence "
+"interval of the NNT passes through infinity (NNT (benefit) {b} … ∞ … NNH "
+"(harm) {h})."
+msgstr "Risk farkının güven aralığı 0’ı içerdiği için NNT’nin güven aralığı sonsuzdan geçer (NNT (yarar) {b} … ∞ … NNH (zarar) {h})."
 
 #: R/00-secim.R
 msgid ""
@@ -6501,11 +7578,22 @@ msgstr "Korelasyon katsayısı iki değişkenin türüne (sürekli, sıralı, ik
 msgid "The data were normally distributed and there were no extreme values."
 msgstr "Veriler normal dağılım gösteriyordu ve aşırı değer yoktu."
 
+#: R/00-secim.R
+msgid "The data were normally distributed."
+msgstr "Veriler normal dağılım gösteriyordu."
+
 #: R/veriseti.b.R
 msgid ""
 "The dataset contained {n} cases and {k} variables ({types}); {cc} cases "
 "({pct}) had no missing value in these variables."
 msgstr "Veri setinde {n} vaka ve {k} değişken ({types}) vardı; {cc} vakada ({pct}) bu değişkenlerde eksik değer yoktu."
+
+#: R/uyumsayisal.b.R
+msgid ""
+"The decision uses the outer confidence limits of the limits of agreement: "
+"the limits of agreement are estimated from the sample, and the true limits "
+"can be wider, especially in a small sample (Bland and Altman 1999)."
+msgstr "Karar güven aralıklarının dış sınırlarına göre verilir: uyum sınırları örneklemden tahmin edilir, gerçek sınırlar özellikle küçük örneklemde daha geniş olabilir (Bland ve Altman 1999)."
 
 #: R/00-secim.R
 msgid ""
@@ -6518,6 +7606,12 @@ msgid ""
 "The differences are not normally distributed: the limits of agreement may be "
 "inaccurate (consider a log transformation or percentage differences)."
 msgstr "Farklar normal dağılmıyor: uyum sınırları hatalı olabilir (log dönüşümü veya yüzde farkları değerlendirin)."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The dots at 1 are people with the feature; the black line is the proportion "
+"in this sample, the orange dashed line the true proportion."
+msgstr "1'deki noktalar özelliği olan kişilerdir; siyah çizgi bu örneklemdeki oran, turuncu kesikli çizgi gerçek orandır."
 
 #: R/00-risk.R
 msgid "the event"
@@ -6573,21 +7667,68 @@ msgstr "Hazard oranı 1'den farklı olmalıdır."
 msgid "The index test and the reference standard must each have at least two levels."
 msgstr "İndeks test ve referans standardın her birinin en az iki düzeyi olmalıdır."
 
+#: R/00-tanisal.R
+msgid ""
+"The index test has more than two levels: {pos} is counted as positive, all "
+"other levels ({other}) as negative."
+msgstr "İndeks testin ikiden çok düzeyi var: {pos} pozitif, diğer düzeyler ({other}) negatif sayıldı."
+
+#: R/uyumsayisal.b.R
+msgid ""
+"The limits of agreement and their confidence intervals lie within the "
+"clinically acceptable difference of ±{d}: the methods can be used "
+"interchangeably (a proportional bias must be assessed separately)."
+msgstr "Uyum sınırları ve güven aralıkları klinik olarak kabul edilebilir ±{d} farkın içinde: yöntemler birbirinin yerine kullanılabilir (orantısal yanlılık ayrıca değerlendirilmelidir)."
+
 #: R/uyumsayisal.b.R
 msgid ""
 "The limits of agreement exceed the clinically acceptable difference of ±{d}: "
 "the methods cannot be used interchangeably."
 msgstr "Uyum sınırları klinik olarak kabul edilebilir ±{d} farkı aşıyor: yöntemler birbirinin yerine kullanılamaz."
 
+#: R/uyumsayisal.b.R
+msgid ""
+"The limits of agreement lie within the clinically acceptable difference of "
+"±{d}, but their confidence intervals do not: interchangeability could not be "
+"shown with this sample; a larger sample may decide."
+msgstr "Uyum sınırları klinik olarak kabul edilebilir ±{d} farkın içinde, ancak güven aralıkları değil: yöntemlerin birbirinin yerine kullanılabileceği bu örneklemle gösterilemedi; daha büyük bir örneklem karar verebilir."
+
+#: R/00-secim.R
+msgid ""
+"The main test could not be computed (see the note under the test table); "
+"interpret the post-hoc comparisons and the sensitivity analyses instead."
+msgstr "Ana test hesaplanamadı (test tablosunun altındaki nota bakın); bunun yerine post-hoc karşılaştırmaları ve duyarlılık analizlerini yorumlayın."
+
 #: R/orneklem.b.R
 msgid "The mean difference must not be zero."
 msgstr "Ortalama farkı sıfır olmamalıdır."
+
+#: R/saglamlik.b.R
+msgid ""
+"The means are equal but the medians are not ({md}): in a skewed population a "
+"larger SD also moves the median. The rank test compares distributions, so "
+"its significant results here are real differences, not false alarms."
+msgstr "Ortalamalar eşit ama medyanlar farklı ({md}): çarpık bir evrende SS büyüdükçe medyan da kayar. Sıralama testi dağılımları karşılaştırır; buradaki anlamlı sonuçları yanlış alarm değil, gerçek farktır."
+
+#: R/saglamlik.b.R
+msgid ""
+"The means differ (0.8 SD between the first and the last group) and 5% of the "
+"values are outliers: the ANOVAs lose power, Kruskal-Wallis keeps it."
+msgstr "Ortalamalar farklı (ilk ve son grup arasında 0.8 SS) ve değerlerin %5'i aykırı: ANOVA'lar güç kaybeder, Kruskal-Wallis korur."
 
 #: R/00-secim.R
 msgid ""
 "The measurement level is read from jamovi (continuous, ordinal, nominal). "
 "Check the variable types in the data view."
 msgstr "Ölçüm düzeyi jamovi'den okunur (sürekli, ordinal, nominal). Veri görünümünde değişken türlerini kontrol edin."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The method produces intervals that contain the true value in {level}% of "
+"samples: in the long run about {miss} of every 100 intervals miss it (red "
+"lines). A single interval either contains the true value or not, and we "
+"never know which."
+msgstr "Yöntem, örneklemlerin %{level}'inde gerçek değeri içeren aralıklar üretir: uzun vadede her 100 aralıktan yaklaşık {miss} tanesi onu kaçırır (kırmızı çizgiler). Tek bir aralık gerçek değeri ya içerir ya içermez; hangisi olduğunu hiçbir zaman bilemeyiz."
 
 #: R/00-tanisal.R
 msgid ""
@@ -6615,6 +7756,18 @@ msgstr "Diğer tablolar otomatik gelir. Ayrıntılı tanımlayıcı istatistikle
 
 #: R/00-risk.R
 msgid ""
+"The outcome did not vary (no events at all, or events in everyone), so the "
+"RR and OR cannot be estimated; report the risks and their difference."
+msgstr "Sonuç değişmediği için (hiç olay yok ya da herkeste olay var) RR ve OR hesaplanamaz; riskleri ve risk farkını raporlayın."
+
+#: R/00-risk.R
+msgid ""
+"The outcome does not vary (no events at all, or events in everyone): RR and "
+"OR cannot be estimated."
+msgstr "Sonuç değişmiyor (hiç olay yok ya da herkeste olay var): RR ve OR hesaplanamaz."
+
+#: R/00-risk.R
+msgid ""
 "The outcome has more than two levels: the selected event level is compared "
 "with all other levels."
 msgstr "Sonuç değişkeninin ikiden fazla düzeyi var: seçilen olay düzeyi diğer tüm düzeylerle karşılaştırıldı."
@@ -6627,9 +7780,61 @@ msgstr "Sonuç değişkeni iki kategorili (ör. evet/hayır)"
 msgid "The outcome variable must have at least two categories."
 msgstr "Sonuç değişkeninin en az iki kategorisi olmalıdır."
 
+#: R/00-risk.R
+msgid ""
+"The P value and the confidence interval come from different methods and "
+"disagree near the threshold in these data; the result is borderline: report "
+"the P value together with the confidence interval."
+msgstr "p değeri ile güven aralığı farklı yöntemlerle hesaplanır ve bu veride sınırda ayrışıyor; sonuç sınırdadır: p’yi ve güven aralığını birlikte raporlayın."
+
+#: R/saglamlik.b.R
+msgid ""
+"The p values of all experiments. When there is no true difference every p "
+"value between 0 and 1 is equally likely, so the bars should reach about the "
+"dashed line. The first (orange) bar collects the p values below 0.05: if it "
+"towers above the others, the test gives too many false alarms. When there is "
+"a true difference, small p values pile up in the first bar."
+msgstr "Bütün deneylerin p değerleri. Gerçekte fark yoksa 0 ile 1 arasındaki her p değeri eşit olasılıklıdır; çubuklar kesikli çizgi hizasında olmalıdır. İlk (turuncu) çubuk 0.05'ten küçük p değerlerini toplar: diğerlerinden çok yüksekse test fazla yanlış alarm veriyor demektir. Gerçek bir fark varsa küçük p değerleri ilk çubukta toplanır."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The population is the whole group we want to learn about, for example the "
+"cholesterol levels of all adults. In real research we never see it; here it "
+"is shown so that every result can be checked against the truth. The black "
+"line is the true mean (μ) and the red bar shows how widely the individual "
+"values spread (± σ). The orange ticks at the bottom mark the values drawn "
+"into the latest sample."
+msgstr "Evren, hakkında bilgi edinmek istediğimiz grubun tamamıdır, örneğin bütün yetişkinlerin kolesterol düzeyleri. Gerçek bir araştırmada evreni hiç göremeyiz; burada her sonucu gerçekle karşılaştırabilelim diye gösteriliyor. Siyah çizgi gerçek ortalama (μ), kırmızı çubuk tek tek değerlerin ne kadar yayıldığıdır (± σ). Alttaki turuncu çizgiler son örnekleme seçilen değerleri gösterir."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The population is the whole group we want to learn about. Here each person "
+"either has a feature (1) or not (0), for example being a smoker; the two "
+"bars show the true shares. In real research we never see the population; "
+"here it is shown so that every result can be checked against the truth. The "
+"orange ticks at the bottom mark the people drawn into the latest sample."
+msgstr "Evren, hakkında bilgi edinmek istediğimiz grubun tamamıdır. Burada her kişide bir özellik ya vardır (1) ya yoktur (0), örneğin sigara içmek; iki çubuk gerçek oranları gösterir. Gerçek bir araştırmada evreni hiç göremeyiz; burada her sonucu gerçekle karşılaştırabilelim diye gösteriliyor. Alttaki turuncu çizgiler son örnekleme seçilen kişileri gösterir."
+
+#: R/00-tanisal.R
+msgid ""
+"The predictive values above use the specified prevalence ({p}), this table "
+"the prevalence of the sample; enter {p} manually as the pre-test probability "
+"to make them agree."
+msgstr "Yukarıdaki prediktif değerler belirtilen prevalansı ({p}), bu tablo örneklemin prevalansını kullanıyor; ikisinin uyuşması için test öncesi olasılığa {p} değerini elle girin."
+
 #: R/veriseti.b.R
 msgid "The proportion of missing values differed between the groups of {g} for {v}."
 msgstr "Eksik değer oranı şu değişkenlerde {g} grupları arasında farklıydı: {v}."
+
+#: R/ornekdagilim.b.R
+msgid "The purple dashed line is the true median."
+msgstr "Mor kesikli çizgi gerçek medyandır."
+
+#: R/00-tanisal.R
+msgid ""
+"The reference standard has more than two levels: {pos} is compared with all "
+"other levels combined ({other})."
+msgstr "Referans standardın ikiden çok düzeyi var: {pos}, diğer düzeylerin birleşimiyle ({other}) karşılaştırıldı."
 
 #: R/roc.b.R
 msgid "The reference standard must have two levels."
@@ -6659,6 +7864,10 @@ msgid ""
 "correlation analysis."
 msgstr "Değişkenler arasındaki ilişki Spearman korelasyon analizi ile değerlendirildi."
 
+#: R/orneklem.b.R
+msgid "The required sample size exceeds 10 million; check the effect size."
+msgstr "Gereken örneklem büyüklüğü 10 milyonu aşıyor; etki büyüklüğünü kontrol edin."
+
 #: R/00-risk.R
 msgid "The risk of {out} was {r1} in {e} and {r0} in {u} ({test}: {p})."
 msgstr "{out} riski {e} grubunda {r1}, {u} grubunda {r0} idi ({test}: {p})."
@@ -6668,6 +7877,24 @@ msgid ""
 "The sample size was large enough (n ≥ {n} in every group) to be robust to "
 "deviations from normality, and there were no extreme values."
 msgstr "Örneklem büyüklüğümüz (her grupta n ≥ {n}) normalliğin ihlaline dirençli olacak yeterli büyüklüğe sahipti. Aşırı değerler yoktu."
+
+#: R/00-secim.R
+msgid ""
+"The sample size was large enough (n ≥ {n} in every group) to be robust to "
+"deviations from normality."
+msgstr "Örneklem büyüklüğümüz (her grupta n ≥ {n}) normalliğin ihlaline dirençli olacak yeterli büyüklüğe sahipti."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The SE of the median is a large-n approximation; with small n compare it "
+"with the observed SE in panel 3."
+msgstr "Medyanın SH'si büyük n yaklaşımıdır; n küçükken 3. paneldeki gözlenen SH ile karşılaştırın."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The SE shrinks with the square root of n: to halve it the sample must be "
+"four times larger (n = {n4} gives SE = {se2})."
+msgstr "SH, n'nin kareköküyle küçülür: yarıya indirmek için örneklemin dört kat büyük olması gerekir (n = {n4} ile SH = {se2})."
 
 #: R/00-secim.R
 msgid ""
@@ -6682,6 +7909,13 @@ msgstr "Duyarlılık analizleri aynı sonuca ulaştı ({tests})."
 #: R/veriseti.b.R
 msgid "The split variable must have at least two groups with data."
 msgstr "Bölme değişkeninin verisi olan en az iki grubu olmalıdır."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"The standard deviation (σ, or s in a sample) describes how much individual "
+"values vary. The standard error describes how much a statistic, such as the "
+"mean, varies from sample to sample: SE = σ/√n. Here SE = {sigma}/√{n} = {se}."
+msgstr "Standart sapma (σ, örneklemde s) tek tek değerlerin ne kadar değiştiğini anlatır. Standart hata ise ortalama gibi bir istatistiğin örneklemden örnekleme ne kadar değiştiğini anlatır: SH = σ/√n. Burada SH = {sigma}/√{n} = {se}."
 
 #: R/orneklem.b.R
 msgid "The standard deviation must be greater than zero."
@@ -6706,6 +7940,13 @@ msgid ""
 "Analysis), not by the overlap of these intervals."
 msgstr "Testler aynı vakalarda ölçüldü: duyarlılık ve özgüllüklerini bu aralıkların örtüşmesine göre değil, McNemar testiyle; AUC’lerini DeLong testiyle (ROC Analizi) karşılaştırın."
 
+#: R/ornekdagilim.b.R
+msgid ""
+"The thick horizontal line is the confidence interval of this sample: green "
+"if it contains the true value, red if it misses it. The blue box below "
+"writes out the calculation step by step."
+msgstr "Kalın yatay çizgi bu örneklemin güven aralığıdır: gerçek değeri kapsıyorsa yeşil, kaçırıyorsa kırmızı. Altındaki mavi kutu hesabı adım adım yazar."
+
 #: R/00-table1.R
 msgid "The trend test needs an ordinal grouping variable with at least three groups."
 msgstr "Trend testi en az üç gruplu sıralı bir gruplama değişkeni gerektirir."
@@ -6722,10 +7963,35 @@ msgstr "İki oran farklı olmalıdır."
 msgid "the unexposed"
 msgstr "maruz kalmayanlar"
 
+#: R/saglamlik.b.R
+msgid ""
+"The values of the groups come from these populations; each curve is one "
+"group. The wider a curve, the more the values in that group vary. When the "
+"mean difference is 0 the groups do not really differ, so every “significant” "
+"result is a false alarm. Change the shape, the group sizes and the spreads "
+"in the options panel or with the scenario buttons."
+msgstr "Grupların değerleri bu evrenlerden gelir; her eğri bir gruptur. Eğri ne kadar genişse o gruptaki değerler o kadar çok değişir. Ortalama farkı 0 ise gruplar gerçekte farklı değildir; bu durumda “anlamlı” çıkan her sonuç yanlış alarmdır. Evrenlerin şeklini, grup büyüklüklerini ve yayılımlarını ayar panelinden ya da senaryo düğmeleriyle değiştirebilirsiniz."
+
+#: ornekdagilim/options/showTheory.title
+msgid "Theoretical normal curve on the sampling distribution"
+msgstr "Örnekleme dağılımında kuramsal normal eğri"
+
 #: R/00-secim.R
 #: R/tanimlayici.b.R
 msgid "Theoretical quantiles"
 msgstr "Teorik kantiller"
+
+#: ornekdagilim/options/showTable.title
+#: ornekdagilim/results/values.title
+msgid "Theoretical values"
+msgstr "Kuramsal değerler"
+
+#: R/saglamlik.b.R
+msgid ""
+"There is a true difference of 0.6 SD and 5% of the values are outliers: "
+"outliers inflate the SD, so the t-tests lose power while the rank test keeps "
+"it."
+msgstr "Gerçek fark 0.6 SS ve değerlerin %5'i aykırı: aykırı değerler SS'yi şişirir, t testleri güç kaybeder, sıralama testi ise korur."
 
 #: R/uyumsayisal.b.R
 msgid ""
@@ -6782,6 +8048,41 @@ msgid ""
 "This panel is for numeric outcomes. Use the Comparison of Categorical "
 "Outcome panels for nominal variables."
 msgstr "Bu panel sayısal sonuç değişkenleri içindir. Nominal değişkenler için Kategorik Sonuç Değişkeni Karşılaştırması panellerini kullanın."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"This sample: median = {md}. {level}% CI (order statistics, binomial): x({k}) "
+"to x({k2}) = {lo} to {hi}. Population median = {mu}:"
+msgstr "Bu örneklem: medyan = {md}. %{level} GA (sıra istatistikleri, binom): x({k}) – x({k2}) = {lo} – {hi}. Evren medyanı = {mu}:"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"This sample: p̂ = {count}/{n} = {ph}. {level}% CI (Wilson score) = {lo} to "
+"{hi}. True p = {p}:"
+msgstr "Bu örneklem: p̂ = {count}/{n} = {ph}. %{level} GA (Wilson skor) = {lo} – {hi}. Gerçek p = {p}:"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"This sample: p̂ = {count}/{n} = {ph}. SE = √(p̂(1−p̂)/n) = {se}. {level}% CI "
+"(Wald) = p̂ ± {crit} × SE = {lo} to {hi}. True p = {p}:"
+msgstr "Bu örneklem: p̂ = {count}/{n} = {ph}. SH = √(p̂(1−p̂)/n) = {se}. %{level} GA (Wald) = p̂ ± {crit} × SH = {lo} – {hi}. Gerçek p = {p}:"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"This sample: x̄ = {m}, s = {s}. SE = s/√n = {s}/{sqrtn} = {se}. {level}% CI "
+"= x̄ ± t({df}) × SE = {m} ± {crit} × {se} = {lo} to {hi}. True mean μ = {mu}:"
+msgstr "Bu örneklem: x̄ = {m}, s = {s}. SH = s/√n = {s}/{sqrtn} = {se}. %{level} GA = x̄ ± t({df}) × SH = {m} ± {crit} × {se} = {lo} – {hi}. Gerçek ortalama μ = {mu}:"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"This sample: x̄ = {m}. With σ known, SE = σ/√n = {sigma}/{sqrtn} = {se}. "
+"{level}% CI = x̄ ± z × SE = {m} ± {crit} × {se} = {lo} to {hi}. True mean μ "
+"= {mu}:"
+msgstr "Bu örneklem: x̄ = {m}. σ bilindiği için SH = σ/√n = {sigma}/{sqrtn} = {se}. %{level} GA = x̄ ± z × SH = {m} ± {crit} × {se} = {lo} – {hi}. Gerçek ortalama μ = {mu}:"
+
+#: saglamlik/options/k/three.title
+msgid "Three groups (ANOVA)"
+msgstr "Üç grup (ANOVA)"
 
 #: R/orneklem.b.R
 msgid ""
@@ -6935,6 +8236,10 @@ msgstr "Trimmed ortalama farkı (%20)"
 msgid "Trimmed mean difference (20%): 95% CI of the Yuen test."
 msgstr "Trimmed ortalama farkı (%20): Yuen testinin %95 GA'sı."
 
+#: saglamlik/options/diff.title
+msgid "True mean difference, last − first group (0 = H0 true)"
+msgstr "Gerçek ortalama farkı, son − ilk grup (0 = H0 doğru)"
+
 #: tanisalhesap/options/tn.title
 msgid "True negative (d)"
 msgstr "Doğru negatif (d)"
@@ -6942,6 +8247,19 @@ msgstr "Doğru negatif (d)"
 #: tanisalhesap/options/tp.title
 msgid "True positive (a)"
 msgstr "Doğru pozitif (a)"
+
+#: R/ornekdagilim.b.R
+msgid "true value ± {z} SE"
+msgstr "gerçek değer ± {z} SH"
+
+#: sayisalbagimli/options/outlierMethod/both.title
+#: sayisalbagimli/options/outlierMethod/mz.title
+#: sayisalbagimsiz/options/outlierMethod/both.title
+#: sayisalbagimsiz/options/outlierMethod/mz.title
+#: tanimlayici/options/outlierMethod/both.title
+#: tanimlayici/options/outlierMethod/mz.title
+msgid "Tukey 3×IQR (setting from an earlier version)"
+msgstr "Tukey 3×İKA (önceki sürümden kalan ayar)"
 
 #: R/tanimlayici.b.R
 #: tanimlayici/results/detail.columns.title
@@ -6951,10 +8269,12 @@ msgstr "Tukey biweight"
 #: iliski/options/lang/tr.title
 #: kategorikbagimli/options/lang/tr.title
 #: kategorikbagimsiz/options/lang/tr.title
+#: ornekdagilim/options/lang/tr.title
 #: orneklem/options/lang/tr.title
 #: risk/options/lang/tr.title
 #: riskhesap/options/lang/tr.title
 #: roc/options/lang/tr.title
+#: saglamlik/options/lang/tr.title
 #: sayisalbagimli/options/lang/tr.title
 #: sayisalbagimsiz/options/lang/tr.title
 #: tanimlayici/options/lang/tr.title
@@ -6967,9 +8287,22 @@ msgstr "Tukey biweight"
 msgid "Türkçe"
 msgstr "Türkçe"
 
+#: saglamlik/options/k/two.title
+msgid "Two groups (t-test)"
+msgstr "İki grup (t testi)"
+
 #: sayisalbagimsiz/options/twoGroupTest.title
 msgid "Two groups, parametric"
 msgstr "İki grup, parametrik"
+
+#: R/saglamlik.b.R
+msgid ""
+"Two groups: Welch t when the data are normal or n ≥ 30 per group and there "
+"are no extreme values; Mann-Whitney when n is small and the data are not "
+"normal; a robust test on trimmed means when there are extreme values. Three "
+"or more groups: Welch ANOVA with Games-Howell, Kruskal-Wallis with Dunn, or "
+"robust ANOVA."
+msgstr "İki grup: veri normalse ya da grup başına n ≥ 30 ve aşırı değer yoksa Welch t; n küçük ve veri normal değilse Mann-Whitney; aşırı değer varsa trimmed ortalamalarla robust test. Üç ve daha fazla grup: Games-Howell ile Welch ANOVA, Dunn ile Kruskal-Wallis veya robust ANOVA."
 
 #: orneklem/ui[2][0][0].label
 msgid "Two independent means"
@@ -7047,6 +8380,16 @@ msgstr "Maruz kalmayan, olay var (c)"
 msgid "Unexposed, no event (d)"
 msgstr "Maruz kalmayan, olay yok (d)"
 
+#: R/ornekdagilim.b.R
+#: ornekdagilim/options/shape/uniform.title
+#: saglamlik/options/shape/uniform.title
+msgid "Uniform"
+msgstr "Düzgün"
+
+#: R/saglamlik.b.R
+msgid "Uniform population"
+msgstr "Düzgün evren"
+
 #: R/tanimlayici.b.R
 msgid ""
 "Univariable odds ratios with 95% confidence intervals were estimated with "
@@ -7123,6 +8466,7 @@ msgstr "Geçerli %: eksik olmayan değerlere göre; toplam %: eksikler dahil tü
 #: iliski/results/pairs.template/outliers.columns.title
 #: kategorikbagimli/results/test.columns.title
 #: kategorikbagimsiz/results/deps.template/test.columns.title
+#: ornekdagilim/results/values.columns.title
 #: orneklem/results/inputs.columns.title
 #: risk/results/exposures.template/measures.columns.title
 #: riskhesap/results/measures.columns.title
@@ -7201,6 +8545,10 @@ msgstr "Değişken 2"
 msgid "Variable 2 is normally distributed"
 msgstr "Değişken 2 normal dağılıyor"
 
+#: ornekdagilim/options/varName.title
+msgid "Variable name"
+msgstr "Değişken adı"
+
 #: R/veriseti.b.R
 msgid ""
 "Variable names that differ only in upper / lower case: {v}; check whether "
@@ -7265,6 +8613,18 @@ msgstr "Varyans"
 msgid "Variance homogeneity"
 msgstr "Varyans homojenliği"
 
+#: R/saglamlik.b.R
+msgid ""
+"Very skewed data with 8 cases per group: compare the false alarm rates of "
+"the ANOVAs and Kruskal-Wallis."
+msgstr "Grup başına 8 vakayla çok çarpık veri: ANOVA'ların ve Kruskal-Wallis'in yanlış alarm oranlarını karşılaştırın."
+
+#: R/saglamlik.b.R
+msgid ""
+"Very skewed data with 8 cases per group: compare the false alarm rates of "
+"the t-tests and the rank test."
+msgstr "Grup başına 8 vakayla çok çarpık veri: t testlerinin ve sıralama testinin yanlış alarm oranlarını karşılaştırın."
+
 #: tanimlayici/options/plotViolin.title
 msgid "Violin"
 msgstr "Keman"
@@ -7281,6 +8641,10 @@ msgstr "Görsel kontrol: büyük olasılıkla evet"
 #: riskhesap/options/rdMethod/wald.title
 msgid "Wald"
 msgstr "Wald"
+
+#: ornekdagilim/options/propCI/wald.title
+msgid "Wald (p̂ ± z·SE)"
+msgstr "Wald (p̂ ± z·SH)"
 
 #: R/decision.R
 msgid "walrus module ▸ Robust ANOVA (or the result below)"
@@ -7311,6 +8675,10 @@ msgstr "Ağırlıklı kappa (karesel)"
 msgid "Weights"
 msgstr "Ağırlıklar"
 
+#: R/saglamlik.b.R
+msgid "Welch ANOVA"
+msgstr "Welch ANOVA"
+
 #: sayisalbagimsiz/options/twoGroupTest/welch.title
 msgid "Welch t-test (recommended)"
 msgstr "Welch t testi (önerilen)"
@@ -7324,6 +8692,10 @@ msgstr "Welch ANOVA"
 msgid "Welch's ANOVA + Games-Howell post-hoc"
 msgstr "Welch ANOVA + Games-Howell post-hoc"
 
+#: R/00-secim.R
+msgid "Welch’s ANOVA not computable: a group has no variation."
+msgstr "Welch ANOVA hesaplanamadı: bir grupta değişkenlik yok."
+
 #: R/decision.R
 msgid "Welch’s correction is applied regardless of the homogeneity of variances."
 msgstr "Welch düzeltmesi varyansların homojenliğinden bağımsız olarak uygulanır."
@@ -7334,9 +8706,44 @@ msgstr "Welch düzeltmesi varyansların homojenliğinden bağımsız olarak uygu
 msgid "Welch's t-test"
 msgstr "Welch t testi"
 
+#: R/saglamlik.b.R
+msgid ""
+"Welch's t-test (and Welch's ANOVA) estimates the variance of each group "
+"separately and corrects the degrees of freedom. It keeps α when the "
+"variances differ and loses almost nothing when they are equal, which is why "
+"it is the default in the Akamedika decision rules."
+msgstr "Welch t testi (ve Welch ANOVA) her grubun varyansını ayrı kestirir ve serbestlik derecesini düzeltir. Varyanslar farklıyken α'yı korur, eşitken neredeyse hiçbir şey kaybetmez; Akamedika karar kurallarında varsayılan olmasının nedeni budur."
+
 #: R/decision.R
 msgid "Welch’s t-test does not assume equal variances (recommended default)"
 msgstr "Welch t testi varyansların eşitliğini varsaymaz (önerilen varsayılan)"
+
+#: R/saglamlik.b.R
+msgid "Welch's test"
+msgstr "Welch testi"
+
+#: R/00-secim.R
+msgid "Welch’s test not computable: the groups have no variation."
+msgstr "Welch testi hesaplanamadı: gruplarda değişkenlik yok."
+
+#: R/ornekdagilim.b.R
+msgid "What does a {level}% confidence interval mean?"
+msgstr "%{level} güven aralığı ne demektir?"
+
+#: R/ornekdagilim.b.R
+#: R/saglamlik.b.R
+msgid "What does this panel show?"
+msgstr "Bu panel ne gösteriyor?"
+
+#: R/saglamlik.b.R
+msgid "What is robustness?"
+msgstr "Robustluk nedir?"
+
+#: R/saglamlik.b.R
+msgid ""
+"When H0 is true every p value is equally likely, so the bars should follow "
+"the dashed line; a tall first bar means too many false alarms."
+msgstr "H0 doğruyken her p değeri eşit olasılıklıdır, bu yüzden sütunlar kesikli çizgiyi izlemelidir; yüksek bir ilk sütun çok fazla yanlış alarm demektir."
 
 #: tanimlayici/results/detail.columns.title
 msgid "Wilcoxon p"
@@ -7356,6 +8763,10 @@ msgstr "Wilcoxon işaretli sıralar testi"
 #: tanisalhesap/options/ciMethod/wilson.title
 msgid "Wilson"
 msgstr "Wilson"
+
+#: ornekdagilim/options/propCI/wilson.title
+msgid "Wilson score"
+msgstr "Wilson skor"
 
 #: tanimlayici/options/detWins.title
 #: tanimlayici/results/detail.columns.title
@@ -7379,14 +8790,76 @@ msgstr "Eşleştirilen (isteğe bağlı)"
 #: R/testsihirbaz.b.R
 msgid ""
 "With 3 or more groups, follow a significant result with pairwise comparisons "
-"and Bonferroni correction."
-msgstr "3 veya daha fazla grupta anlamlı sonucu Bonferroni düzeltmeli ikili karşılaştırmalarla izleyin."
+"and Holm correction."
+msgstr "3 ve daha çok grupta anlamlı sonucun ardından ikili karşılaştırmaları Holm düzeltmesiyle yapın."
+
+#: R/diagshared.R
+msgid ""
+"With a zero cell the LR or the diagnostic odds ratio is zero or infinite and "
+"has no confidence interval; adding 0.5 to every cell (Haldane-Anscombe "
+"correction) gives a finite value and interval. Its size depends on the added "
+"0.5 and is approximate: base the interpretation on the width of the "
+"confidence interval."
+msgstr "Sıfır hücrede LR ya da tanısal odds oranı sıfır ya da sonsuz çıkar ve güven aralığı hesaplanamaz; her hücreye 0,5 eklemek (Haldane–Anscombe düzeltmesi) sonlu bir değer ve aralık verir. Büyüklüğü eklenen 0,5'e bağlıdır ve yaklaşıktır: yorumu güven aralığının genişliğine dayandırın."
+
+#: R/saglamlik.b.R
+msgid ""
+"With equal n and clearly different spreads, classic ANOVA and Kruskal-Wallis "
+"both give somewhat more false alarms than α; only Welch ANOVA keeps α."
+msgstr "n'ler eşit ve yayılımlar belirgin biçimde farklıyken klasik ANOVA da Kruskal-Wallis de α'dan biraz fazla yanlış alarm verir; α'yı yalnız Welch ANOVA korur."
+
+#: R/saglamlik.b.R
+msgid "With equal n and unequal variances, compare Student t with Mann-Whitney."
+msgstr "n'ler eşit, varyanslar farklıyken Student t ile Mann-Whitney'i karşılaştırın."
+
+#: R/saglamlik.b.R
+msgid ""
+"With equal n Student t tolerates unequal variances fairly well. The false "
+"alarm rate of Mann-Whitney rises somewhat, because it compares whole "
+"distributions, not means; the larger the difference in spread, the stronger "
+"the effect."
+msgstr "n'ler eşitken Student t eşit olmayan varyanslara oldukça robusttur. Mann-Whitney'in yanlış alarm oranı biraz artar, çünkü ortalamaları değil dağılımların bütününü karşılaştırır; yayılım farkı büyüdükçe etki güçlenir."
 
 #: R/veriseti.b.R
 msgid ""
 "With many variables the result depends on which variables are tested; for a "
 "decision, look at the variables of the planned analysis."
 msgstr "Çok değişken olduğunda sonuç, test edilen değişkenlere bağlıdır; karar için planlanan analizin değişkenlerine bakın."
+
+#: R/saglamlik.b.R
+msgid ""
+"With moderate n the t-test keeps α even for skewed data (central limit "
+"theorem); with very skewed data and small n it can become conservative. "
+"Outliers inflate the SD, so the t-test loses power, while rank tests and "
+"robust tests on trimmed means keep it."
+msgstr "Orta büyüklükte n ile t testi çarpık veride bile α'yı korur (merkezi limit teoremi); çok çarpık veri ve küçük n'de tutucu olabilir. Aykırı değerler SS'yi şişirir; t testi güç kaybeder, sıralama testleri ve trimmed ortalamalarla robust testler ise gücü korur."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"With n < 10 the SE of the median above is a large-n approximation, so the "
+"share inside the band can differ from {level}%."
+msgstr "n < 10 iken yukarıdaki medyan SH'si büyük n yaklaşımıdır; bu yüzden bandın içinde kalan oran %{level} değerinden farklı olabilir."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"With n = {n} no order-statistic interval reaches {level}%: the range "
+"(smallest to largest value) is used, which contains the median in {cov}% of "
+"samples."
+msgstr "n = {n} ile hiçbir sıra istatistiği aralığı %{level}'e ulaşmaz: en küçük ile en büyük değer arası kullanılır; bu aralık medyanı örneklemlerin %{cov}'inde içerir."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"With n = 5, compare the coverage of the t interval (σ unknown) with that of "
+"the z interval (σ known). Why does the t interval need a larger critical "
+"value?"
+msgstr "n = 5 ile t aralığının (σ bilinmiyor) kapsamasını z aralığınınkiyle (σ biliniyor) karşılaştırın. t aralığı neden daha büyük bir kritik değere ihtiyaç duyar?"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"With p̂ = 0 (or 1) the Wald SE is 0 and the interval shrinks to a single "
+"point, so it cannot contain p. This is why the Wald interval fails with "
+"small samples and rare events; compare with the Wilson interval."
+msgstr "p̂ = 0 (veya 1) olduğunda Wald SH'si 0 olur ve aralık tek bir noktaya küçülür; bu yüzden p'yi içeremez. Wald aralığının küçük örneklemlerde ve nadir olaylarda başarısız olmasının nedeni budur; Wilson aralığıyla karşılaştırın."
 
 #: R/00-table1.R
 msgid "within columns"
@@ -7399,6 +8872,12 @@ msgstr "satır içidir"
 #: tanimlayici/options/table1Html.title
 msgid "Word-ready table"
 msgstr "Word’e hazır tablo"
+
+#: R/ornekdagilim.b.R
+msgid ""
+"Wrong: “the true mean lies in this interval with 95% probability.” Right: "
+"“intervals constructed in this way contain the true mean in 95% of samples.”"
+msgstr "Yanlış: “gerçek ortalama %95 olasılıkla bu aralıktadır.” Doğru: “bu yolla oluşturulan aralıklar örneklemlerin %95'inde gerçek ortalamayı içerir.”"
 
 #: iliski/options/plotXAngle.title
 #: kategorikbagimli/options/plotXAngle.title
@@ -7461,6 +8940,10 @@ msgstr "Youden indeksi (J)"
 msgid "Yuen test on trimmed means (20%)"
 msgstr "Trimmed ortalamalarla Yuen testi (%20)"
 
+#: R/ornekdagilim.b.R
+msgid "z ({level}%)"
+msgstr "z (%{level})"
+
 #: R/tanimlayici.b.R
 msgid ""
 "z = statistic / SE; |z| > 1.96 (n < 50) or > 3.29 (n 50–300) suggests "
@@ -7485,6 +8968,10 @@ msgstr "Sıfır"
 msgid "Zeros, negatives"
 msgstr "Sıfır, negatif"
 
+#: R/ornekdagilim.b.R
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
 #: R/00-secim.R
 msgid "ε²: 0.01 small, 0.08 medium, 0.26 large effect."
 msgstr "ε²: 0,01 küçük, 0,08 orta, 0,26 büyük etki."
@@ -7492,3 +8979,18 @@ msgstr "ε²: 0,01 küçük, 0,08 orta, 0,26 büyük etki."
 #: R/00-secim.R
 msgid "η² (partial η²): 0.01 small, 0.06 medium, 0.14 large effect."
 msgstr "η² (kısmi η²): 0,01 küçük, 0,06 orta, 0,14 büyük etki."
+
+#: R/ornekdagilim.b.R
+msgid ""
+"σ is almost never known, so the SE is estimated with s/√n and the critical "
+"value comes from the t distribution with n − 1 degrees of freedom. For small "
+"samples t is larger than z (t(4) = {t4}, z = {z}), giving wider intervals."
+msgstr "σ neredeyse hiçbir zaman bilinmez; bu yüzden SH s/√n ile kestirilir ve kritik değer n − 1 serbestlik dereceli t dağılımından alınır. Küçük örneklemlerde t, z'den büyüktür (t(4) = {t4}, z = {z}) ve aralıklar daha geniş olur."
+
+#: ornekdagilim/options/ciMethod/z.title
+msgid "σ known: z, σ/√n"
+msgstr "σ biliniyor: z, σ/√n"
+
+#: ornekdagilim/options/ciMethod/t.title
+msgid "σ unknown: t distribution, s/√n"
+msgstr "σ bilinmiyor: t dağılımı, s/√n"

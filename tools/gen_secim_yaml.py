@@ -51,9 +51,10 @@ RULES = '''
       min: 0.001
       max: 0.5
 ''' + listopt('outlierMethod', 'Extreme values',
-              [('both', '3×IQR or modified Z > 3.5'), ('iqr', 'Box plot 3×IQR'), ('mz', 'Modified Z > 3.5'),
-               ('none', 'Do not check')], 'both')
-PADJ = listopt('padjust', 'p-value correction', [('bonferroni', 'Bonferroni'), ('holm', 'Holm')], 'bonferroni')
+              [('iqr', 'Box plot 3×IQR (Tukey)'), ('none', 'Do not check'),
+               # values of earlier versions stay valid so that saved analyses still open; they now mean Tukey
+               ('both', 'Tukey 3×IQR (setting from an earlier version)'), ('mz', 'Tukey 3×IQR (setting from an earlier version)')], 'iqr')
+PADJ = listopt('padjust', 'p-value correction', [('bonferroni', 'Bonferroni'), ('holm', 'Holm')], 'holm')
 TWO = listopt('twoGroupTest', 'Two groups, parametric',
               [('welch', 'Welch t-test (recommended)'), ('levene', 'Student or Welch by Levene')], 'welch')
 MULTI = listopt('multiNonpar', '3+ groups, non-parametric',
@@ -454,11 +455,8 @@ items:
         - name: tukey
           title: Box plot (Tukey)
           type: text
-        - name: z
-          title: Z
-          type: number
-        - name: mz
-          title: Modified Z
+        - name: dist
+          title: Distance (×IQR)
           type: number
 '''
     if multi:

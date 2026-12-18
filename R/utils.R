@@ -19,9 +19,9 @@ akmSeries <- c("#29ABE2", "#E8505B", "#2E9E5B", "#F2A541", "#7B61FF", "#1B1F3B")
 # Descriptives, normality and extreme values
 # ---------------------------------------------------------------------------
 
-# SPSS-compatible (weighted average, type 6) quartiles, as used in the courses
-akmQuartiles <- function(x) {
-    stats::quantile(x, c(0.25, 0.5, 0.75), type = 6, names = FALSE)
+# Quartiles by linear interpolation (type 7, as in jamovi and R; course decision 2026-11-01)
+akmQuartiles <- function(x, type = 7) {
+    stats::quantile(x, c(0.25, 0.5, 0.75), type = type, names = FALSE)
 }
 
 akmShapiro <- function(x) {
@@ -32,27 +32,18 @@ akmShapiro <- function(x) {
     c(W = unname(r$statistic), p = r$p.value)
 }
 
-# Extreme values as taught in the course: beyond 3 IQR from the box edges
-# (SPSS box plot '*') and/or modified Z-score > 3.5 (Iglewicz & Hoaglin).
-akmExtremeFlags <- function(x, method = "both", zCut = 3.5, k = 3) {
+# Extreme values as taught in the course (Tukey box plot, SPSS '*'):
+# beyond k x IQR (default 3) from the box edges. Any method other than
+# "none" (including legacy "both"/"mz" from saved analyses) uses this rule.
+akmExtremeFlags <- function(x, method = "iqr", k = 3, type = 7) {
     ok <- is.finite(x)
     flag <- rep(FALSE, length(x))
-    if (method == "none" || sum(ok) < 3)
+    if (identical(method, "none") || sum(ok) < 3)
         return(flag)
     v <- x[ok]
-    q <- akmQuartiles(v)
+    q <- akmQuartiles(v, type)
     iqr <- q[3] - q[1]
-    iqrFlag <- v < q[1] - k * iqr | v > q[3] + k * iqr
-    med <- q[2]
-    mad <- stats::median(abs(v - med))
-    if (mad > 0) {
-        mz <- 0.6745 * (v - med) / mad
-    } else {
-        meanAD <- mean(abs(v - med))
-        mz <- if (meanAD > 0) (v - med) / (1.253314 * meanAD) else rep(0, length(v))
-    }
-    mzFlag <- abs(mz) > zCut
-    flag[ok] <- switch(method, both = iqrFlag | mzFlag, iqr = iqrFlag, mz = mzFlag)
+    flag[ok] <- v < q[1] - k * iqr | v > q[3] + k * iqr
     flag
 }
 
@@ -96,7 +87,7 @@ akmGamesHowell <- function(y, g) {
 }
 
 # Dunn's test after Kruskal-Wallis (tie corrected; identical to SPSS pairwise)
-akmDunnKW <- function(y, g, adjust = "bonferroni") {
+akmDunnKW <- function(y, g, adjust = "holm") {
     g <- droplevels(as.factor(g))
     lv <- levels(g)
     N <- length(y)
@@ -117,7 +108,7 @@ akmDunnKW <- function(y, g, adjust = "bonferroni") {
 }
 
 # Pairwise comparisons after Friedman: mean rank differences (SPSS style)
-akmDunnFriedman <- function(Y, adjust = "bonferroni") {
+akmDunnFriedman <- function(Y, adjust = "holm") {
     k <- ncol(Y)
     n <- nrow(Y)
     R <- t(apply(Y, 1, rank))
@@ -135,7 +126,7 @@ akmDunnFriedman <- function(Y, adjust = "bonferroni") {
     out
 }
 
-akmPairedWilcoxon <- function(Y, adjust = "bonferroni") {
+akmPairedWilcoxon <- function(Y, adjust = "holm") {
     lv <- colnames(Y)
     rows <- lapply(akmPairs(lv), function(ij) {
         a <- Y[, ij[1]]; b <- Y[, ij[2]]
@@ -149,7 +140,7 @@ akmPairedWilcoxon <- function(Y, adjust = "bonferroni") {
     out
 }
 
-akmPairedT <- function(Y, adjust = "bonferroni") {
+akmPairedT <- function(Y, adjust = "holm") {
     lv <- colnames(Y)
     rows <- lapply(akmPairs(lv), function(ij) {
         tt <- stats::t.test(Y[, ij[1]], Y[, ij[2]], paired = TRUE)
@@ -198,7 +189,7 @@ akmT1way <- function(y, g, tr = 0.2) {
 }
 
 # Pairwise Yuen tests on trimmed means (as in WRS2::lincon)
-akmYuenPairs <- function(y, g, tr = 0.2, adjust = "bonferroni") {
+akmYuenPairs <- function(y, g, tr = 0.2, adjust = "holm") {
     g <- droplevels(as.factor(g))
     x <- split(y, g)
     lv <- names(x)
@@ -221,7 +212,7 @@ akmYuenPairs <- function(y, g, tr = 0.2, adjust = "bonferroni") {
     out
 }
 
-# One-way repeated measures ANOVA with Greenhouse-Geisser correction
+# One-way repeated measures ANOVA; Greenhouse-Geisser (ε < 0.75) or Huynh-Feldt correction
 akmRmAnova <- function(Y) {
     n <- nrow(Y)
     k <- ncol(Y)
@@ -236,6 +227,9 @@ akmRmAnova <- function(Y) {
     M <- t(C) %*% stats::cov(Y) %*% C
     eps <- sum(diag(M))^2 / ((k - 1) * sum(M^2))
     eps <- min(1, eps)
+    hf <- min(1, (n * (k - 1) * eps - 2) / ((k - 1) * (n - 1 - (k - 1) * eps)))
+    if (!is.finite(hf) || hf < eps)   # tiny n: HF is undefined, fall back to GG
+        hf <- eps
     mauchlyP <- NA_real_
     if (k > 2 && n > k) {
         mauchlyP <- tryCatch(
@@ -246,6 +240,8 @@ akmRmAnova <- function(Y) {
          p = stats::pf(Fv, df1, df2, lower.tail = FALSE),
          eps = eps, df1GG = df1 * eps, df2GG = df2 * eps,
          pGG = stats::pf(Fv, df1 * eps, df2 * eps, lower.tail = FALSE),
+         epsHF = hf, pHF = stats::pf(Fv, df1 * hf, df2 * hf, lower.tail = FALSE),
+         useGG = eps < 0.75,   # Girden 1992: ε < 0,75 → Greenhouse-Geisser, aksi hâlde Huynh-Feldt
          eta2p = ssTime / (ssTime + ssErr), mauchlyP = mauchlyP)
 }
 
@@ -255,11 +251,12 @@ akmCochranQ <- function(X) {
     Ri <- rowSums(X)
     N <- sum(X)
     den <- k * N - sum(Ri^2)
-    Q <- if (den > 0) (k - 1) * (k * sum(Cj^2) - N^2) / den else NA_real_
+    # den = 0: no case changed between the measurements, so Q = 0 (no difference)
+    Q <- if (den > 0) (k - 1) * (k * sum(Cj^2) - N^2) / den else 0
     list(Q = Q, df = k - 1, p = stats::pchisq(Q, k - 1, lower.tail = FALSE))
 }
 
-akmPairwiseMcNemar <- function(X, adjust = "bonferroni") {
+akmPairwiseMcNemar <- function(X, adjust = "holm") {
     lv <- colnames(X)
     rows <- lapply(akmPairs(lv), function(ij) {
         tab <- table(factor(X[, ij[1]], levels = 0:1), factor(X[, ij[2]], levels = 0:1))
@@ -274,8 +271,8 @@ akmPairwiseMcNemar <- function(X, adjust = "bonferroni") {
     out
 }
 
-# Pairwise 2 x C chi-square tests between groups (course: Bonferroni)
-akmPairwiseChisq <- function(dep, group, adjust = "bonferroni") {
+# Pairwise 2 x C chi-square tests between groups (Yates when the table is 2 x 2; course: Holm)
+akmPairwiseChisq <- function(dep, group, adjust = "holm") {
     group <- droplevels(as.factor(group))
     lv <- levels(group)
     rows <- lapply(akmPairs(lv), function(ij) {
@@ -284,7 +281,11 @@ akmPairwiseChisq <- function(dep, group, adjust = "bonferroni") {
         if (ncol(tab) < 2)
             return(data.frame(g1 = lv[ij[1]], g2 = lv[ij[2]], diff = NA_real_,
                               stat = NA_real_, df = NA_real_, p = 1))
-        ch <- suppressWarnings(stats::chisq.test(tab, correct = FALSE))
+        # same rule as the main test: Fisher when the expected counts are small (audit 17.12.2026)
+        if (akmNeedsExact(tab))
+            return(data.frame(g1 = lv[ij[1]], g2 = lv[ij[2]], diff = NA_real_,
+                              stat = NA_real_, df = NA_real_, p = akmTablePExact(tab)))
+        ch <- suppressWarnings(stats::chisq.test(tab, correct = TRUE))   # 2×2 ikili karşılaştırma: Yates
         data.frame(g1 = lv[ij[1]], g2 = lv[ij[2]], diff = NA_real_,
                    stat = unname(ch$statistic), df = unname(ch$parameter), p = ch$p.value)
     })
@@ -319,7 +320,8 @@ akmPropCI <- function(x, n, method = "exact", level = 0.95) {
         den <- 1 + z^2 / n
         cen <- (p + z^2 / (2 * n)) / den
         half <- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / den
-        return(c(p, max(0, cen - half), min(1, cen + half)))
+        # x = 0 and x = n: the limits are exactly 0 and 1 (not 1e-17 from rounding)
+        return(c(p, if (x == 0) 0 else max(0, cen - half), if (x == n) 1 else min(1, cen + half)))
     }
     lo <- if (x == 0) 0 else stats::qbeta(a / 2, x, n - x + 1)
     hi <- if (x == n) 1 else stats::qbeta(1 - a / 2, x + 1, n - x)
@@ -348,21 +350,26 @@ akmDiagMetrics <- function(a, b, c, d, method = "exact", level = 0.95, prev = NU
     dor <- (A * D) / (B * C)
     dorSE <- sqrt(1 / A + 1 / B + 1 / C + 1 / D)
 
+    # uncorrected Se and Sp: predictive values at a given prevalence and post-test
+    # probabilities must agree with the sensitivity and specificity shown (0.4.41)
+    se0 <- a / (a + c); sp0 <- d / (b + d)
+    lrpRaw <- se0 / (1 - sp0); lrnRaw <- (1 - se0) / sp0
     if (is.null(prev)) {
         ppv <- akmPropCI(a, a + b, method, level)
         npv <- akmPropCI(d, c + d, method, level)
     } else {
-        # Mercaldo et al. (2007) logit intervals for a given prevalence
+        # Mercaldo et al. (2007) logit intervals for a given prevalence; the estimate
+        # uses the raw Se/Sp, the interval the zero-corrected ones
         P <- prev
-        ppvE <- seR * P / (seR * P + (1 - spR) * (1 - P))
-        npvE <- spR * (1 - P) / ((1 - seR) * P + spR * (1 - P))
+        ppvE <- se0 * P / (se0 * P + (1 - sp0) * (1 - P))
+        npvE <- sp0 * (1 - P) / ((1 - se0) * P + sp0 * (1 - P))
         lp <- log(P * seR / ((1 - P) * (1 - spR)))
         vp <- ((1 - seR) / seR) / (A + C) + (spR / (1 - spR)) / (B + D)
         ln <- log((1 - P) * spR / (P * (1 - seR)))
         vn <- (seR / (1 - seR)) / (A + C) + ((1 - spR) / spR) / (B + D)
         ilogit <- function(x) 1 / (1 + exp(-x))
-        ppv <- c(ppvE, ilogit(lp - z * sqrt(vp)), ilogit(lp + z * sqrt(vp)))
-        npv <- c(npvE, ilogit(ln - z * sqrt(vn)), ilogit(ln + z * sqrt(vn)))
+        ppv <- c(ppvE, min(ppvE, ilogit(lp - z * sqrt(vp))), max(ppvE, ilogit(lp + z * sqrt(vp))))
+        npv <- c(npvE, min(npvE, ilogit(ln - z * sqrt(vn))), max(npvE, ilogit(ln + z * sqrt(vn))))
     }
 
     J <- se[1] + sp[1] - 1
@@ -386,6 +393,7 @@ akmDiagMetrics <- function(a, b, c, d, method = "exact", level = 0.95, prev = NU
         dor = c(dor, exp(log(dor) - z * dorSE), exp(log(dor) + z * dorSE)),
         youden = c(J, max(-1, J - z * jSE), min(1, J + z * jSE)),
         prev = pv,
+        lrpRaw = lrpRaw, lrnRaw = lrnRaw,
         zeroCorrected = cc > 0)
 }
 
@@ -455,15 +463,19 @@ akmOptimalCut <- function(coords, method = "youden", target = 0.9) {
     i <- switch(method,
         youden = which.max(coords$youden),
         closest = which.min(coords$dist),
+        # ties broken by the other measure, so that a dominated point is never chosen
         sens = {
-            ok <- which(coords$sens >= target)
-            if (length(ok) == 0) which.max(coords$sens) else ok[which.max(coords$spec[ok])]
+            ok <- which(coords$sens >= target - 1e-12)
+            if (length(ok) == 0) order(-coords$sens, -coords$spec)[1] else ok[order(-coords$spec[ok], -coords$sens[ok])][1]
         },
         spec = {
-            ok <- which(coords$spec >= target)
-            if (length(ok) == 0) which.max(coords$spec) else ok[which.max(coords$sens[ok])]
+            ok <- which(coords$spec >= target - 1e-12)
+            if (length(ok) == 0) order(-coords$spec, -coords$sens)[1] else ok[order(-coords$sens[ok], -coords$spec[ok])][1]
         })
-    coords[i, ]
+    out <- coords[i, ]
+    attr(out, "reached") <- !(method == "sens" && max(coords$sens) < target - 1e-12) &&
+                            !(method == "spec" && max(coords$spec) < target - 1e-12)
+    out
 }
 
 # ---------------------------------------------------------------------------
@@ -646,11 +658,11 @@ akmGroupP <- function(code, y, g) {
     p <- tryCatch(switch(code,
         ttest_welch = stats::t.test(y ~ g, var.equal = FALSE)$p.value,
         ttest_student = stats::t.test(y ~ g, var.equal = TRUE)$p.value,
-        mwu = suppressWarnings(stats::wilcox.test(y ~ g))$p.value,
+        mwu = suppressWarnings(stats::wilcox.test(y ~ g, exact = FALSE))$p.value,   # as in the comparison panel
         anova_welch = stats::oneway.test(y ~ g, var.equal = FALSE)$p.value,
         kw = stats::kruskal.test(y ~ g)$p.value,
         robust = akmT1way(y, g)$p,
-        chisq = suppressWarnings(stats::chisq.test(table(g, y), correct = FALSE))$p.value,
+        chisq = suppressWarnings(stats::chisq.test(table(g, y), correct = TRUE))$p.value,   # Yates only in 2x2
         fisher = stats::fisher.test(table(g, y))$p.value,
         fisher_rxc = tryCatch(stats::fisher.test(table(g, y), workspace = 2e7)$p.value,
             error = function(e) {
@@ -739,31 +751,32 @@ akmDagostino <- function(x) {
     c(stat = K2, p = stats::pchisq(K2, 2, lower.tail = FALSE))
 }
 
-# Values beyond the Tukey fences (1.5 and 3 x IQR) or with large Z scores
-akmOutlierTable <- function(x, rows) {
+# Values beyond the Tukey fences: outlier 1.5-3 x IQR ('o'), extreme > 3 x IQR ('*').
+# dist = distance from the nearer box edge in IQR units.
+akmOutlierTable <- function(x, rows, type = 7) {
     ok <- is.finite(x)
     v <- x[ok]
     rows <- rows[ok]
     if (length(v) < 3)
         return(NULL)
-    q <- akmQuartiles(v)
+    q <- akmQuartiles(v, type)
     iqr <- q[3] - q[1]
-    z <- if (stats::sd(v) > 0) (v - mean(v)) / stats::sd(v) else rep(0, length(v))
     med <- q[2]
-    mad <- stats::median(abs(v - med))
-    mz <- if (mad > 0) 0.6745 * (v - med) / mad else {
-        meanAD <- mean(abs(v - med))
-        if (meanAD > 0) (v - med) / (1.253314 * meanAD) else rep(0, length(v))
-    }
+    d <- ifelse(v > q[3], v - q[3], ifelse(v < q[1], q[1] - v, 0))
+    dist <- if (iqr > 0) d / iqr else ifelse(d > 0, Inf, 0)
+    # the same fence comparisons as akmExtremeFlags, so the list and the count agree at a fence
     tukey <- ifelse(v < q[1] - 3 * iqr | v > q[3] + 3 * iqr, "extreme",
              ifelse(v < q[1] - 1.5 * iqr | v > q[3] + 1.5 * iqr, "outlier", "none"))
-    flag <- tukey != "none" | abs(z) > 3 | abs(mz) > 3.5
+    flag <- tukey != "none"
     if (!any(flag))
         return(data.frame())
-    out <- data.frame(row = rows[flag], value = v[flag], z = z[flag], mz = mz[flag],
+    out <- data.frame(row = rows[flag], value = v[flag], dist = dist[flag],
                       tukey = tukey[flag], side = ifelse(v[flag] > med, "above", "below"),
                       stringsAsFactors = FALSE)
-    out[order(-abs(out$mz), -abs(out$z)), ]
+    out <- out[order(-out$dist), ]
+    # IQR = 0: the distance has no IQR units; Inf is kept only for the ordering
+    out$dist[!is.finite(out$dist)] <- NA
+    out
 }
 
 # ---------------------------------------------------------------------------
@@ -789,19 +802,32 @@ akmRiskMeasures <- function(a, b, c, d, level = 0.95, rdMethod = "newcombe") {
         c(rd - sqrt((r1 - w1[2])^2 + (w0[3] - r0)^2),
           rd + sqrt((w1[3] - r1)^2 + (r0 - w0[2])^2))
     }
+    # a Wald interval can leave [-1, 1]; a risk difference cannot
+    rdCI <- c(max(-1, rdCI[1]), min(1, rdCI[2]))
+    # zero cells (0.4.41): 0.5 only where the ratio needs it. The RR is defined
+    # whenever both groups have events; the OR needs it for any zero cell.
+    ccR <- if (a == 0 || c == 0) 0.5 else 0
     cc <- if (min(a, b, c, d) == 0) 0.5 else 0
+    rr <- ((a + ccR) / (a + b + 2 * ccR)) / ((c + ccR) / (c + d + 2 * ccR))
+    rrSE <- sqrt(1 / (a + ccR) - 1 / (a + b + 2 * ccR) + 1 / (c + ccR) - 1 / (c + d + 2 * ccR))
     A <- a + cc; B <- b + cc; C <- c + cc; D <- d + cc
-    rr <- (A / (A + B)) / (C / (C + D))
-    rrSE <- sqrt(1 / A - 1 / (A + B) + 1 / C - 1 / (C + D))
     or <- (A * D) / (B * C)
     orSE <- sqrt(1 / A + 1 / B + 1 / C + 1 / D)
+    # no events at all, or events in everyone (audit B5): the outcome does not vary,
+    # so no ratio can be estimated; only the risks and their difference remain
+    noContrast <- (a + c == 0) || (b + d == 0)
+    if (noContrast) {
+        rr <- or <- NA_real_; rrSE <- orSE <- NA_real_
+        ccR <- cc <- 0
+    }
     list(n1 = n1, n0 = n0,
          r1 = w1, r0 = w0,
          rd = c(rd, rdCI),
          rr = c(rr, exp(log(rr) - z * rrSE), exp(log(rr) + z * rrSE)),
          or = c(or, exp(log(or) - z * orSE), exp(log(or) + z * orSE)),
          odds1 = A / B, odds0 = C / D,
-         zeroCorrected = cc > 0)
+         rrCorrected = ccR > 0, orCorrected = cc > 0,
+         zeroCorrected = ccR > 0 || cc > 0, noContrast = noContrast)
 }
 
 # Number needed to treat (Altman 1998). `harmful`: the event is undesirable.
@@ -948,23 +974,29 @@ akmICC <- function(Y, level = 0.95) {
 # Bland & Altman (1986, 1999): bias, limits of agreement and their CIs
 akmBlandAltman <- function(x1, x2, level = 0.95, percent = FALSE) {
     ok <- is.finite(x1) & is.finite(x2)
+    zeroMean <- if (percent) sum(ok & (x1 + x2) == 0) else 0
+    if (percent) ok <- ok & (x1 + x2) != 0          # percentage of a mean of 0 is undefined
     x1 <- x1[ok]; x2 <- x2[ok]
     m <- (x1 + x2) / 2
     d <- if (percent) 100 * (x1 - x2) / m else x1 - x2
     n <- length(d)
+    nDropped <- zeroMean
     bias <- mean(d)
     s <- stats::sd(d)
-    z <- stats::qnorm(1 - (1 - level) / 2)
+    # limits of agreement are always mean ± 1.96 SD (Bland & Altman); `level` sets
+    # only the confidence intervals of the bias and of the limits
+    z <- stats::qnorm(0.975)
     tq <- stats::qt(1 - (1 - level) / 2, n - 1)
     seB <- s / sqrt(n)
     seL <- sqrt(3 * s^2 / n)
     lo <- bias - z * s
     hi <- bias + z * s
     fit <- stats::lm(d ~ m)
-    cf <- summary(fit)$coefficients
-    list(n = n, mean = m, diff = d, bias = c(bias, bias - tq * seB, bias + tq * seB), sd = s,
+    cf <- suppressWarnings(summary(fit)$coefficients)
+    if (nrow(cf) < 2) cf <- rbind(cf, c(NA, NA, NA, NA))
+    list(n = n, nDropped = nDropped, mean = m, diff = d, bias = c(bias, bias - tq * seB, bias + tq * seB), sd = s,
          loa_lo = c(lo, lo - tq * seL, lo + tq * seL), loa_hi = c(hi, hi - tq * seL, hi + tq * seL),
-         biasP = stats::t.test(d)$p.value,
+         biasP = if (isTRUE(s > 0)) 2 * stats::pt(-abs(bias / (s / sqrt(n))), n - 1) else if (bias == 0) NA_real_ else 0,
          slope = cf[2, 1], slopeP = cf[2, 4], intercept = cf[1, 1],
          swP = akmShapiro(d)["p"])
 }
@@ -1152,13 +1184,21 @@ akmCorCI <- function(r, n, type = "pearson", level = 0.95) {
 }
 
 # Skewness and kurtosis criteria for normality (Kim 2013): |z| < 1.96 for
-# n < 50, |z| < 3.29 for n < 300, otherwise |skewness| <= 2 and |kurtosis| <= 7
-akmShapeOK <- function(x) {
+# n < 50, |z| < 3.29 for n < 300, otherwise |skewness| <= 2 and |kurtosis| <= 7;
+# for a variable that cannot be negative also mean >= 2 SD (Altman & Bland 1996)
+akmShapeOK <- function(x, nonneg = NULL) {
     x <- x[is.finite(x)]
     n <- length(x)
     sk <- akmSkewKurt(x)
     if (any(is.na(sk)))
         return(NA)
+    # Altman & Bland (BMJ 1996): a variable that cannot be negative is skewed when mean < 2 SD
+    # nonneg: decided on the whole variable by the caller (a change score negative in one
+    # group only must not get different rules per group); default: this sample
+    if (is.null(nonneg))
+        nonneg <- min(x) >= 0
+    if (isTRUE(nonneg) && mean(x) < 2 * stats::sd(x))
+        return(FALSE)
     if (n >= 300)
         return(unname(abs(sk["skew"]) <= 2 && abs(sk["kurt"]) <= 7))
     ses <- sqrt(6 * n * (n - 1) / ((n - 2) * (n + 1) * (n + 3)))
@@ -1171,7 +1211,7 @@ akmShapeOK <- function(x) {
 # p > alpha -> normal; p <= alpha with n < largeN -> not normal; p <= alpha
 # with n >= largeN -> judged on the histogram / Q-Q plot ("visual"), for which
 # the skewness and kurtosis criteria stand in.
-akmDescNormal <- function(x, alpha = 0.05, largeN = 30) {
+akmDescNormal <- function(x, alpha = 0.05, largeN = 30, nonneg = NULL) {
     x <- x[is.finite(x)]
     n <- length(x)
     p <- unname(akmShapiro(x)["p"])
@@ -1179,7 +1219,7 @@ akmDescNormal <- function(x, alpha = 0.05, largeN = 30) {
         return(list(status = "normal", normal = TRUE, p = p))
     if (n < largeN)
         return(list(status = "notnormal", normal = FALSE, p = p))
-    list(status = "visual", normal = isTRUE(akmShapeOK(x)), p = p)
+    list(status = "visual", normal = isTRUE(akmShapeOK(x, nonneg)), p = p)
 }
 
 # Order of the levels of a categorical variable: "data" keeps the order defined
@@ -1298,14 +1338,16 @@ akmJT <- function(x, g) {
 # Linear-by-linear association (Mantel-Haenszel M2 = (N - 1) r^2) between two
 # ordered factors scored 1, 2, ...; for a binary variable it is the
 # Cochran-Armitage trend test
-akmLinLin <- function(x, g) {
+# ca = TRUE: Cochran-Armitage for a binary x (statistic N r^2, as DescTools);
+# otherwise the linear-by-linear association test (Agresti, (N - 1) r^2)
+akmLinLin <- function(x, g, ca = FALSE) {
     ok <- !is.na(x) & !is.na(g)
     a <- as.numeric(droplevels(as.factor(x[ok])))
     b <- as.numeric(droplevels(as.factor(g[ok])))
     N <- length(a)
     if (N < 3 || stats::sd(a) == 0 || stats::sd(b) == 0)
         return(list(M2 = NA_real_, p = NA_real_))
-    M2 <- (N - 1) * stats::cor(a, b)^2
+    M2 <- (if (ca) N else N - 1) * stats::cor(a, b)^2
     list(M2 = M2, p = stats::pchisq(M2, 1, lower.tail = FALSE))
 }
 

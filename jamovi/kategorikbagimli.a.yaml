@@ -68,7 +68,7 @@ options:
           title: Bonferroni
         - name: holm
           title: Holm
-      default: bonferroni
+      default: holm
 
     - name: depOrder
       title: Order of the categories

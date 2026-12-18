@@ -72,7 +72,7 @@ rocClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
         },
 
         .crit = function(r) {
-            paste0(if (r$dir == "higher") "≥ " else "≤ ", format(signif(r$best$cut, 5), scientific = FALSE))
+            paste0(if (r$dir == "higher") "≥ " else "≤ ", akmFmtCut(r$best$cut))
         },
 
         .medIqr = function(v) {
@@ -127,6 +127,10 @@ rocClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 closest = .('Cut-off closest to the top-left corner of the ROC curve.'),
                 sens = jmvcore::format(.('Cut-off with the highest specificity among those with sensitivity ≥ {t}.'), t = o$target),
                 spec = jmvcore::format(.('Cut-off with the highest sensitivity among those with specificity ≥ {t}.'), t = o$target)))
+            miss <- names(res)[!vapply(res, function(r) !isFALSE(attr(r$best, "reached")), logical(1))]
+            if (length(miss) > 0)
+                tab$setNote("reach", jmvcore::format(.('Target not reached for {tests}: the cut-off with the highest attainable value is shown instead.'),
+                                                     tests = paste(miss, collapse = ", ")))
         },
 
         .fillDetails = function(res, lvl) {
@@ -153,7 +157,7 @@ rocClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 for (i in seq_len(nrow(co))) {
                     se <- co$sens[i]; sp <- co$spec[i]
                     tab$addRow(rowKey = i, values = list(
-                        crit = paste0(sym, format(signif(co$cut[i], 5), scientific = FALSE)),
+                        crit = paste0(sym, akmFmtCut(co$cut[i])),
                         sens = f * se, spec = f * sp, youden = co$youden[i],
                         lrp = if (sp < 1) se / (1 - sp) else NA_real_,   # infinite at 100% specificity: blank
                         lrn = if (sp > 0) (1 - se) / sp else NA_real_))
@@ -189,11 +193,14 @@ rocClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 t <- akmDelongTest(pls[[pr[1]]], pls[[pr[2]]], lvl)
                 # same ranking of the cases (log or other monotone transform): no variance
                 # of the difference, so z and p do not exist
-                t$same <- !isTRUE(t$se > 0)
-                if (t$same) {
+                t$same <- !isTRUE(t$se > 0) && isTRUE(abs(t$diff) < 1e-12)
+                t$noVar <- !isTRUE(t$se > 0) && !t$same
+                if (!isTRUE(t$se > 0))
                     t$z <- t$p <- NA_real_
+                if (t$same)
                     tab$setNote(paste0("same", length(out) + 1), jmvcore::format(.('The AUCs of {a} and {b} are identical: both tests rank the cases in the same order (e.g. one is a transformation of the other), so they cannot be compared.'), a = nm[pr[1]], b = nm[pr[2]]))
-                }
+                if (t$noVar)
+                    tab$setNote(paste0("novar", length(out) + 1), jmvcore::format(.('{a} vs {b}: the variance of the AUC difference is zero (a perfect or a constant marker), so the DeLong test cannot be computed.'), a = nm[pr[1]], b = nm[pr[2]]))
                 key <- paste(nm[pr], collapse = "|")
                 tab$addRow(rowKey = key, values = list(t1 = nm[pr[1]], vs = "–", t2 = nm[pr[2]],
                     diff = t$diff, se = t$se, lower = t$lower, upper = t$upper, z = t$z, p = t$p))
@@ -217,13 +224,15 @@ rocClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
                 ps <- c(ps, jmvcore::format(.('In the ROC analysis for discriminating {ref} = {pos}, the AUC of {v} was {auc} ({ci}% CI: {lo}–{hi}; {p}).'),
                     ref = o$ref, pos = pos, v = v, auc = akmFmt(a$auc, 3), ci = round(100 * lvl, 1),
                     lo = akmFmt(a$lower, 3), hi = akmFmt(a$upper, 3), p = akmFmtP(a$p)))
-                ps <- c(ps, jmvcore::format(.('At the optimal cut-off ({crit}), {metrics}.'),
+                ps <- c(ps, jmvcore::format(.('At the selected cut-off ({crit}), {metrics}.'),
                     crit = private$.crit(r), metrics = akmDiagSentence(self, m, lvl)))
             }
             if (!is.null(cmp)) {
                 for (t in cmp) {
                     ps <- c(ps, if (isTRUE(t$same))
                         jmvcore::format(.('The AUCs of {a} and {b} are identical: both tests rank the cases in the same order (e.g. one is a transformation of the other), so they cannot be compared.'), a = t$t1, b = t$t2)
+                    else if (isTRUE(t$noVar))
+                        jmvcore::format(.('{a} vs {b}: the variance of the AUC difference is zero (a perfect or a constant marker), so the DeLong test cannot be computed.'), a = t$t1, b = t$t2)
                     else if (t$p < 0.05)
                         jmvcore::format(.('According to the DeLong test, the AUCs of {a} and {b} differed significantly (difference {d}; {p}).'),
                                         a = t$t1, b = t$t2, d = akmFmt(t$diff, 3), p = akmFmtP(t$p))

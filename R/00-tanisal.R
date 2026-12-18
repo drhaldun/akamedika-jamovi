@@ -67,6 +67,9 @@ akmTanisalPrivate <- function() list(
             lvl <- o$ciWidth / 100
             tb$setNote("ci", jmvcore::format(.('Values with {ci}% confidence intervals; reference standard: {r}.'),
                                              ci = round(100 * lvl, 1), r = o$ref))
+            if (identical(o$prevMode, "custom"))
+                tb$setNote("prev", jmvcore::format(.('PPV and NPV for the specified prevalence of {p}.'),
+                                                   p = akmFmtPct(o$prevalence, .('{}%'))))
             if (length(out) > 1)
                 tb$setNote("cmp", .('The tests were measured on the same cases: compare their sensitivities and specificities with McNemar’s test, or their AUCs with DeLong’s test (ROC Analysis), not by the overlap of these intervals.'))
         },
@@ -123,6 +126,13 @@ akmTanisalPrivate <- function() list(
             if (private$.mode == "data")
                 t2$setNote("lv", jmvcore::format(.('Positive levels — index test: {t}; reference standard: {r}.'),
                                                  t = cnt$testPos, r = cnt$refPos))
+            # audit C14: more than two levels are merged into "positive" vs "all others"
+            if (length(cnt$refOther) > 1)
+                t2$setNote("merge", jmvcore::format(.('The reference standard has more than two levels: {pos} is compared with all other levels combined ({other}).'),
+                                                    pos = cnt$refPos, other = paste(cnt$refOther, collapse = ", ")))
+            if (length(cnt$testOther) > 1)
+                t2$setNote("mergeT", jmvcore::format(.('The index test has more than two levels: {pos} is counted as positive, all other levels ({other}) as negative.'),
+                                                     pos = cnt$testPos, other = paste(cnt$testOther, collapse = ", ")))
 
             mt <- private$.R$metrics
             akmFillMetrics(self, mt, m, o$percent, lvl, !is.null(prev))
@@ -134,18 +144,31 @@ akmTanisalPrivate <- function() list(
             pt <- private$.R$posttest
             fromTable <- o$pretestMode != "custom"
             pre <- if (fromTable) (a + c) / (a + b + c + d) else o$pretest
+            # 0.4.41: post-test probabilities use the uncorrected LRs; the LR column shows
+            # the LR actually used (the corrected one only where the raw LR is infinite)
+            lrpUse <- if (is.finite(m$lrpRaw)) m$lrpRaw else m$lrp[1]
+            lrnUse <- if (is.finite(m$lrnRaw)) m$lrnRaw else m$lrn[1]
             akmAddRow(pt, rowKey = "pos", values = list(result = .('Positive'), pre = akmFmtPct(pre, .('{}%')),
-                                                    lr = m$lrp[1], post = akmFmtPct(akmPostTest(pre, m$lrp[1]), .('{}%'))))
+                                                    lr = lrpUse, post = akmFmtPct(akmPostTest(pre, m$lrpRaw), .('{}%'))))
             akmAddRow(pt, rowKey = "neg", values = list(result = .('Negative'), pre = akmFmtPct(pre, .('{}%')),
-                                                    lr = m$lrn[1], post = akmFmtPct(akmPostTest(pre, m$lrn[1]), .('{}%'))))
+                                                    lr = lrnUse, post = akmFmtPct(akmPostTest(pre, m$lrnRaw), .('{}%'))))
             pt$setNote("bayes", .('Post-test odds = pre-test odds × likelihood ratio.'))
+            if (isTRUE(m$zeroCorrected))
+                pt$setNote("zero", .('A cell is zero: post-test probabilities use the uncorrected likelihood ratios, so they match the sensitivity and specificity shown; the LR table above adds 0.5 to every cell.'))
             pt$setNote("pre", if (fromTable) .('Pre-test probability = prevalence in the 2×2 table, (a + c) / n. Choose "Enter manually" to use another value.')
                               else .('Pre-test probability entered manually.'))
+            # audit C13: predictive values for a specified prevalence but post-test
+            # probabilities from the sample prevalence would disagree without a word
+            if (fromTable && o$prevMode == "custom")
+                pt$setNote("prevdiff", jmvcore::format(.('The predictive values above use the specified prevalence ({p}), this table the prevalence of the sample; enter {p} manually as the pre-test probability to make them agree.'),
+                                                       p = akmFmtPct(o$prevalence, .('{}%'))))
 
             if (o$showReport)
                 private$.R$report$setContent(private$.report(cnt, m, lvl, pre, fromTable))
             if (o$fagan)
-                private$.R$faganPlot$setState(list(pre = pre, lrp = m$lrp[1], lrn = m$lrn[1]))
+                private$.R$faganPlot$setState(list(pre = pre,
+                    lrp = if (is.finite(m$lrpRaw) && m$lrpRaw > 0) m$lrpRaw else m$lrp[1],
+                    lrn = if (is.finite(m$lrnRaw) && m$lrnRaw > 0) m$lrnRaw else m$lrn[1]))
             list(cnt = cnt, m = m)
         },
 
@@ -163,7 +186,8 @@ akmTanisalPrivate <- function() list(
             tpos <- x == tp
             dpos <- y == rp
             list(a = sum(tpos & dpos), b = sum(tpos & !dpos), c = sum(!tpos & dpos), d = sum(!tpos & !dpos),
-                 testLab = private$.test, refLab = o$ref, testPos = tp, refPos = rp)
+                 testLab = private$.test, refLab = o$ref, testPos = tp, refPos = rp,
+                 testOther = setdiff(levels(x), tp), refOther = setdiff(levels(y), rp))
         },
 
         .report = function(cnt, m, lvl, pre, fromTable) {
@@ -172,13 +196,13 @@ akmTanisalPrivate <- function() list(
                 ref = cnt$refLab, test = cnt$testLab, metrics = akmDiagSentence(self, m, lvl))
             s2 <- jmvcore::format(.('For a patient with a pre-test probability of {pre}{src}, a positive result raises the probability of disease to {pp}, and a negative result lowers it to {pn}.'),
                 pre = akmFmtPct(pre, .('{}%')), src = if (fromTable) .(' (the prevalence in this sample)') else "",
-                pp = akmFmtPct(akmPostTest(pre, m$lrp[1]), .('{}%')),
-                pn = akmFmtPct(akmPostTest(pre, m$lrn[1]), .('{}%')))
+                pp = akmFmtPct(akmPostTest(pre, m$lrpRaw), .('{}%')),
+                pn = akmFmtPct(akmPostTest(pre, m$lrnRaw), .('{}%')))
             if (!is.na(m$nnd[1]))
                 s2 <- paste(s2, jmvcore::format(.('The number needed to diagnose was {nnd} and the number needed to misdiagnose was {nnm}.'),
                                                 nnd = akmFmt(m$nnd[1], 1), nnm = akmFmt(m$nnm[1], 1)))
             s3 <- if (o$prevMode == "custom")
-                jmvcore::format(.('Predictive values were calculated for a prevalence of {p}.'), p = akmFmtPct(o$prevalence, .('{}%')))
+                jmvcore::format(.('Predictive values were calculated for a prevalence of {p} from the sensitivity and specificity (Bayes’ theorem, logit confidence interval).'), p = akmFmtPct(o$prevalence, .('{}%')))
             else .('Predictive values depend on the prevalence in the study sample; likelihood ratios are preferred for clinical interpretation.')
             s0 <- jmvcore::format(.('Methods: the diagnostic accuracy of {test} was assessed against {ref} as the reference standard. Sensitivity, specificity and predictive values are given with {ci}% confidence intervals ({m}), likelihood ratios and the diagnostic odds ratio with log-method intervals; post-test probabilities were obtained from the likelihood ratios (Bayes’ theorem, Fagan nomogram).'),
                 test = cnt$testLab, ref = cnt$refLab, ci = round(100 * lvl, 1),

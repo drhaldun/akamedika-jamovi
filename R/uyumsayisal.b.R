@@ -88,14 +88,16 @@ uyumsayisalClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                                                          value = "", lower = "", upper = "", p = unname(ba$swP)))
                 bt$addFormat(rowKey = "slope", col = 1, jmvcore::Cell.BEGIN_GROUP)
                 bt$setNote("p", .('p of the bias: one-sample t-test against 0; p of the slope: regression of the difference on the mean.'))
+                bt$setNote("n", if (isTRUE(ba$nDropped > 0))
+                    jmvcore::format(.('n = {n} pairs; {d} pair(s) with a mean of 0 were left out of the percentage differences.'), n = ba$n, d = ba$nDropped)
+                    else jmvcore::format(.('n = {n} pairs.'), n = ba$n))
                 if (isTRUE(ba$swP < 0.05))
                     bt$setNote("nd", .('The differences are not normally distributed: the limits of agreement may be inaccurate (consider a log transformation or percentage differences).'))
                 if (o$baLimit > 0) {
-                    okLim <- ba$loa_lo[1] >= -o$baLimit && ba$loa_hi[1] <= o$baLimit
-                    bt$setNote("lim", jmvcore::format(
-                        if (okLim) .('Both limits of agreement lie within the clinically acceptable difference of ±{d}: the methods can be used interchangeably.')
-                        else .('The limits of agreement exceed the clinically acceptable difference of ±{d}: the methods cannot be used interchangeably.'),
-                        d = o$baLimit))
+                    # 17.12.2026 (Haldun Akoğlu): the verdict uses the outer CI limits of
+                    # the limits of agreement (Bland & Altman 1999), with three outcomes
+                    bt$setNote("lim", private$.limVerdict(ba, o$baLimit))
+                    bt$setNote("limWhy", .('The decision uses the outer confidence limits of the limits of agreement: the limits of agreement are estimated from the sample, and the true limits can be wider, especially in a small sample (Bland and Altman 1999).'))
                 }
                 if (o$baPlot)
                     self$results$baPlot$setState(list(mean = ba$mean, diff = ba$diff, bias = ba$bias, lo = ba$loa_lo,
@@ -104,6 +106,16 @@ uyumsayisalClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
             }
             if (o$showReport)
                 self$results$report$setContent(private$.report(ic, ba, vars, lvl))
+        },
+
+        .limVerdict = function(ba, d) {
+            inLoA <- isTRUE(ba$loa_lo[1] >= -d && ba$loa_hi[1] <= d)
+            inCI <- isTRUE(ba$loa_lo[2] >= -d && ba$loa_hi[3] <= d)
+            jmvcore::format(
+                if (inCI) .('The limits of agreement and their confidence intervals lie within the clinically acceptable difference of ±{d}: the methods can be used interchangeably (a proportional bias must be assessed separately).')
+                else if (inLoA) .('The limits of agreement lie within the clinically acceptable difference of ±{d}, but their confidence intervals do not: interchangeability could not be shown with this sample; a larger sample may decide.')
+                else .('The limits of agreement exceed the clinically acceptable difference of ±{d}: the methods cannot be used interchangeably.'),
+                d = d)
         },
 
         .report = function(ic, ba, vars, lvl) {
@@ -122,8 +134,10 @@ uyumsayisalClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                     a = vars[1], b = vars[2], bias = akmFmt(ba$bias[1], 2), u = u, ci = ci,
                     blo = akmFmt(ba$bias[2], 2), bhi = akmFmt(ba$bias[3], 2),
                     lo = akmFmt(ba$loa_lo[1], 2), hi = akmFmt(ba$loa_hi[1], 2)))
-                s <- c(s, if (ba$slopeP < 0.05) .('There was a proportional bias (the difference changed with the magnitude of the measurement).')
+                s <- c(s, if (isTRUE(ba$slopeP < 0.05)) .('There was a proportional bias (the difference changed with the magnitude of the measurement).')
                        else .('There was no proportional bias.'))
+                if (o$baLimit > 0)
+                    s <- c(s, private$.limVerdict(ba, o$baLimit))
             }
             paste0("<div style='line-height:1.5;border:1px solid #d7ecf7;border-radius:6px;padding:10px 14px'>",
                    paste0("<p>", akmEsc(s), "</p>", collapse = ""),

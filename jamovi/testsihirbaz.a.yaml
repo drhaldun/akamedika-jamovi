@@ -69,7 +69,7 @@ options:
       default: false
 
     - name: extremes
-      title: Extreme values present (3×IQR or modified Z > 3.5)
+      title: Extreme values present (beyond 3×IQR from the box edges)
       type: Bool
       default: false
 

@@ -1,0 +1,78 @@
+title: "Robustness of the t-Test and ANOVA"
+name: saglamlik
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: k
+      - type: ComboBox
+        name: shape
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Group 1
+        children:
+          - type: TextBox
+            name: n1
+            format: number
+          - type: TextBox
+            name: sd1
+            format: number
+      - type: Label
+        label: Group 2
+        children:
+          - type: TextBox
+            name: n2
+            format: number
+          - type: TextBox
+            name: sd2
+            format: number
+      - type: Label
+        label: Group 3
+        children:
+          - type: TextBox
+            name: n3
+            format: number
+            enable: (k:three)
+          - type: TextBox
+            name: sd3
+            format: number
+            enable: (k:three)
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Hypothesis
+        children:
+          - type: TextBox
+            name: diff
+            format: number
+          - type: TextBox
+            name: alpha
+            format: number
+  - type: CollapseBox
+    label: Display
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: speed
+          - type: CheckBox
+            name: showPHist
+          - type: CheckBox
+            name: showNotes
+          - type: CheckBox
+            name: showHelp
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: lang

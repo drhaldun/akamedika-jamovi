@@ -68,7 +68,7 @@ items:
           type: integer
 
     - name: cutoff
-      title: Optimal cut-off
+      title: Selected cut-off
       type: Table
       rows: 0
       columns:

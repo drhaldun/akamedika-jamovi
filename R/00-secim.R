@@ -35,7 +35,8 @@ akmSecimPrivate <- function() list(
     # level order of the categories pooled over repeated measurements
     .pooledLevels = function(raw) {
         pooled <- unlist(lapply(raw, as.character))
-        base <- unique(c(unlist(lapply(raw, function(x) if (is.factor(x)) levels(x))), sort(unique(pooled))))
+        facs <- Filter(is.factor, raw)
+        base <- unique(c(if (length(facs) > 0) akmMergeOrder(facs), sort(unique(pooled))))
         base <- base[base %in% pooled]
         levels(akmReorder(factor(pooled, levels = base), private$.opt("depOrder", "data")))
     },
@@ -306,7 +307,7 @@ akmSecimPrivate <- function() list(
     .groupRow = function(y, label, level) {
         q <- akmQuartiles(y)
         cont <- level == "continuous"
-        om <- private$.opt("outlierMethod", "both")
+        om <- private$.opt("outlierMethod", "iqr")
         sw <- if (cont) akmShapiro(y) else c(W = NA, p = NA)
         ext <- if (cont && om != "none") sum(akmExtremeFlags(y, om)) else NA
         list(group = label, n = length(y), mean = mean(y), sd = stats::sd(y),
@@ -318,13 +319,16 @@ akmSecimPrivate <- function() list(
     .numericFacts = function(rows, level, nForLarge) {
         largeN <- private$.opt("largeN", 30)
         swAlpha <- private$.opt("swAlpha", 0.05)
-        om <- private$.opt("outlierMethod", "both")
+        om <- private$.opt("outlierMethod", "iqr")
         f <- list(level = level, largeN = largeN, extremes = NA)
         if (level != "continuous")
             return(f)
         ps <- sapply(rows, function(r) r$swp)
         labs <- sapply(rows, function(r) r$group)
-        if (any(is.na(ps))) {
+        if (any(is.na(ps)) && max(nForLarge) > 5000) {
+            f$normal <- FALSE
+            f$normalTxt <- .('Not computed (Shapiro-Wilk is limited to n ≤ 5000; the large-sample rule applies)')
+        } else if (any(is.na(ps))) {
             f$normal <- FALSE
             f$normalTxt <- .('No (Shapiro-Wilk could not be computed: n < 3 or no variation)')
         } else {
@@ -335,6 +339,9 @@ akmSecimPrivate <- function() list(
                 p = akmFmtP(ps[i]), g = labs[i])
         }
         f$large <- min(nForLarge) >= largeN
+        # a group (or the paired differences) without variation: t-tests and ANOVA
+        # cannot be computed, the rank-based test can (audit 17.12.2026)
+        f$zeroVar <- any(vapply(rows, function(r) isTRUE(r$n >= 2 && r$sd == 0), logical(1)))
         f$largeTxt <- jmvcore::format(
             if (f$large) .('Yes (smallest n = {n})') else .('No (smallest n = {n})'),
             n = min(nForLarge))
@@ -359,14 +366,11 @@ akmSecimPrivate <- function() list(
                 r[[nm]] <- akmFmt(r[[nm]], d)
             tab$addRow(rowKey = i, values = r)
         }
-        m <- switch(private$.opt("outlierMethod", "both"),
-            both = .('Extreme values: beyond 3×IQR from the box edges or modified Z-score > 3.5.'),
-            iqr = .('Extreme values: beyond 3×IQR from the box edges.'),
-            mz = .('Extreme values: modified Z-score > 3.5.'),
-            none = NULL)
+        m <- if (identical(private$.opt("outlierMethod", "iqr"), "none")) NULL else
+            .('Extreme values: beyond 3×IQR from the box edges.')
         if (!is.null(m))
             tab$setNote("ext", m)
-        tab$setNote("pct", .('Percentiles computed with the weighted average method (as in SPSS).'))
+        tab$setNote("pct", .('Percentiles and quartiles: linear interpolation (as in jamovi and R).'))
         tab$setNote("dec", .('Continuous summaries are given with one more decimal place than the data.'))
         if (derived)
             tab$setNote("derived", .('For calculated values without a recorded precision (e.g. ratios, hours from minutes), two significant digits of the typical value are taken as the data precision.'))
@@ -434,10 +438,10 @@ akmSecimPrivate <- function() list(
                                multiNonpar = private$.opt("multiNonpar", "kw")))
         if (level == "continuous" && k == 2) {
             lev <- akmLevene(dat$y, dat$g)
-            facts$equalVar <- unname(lev["p"] > 0.05)
-            facts$equalVarTxt <- jmvcore::format(
-                if (facts$equalVar) .('Yes ({p})') else .('No ({p})'),
-                p = akmFmtP(lev["p"]))
+            pL <- unname(lev["p"])
+            facts$equalVar <- if (is.na(pL)) NA else pL > 0.05
+            facts$equalVarTxt <- if (is.na(pL)) .('Not computable (no variation)') else
+                jmvcore::format(if (facts$equalVar) .('Yes ({p})') else .('No ({p})'), p = akmFmtP(pL))
         }
         list(facts = facts, dat = dat, nTotal = nrow(dat), level = level, rows = rows, yf = yf,
              event = if (is.null(yf)) NULL else private$.eventLevel(levels(yf)),
@@ -476,7 +480,11 @@ akmSecimPrivate <- function() list(
             if (k == 2)
                 private$.fillCrosstab(table(Ford[[1]], Ford[[2]]), vars[1], vars[2])
         }
-        Y <- sapply(raw, private$.toNum)
+        # ordinal: every measurement scored on the same, merged category order
+        Y <- if (level == "ordinal" && all(vapply(raw, is.factor, logical(1)))) {
+                 ordLev <- akmMergeOrder(raw)
+                 sapply(raw, function(x) match(as.character(x), ordLev))
+             } else sapply(raw, private$.toNum)
         if (!is.matrix(Y))
             Y <- matrix(Y, ncol = k)
         colnames(Y) <- vars
@@ -490,6 +498,9 @@ akmSecimPrivate <- function() list(
         } else {
             private$.fillGroupTable(rows)
             facts <- private$.numericFacts(rows, level, nrow(Y))
+            if (level == "continuous" && !isTRUE(facts$zeroVar))
+                facts$zeroVar <- any(vapply(akmPairs(vars), function(ij)
+                    isTRUE(stats::sd(Y[, ij[1]] - Y[, ij[2]]) == 0), logical(1)))
             qq <- if (level == "continuous")
                 data.frame(y = c(Y), g = factor(rep(vars, each = nrow(Y)), levels = vars),
                            row = rep(rowid, k)) else NULL
@@ -513,6 +524,10 @@ akmSecimPrivate <- function() list(
         for (nm in c("a", "b"))
             if (is.factor(dat[[nm]]))
                 dat[[nm]] <- droplevels(dat[[nm]])
+        for (nm in c("a", "b"))
+            if (length(unique(dat[[nm]])) < 2)
+                jmvcore::reject(jmvcore::format(.('{v} has only one value in the complete cases: no relationship can be computed.'),
+                                                v = if (nm == "a") private$.v1 else private$.v2))
         # optional reversal of the category order (changes the sign of the coefficient)
         revd <- c(a = isTRUE(private$.opt("rev1", FALSE)) && is.factor(dat$a),
                   b = isTRUE(private$.opt("rev2", FALSE)) && is.factor(dat$b))
@@ -568,11 +583,13 @@ akmSecimPrivate <- function() list(
         tab <- private$.R$outliers
         lv <- if (is.factor(qq$g)) levels(droplevels(qq$g)) else unique(qq$g)
         found <- 0
+        iqr0 <- FALSE
         for (gl in lv) {
             sel <- qq$g == gl
             ot <- akmOutlierTable(qq$y[sel], qq$row[sel])
             if (is.null(ot) || nrow(ot) == 0)
                 next
+            iqr0 <- iqr0 || anyNA(ot$dist)
             for (i in seq_len(nrow(ot))) {
                 found <- found + 1
                 tab$addRow(rowKey = found, values = list(
@@ -580,13 +597,15 @@ akmSecimPrivate <- function() list(
                     side = if (ot$side[i] == "above") .('above') else .('below'),
                     tukey = switch(ot$tukey[i], extreme = .('Extreme (>3×IQR)'),
                                    outlier = .('Outlier (1.5–3×IQR)'), "—"),
-                    z = ot$z[i], mz = ot$mz[i]))
+                    dist = ot$dist[i]))
             }
         }
         if (found == 0)
             tab$addRow(rowKey = 1, values = list(group = .('None'), row = "", value = "", side = "",
-                                                 tukey = .('No outliers or extreme values'), z = "", mz = ""))
-        tab$setNote("def", .('Listed: values beyond 1.5×IQR (outlier) or 3×IQR (extreme) from the box edges (Tukey box plot), or with |Z| > 3 or |modified Z| > 3.5.'))
+                                                 tukey = .('No outliers or extreme values'), dist = ""))
+        tab$setNote("def", .('Listed: values beyond 1.5×IQR (outlier) or 3×IQR (extreme) from the box edges (Tukey box plot). Distance: from the nearer box edge, in IQR units.'))
+        if (iqr0)
+            tab$setNote("iqr0", .('IQR = 0 (at least half of the values are equal): every value outside the box counts as extreme, and its distance cannot be given in IQR units.'))
     },
 
     .fillCrosstab = function(tab, rowVar, colVar) {
@@ -637,7 +656,7 @@ akmSecimPrivate <- function() list(
     # Running the selected test
     # ------------------------------------------------------------------
     .runTest = function(code, ctx) {
-        adj <- private$.opt("padjust", "bonferroni")
+        adj <- private$.opt("padjust", "holm")
         r <- list(rows = list(), post = NULL, postTitle = NULL)
         row <- function(stat, statName, df, p, esName = "", es = NA, test = akmTestName(self, code))
             list(test = test, statName = statName, stat = stat, df = df, p = p, esName = esName, es = es)
@@ -657,10 +676,11 @@ akmSecimPrivate <- function() list(
                 r$diff <- unname(tt$estimate[1] - tt$estimate[2])
                 r$diffLabel <- .('Mean difference')
             } else if (code == "mwu") {
-                w <- suppressWarnings(stats::wilcox.test(y ~ g, conf.int = TRUE, exact = FALSE))
+                w <- akmWilcox(y ~ g)
                 U <- unname(w$statistic)
                 r$rows[[1]] <- row(U, "U", "", w$p.value, .('Rank-biserial r'), 2 * U / prod(n) - 1)
-                r$diff <- unname(w$estimate)
+                lv <- levels(droplevels(g))
+                r$diff <- akmHL(y[g == lv[1]], y[g == lv[2]])
                 r$ci <- w$conf.int
                 r$diffLabel <- .('Hodges-Lehmann difference')
             } else if (code == "anova_welch") {
@@ -697,8 +717,8 @@ akmSecimPrivate <- function() list(
                 r$diff <- mean(d)
                 r$diffLabel <- .('Mean difference')
             } else if (code == "wilcoxon") {
-                w <- suppressWarnings(stats::wilcox.test(Y[, 1], Y[, 2], paired = TRUE, conf.int = TRUE, exact = FALSE))
-                r$diff <- unname(w$estimate)
+                w <- akmWilcox(Y[, 1], Y[, 2], paired = TRUE)
+                r$diff <- akmHL(Y[, 1] - Y[, 2])
                 r$ci <- w$conf.int
                 r$diffLabel <- .('Hodges-Lehmann difference')
                 d <- Y[, 1] - Y[, 2]
@@ -708,10 +728,12 @@ akmSecimPrivate <- function() list(
                 r$rows[[1]] <- row(V, "W", "", w$p.value, .('Rank-biserial r'), (2 * V - tot) / tot)
             } else if (code == "rm_anova") {
                 rm <- akmRmAnova(Y)
-                r$rows[[1]] <- row(rm$F, "F", paste0(akmFmt(rm$df1GG, 2), ", ", akmFmt(rm$df2GG, 2)), rm$pGG,
-                                   .('Partial η²'), rm$eta2p)
-                r$rmNote <- jmvcore::format(.('Greenhouse-Geisser ε = {e}; Mauchly sphericity test {p}.'),
-                                            e = akmFmt(rm$eps, 3), p = akmFmtP(rm$mauchlyP))
+                ee <- if (rm$useGG) rm$eps else rm$epsHF
+                r$rows[[1]] <- row(rm$F, "F", paste0(akmFmt(rm$df1 * ee, 2), ", ", akmFmt(rm$df2 * ee, 2)),
+                                   if (rm$useGG) rm$pGG else rm$pHF, .('Partial η²'), rm$eta2p)
+                r$rmNote <- jmvcore::format(.('{c} correction (Greenhouse-Geisser if ε < 0.75, otherwise Huynh-Feldt): Greenhouse-Geisser ε = {e}, Huynh-Feldt ε = {h}; Mauchly sphericity test {p}.'),
+                                            c = if (rm$useGG) "Greenhouse-Geisser" else "Huynh-Feldt",
+                                            e = akmFmt(rm$eps, 3), h = akmFmt(rm$epsHF, 3), p = akmFmtP(rm$mauchlyP))
                 r$post <- akmPairedT(Y, adj)
                 r$postTitle <- .('Post-hoc comparisons: paired t-tests')
             } else {
@@ -728,21 +750,25 @@ akmSecimPrivate <- function() list(
             }
         } else if (code %in% c("chisq", "fisher", "fisher_rxc")) {
             tab <- ctx$tab
-            ch <- suppressWarnings(stats::chisq.test(tab, correct = FALSE))
             is2 <- all(dim(tab) == 2)
+            ch <- suppressWarnings(stats::chisq.test(tab, correct = is2))   # 2×2: Yates (1 Kasım 2026)
+            if (is2 && code == "chisq") r$yatesNote <- TRUE
             esName <- if (is2) "Phi" else "Cramér's V"
             es <- if (is2) akmPhi(tab) else akmCramerV(tab)
             if (code == "chisq") {
                 r$rows[[1]] <- row(unname(ch$statistic), "χ²", akmFmt(ch$parameter, 0), ch$p.value, esName, es)
             } else if (code == "fisher") {
                 fi <- stats::fisher.test(tab)
-                or <- unname(fi$estimate)
-                # a zero cell makes the odds ratio 0 or infinite: 0.5 added to every cell (as in Risk Measures)
-                if (any(tab == 0)) {
-                    t5 <- tab + 0.5
-                    or <- (t5[1, 1] * t5[2, 2]) / (t5[1, 2] * t5[2, 1])
-                    r$zeroNote <- TRUE
-                }
+                # sample odds ratio, oriented as the % difference: odds of the event level in
+                # the first group / in the second group; 0.5 added to every cell when a cell
+                # is 0 (as in Risk Measures)
+                eo <- if (!is.null(ctx$event) && ctx$event %in% colnames(tab)) ctx$event else colnames(tab)[2]
+                t5 <- if (any(tab == 0)) tab + 0.5 else tab
+                no <- setdiff(colnames(tab), eo)
+                or <- (t5[1, eo] / t5[1, no]) / (t5[2, eo] / t5[2, no])
+                r$zeroNote <- any(tab == 0)
+                r$orNote <- jmvcore::format(.('Odds ratio: odds of ‘{lvl}’ in {g1} divided by the odds in {g2} (sample odds ratio).'),
+                                            lvl = eo, g1 = rownames(tab)[1], g2 = rownames(tab)[2])
                 r$rows[[1]] <- row(NA, "", "", fi$p.value, .('Odds ratio'), or)
             } else {
                 fi <- tryCatch(stats::fisher.test(tab, workspace = 2e7),
@@ -756,21 +782,23 @@ akmSecimPrivate <- function() list(
             }
             if (is2) {
                 ei <- if (!is.null(ctx$event) && ctx$event %in% colnames(tab)) ctx$event else colnames(tab)[2]
-                pt <- suppressWarnings(stats::prop.test(tab[, ei], rowSums(tab), correct = FALSE))
-                r$diff <- unname(pt$estimate[1] - pt$estimate[2])
-                r$ci <- pt$conf.int
+                nd <- akmNewcombeDiff(tab[1, ei], sum(tab[1, ]), tab[2, ei], sum(tab[2, ]))
+                r$diff <- nd[1]
+                r$ci <- nd[2:3]
                 r$diffLabel <- jmvcore::format(.('Difference in the proportion of ‘{lvl}’'), lvl = ei)
             }
             if (nrow(tab) >= 3) {
                 r$post <- akmPairwiseChisq(ctx$dat$y, ctx$dat$g, adj)
                 r$postTitle <- .('Post-hoc comparisons: pairwise chi-square tests between groups')
+                r$postNote <- .('Pairwise tables: Fisher’s exact test when an expected count is small (the rule of the main test), otherwise χ² (with Yates continuity correction in 2 × 2 tables).')
             }
         } else if (code %in% c("mcnemar", "cochran")) {
             F <- ctx$F
             if (code == "mcnemar") {
                 tab <- table(F[[1]], F[[2]])
-                m <- suppressWarnings(stats::mcnemar.test(tab, correct = FALSE))
-                r$rows[[1]] <- row(unname(m$statistic), "χ²", akmFmt(m$parameter, 0), m$p.value)
+                m <- akmBowker(tab)
+                r$rows[[1]] <- if (all(dim(tab) == 2)) row(m$stat, "χ²", akmFmt(m$df, 0), m$p)
+                               else row(m$stat, "χ²", akmFmt(m$df, 0), m$p, test = .('McNemar-Bowker test of symmetry'))
                 if (all(dim(tab) == 2)) {
                     b <- tab[1, 2]; cc <- tab[2, 1]
                     if (b + cc > 0) {
@@ -793,7 +821,8 @@ akmSecimPrivate <- function() list(
                 an <- private$.relNum(a, ctx$t1)
                 bn <- private$.relNum(b, ctx$t2)
                 meth <- switch(code, spearman = "spearman", kendall = "kendall", "pearson")
-                ct <- suppressWarnings(stats::cor.test(an, bn, method = meth, exact = FALSE))
+                # exact p for Spearman / Kendall when there are no ties (R's default rule)
+                ct <- suppressWarnings(stats::cor.test(an, bn, method = meth))
                 nm <- switch(code, spearman = "ρ", kendall = "τb", "r")
                 r$rows[[1]] <- row(unname(ct$estimate), nm,
                                    if (code == "kendall") "" else akmFmt(length(an) - 2, 0), ct$p.value,
@@ -808,7 +837,16 @@ akmSecimPrivate <- function() list(
                 r$est <- if (code == "phi") akmPhi(tab) else akmCramerV(tab)
                 if (code == "phi")
                     r$ci <- akmCorCI(r$est, sum(tab))
-                r$rows[[1]] <- row(r$est, if (code == "phi") "φ" else "V", "", ch$p.value)
+                # same test as the group comparison of the same table: exact (Fisher /
+                # Fisher-Freeman-Halton) when expected counts are small, otherwise chi-square
+                # with Yates in 2 x 2
+                exact <- akmNeedsExact(tab)
+                pv <- if (exact) akmTablePExact(tab)
+                      else if (all(dim(tab) == 2)) suppressWarnings(stats::chisq.test(tab, correct = TRUE))$p.value
+                      else ch$p.value
+                r$yatesNote <- all(dim(tab) == 2) && !exact
+                r$exactNote <- exact
+                r$rows[[1]] <- row(r$est, if (code == "phi") "φ" else "V", "", pv)
                 r$lowExp <- mean(ch$expected < 5) > 0.2
             }
         }
@@ -822,6 +860,10 @@ akmSecimPrivate <- function() list(
             tab$addRow(rowKey = i, values = r$rows[[i]])
         if (!is.null(r$rmNote))
             tab$setNote("rm", r$rmNote)
+        if (isTRUE(r$exactNote))
+            tab$setNote("exact", .('p from Fisher’s exact test (Fisher-Freeman-Halton for larger tables) because expected counts are small, as in the comparison of groups.'))
+        if (isTRUE(r$yatesNote))
+            tab$setNote("yates", .('2 × 2 table: χ² with Yates continuity correction.'))
         if (code == "mwu" || code == "wilcoxon")
             tab$setNote("es", .('Rank-biserial r: positive when the first group (or measurement) has higher values; 0.1 small, 0.3 medium, 0.5 large effect.'))
         if (code %in% c("ttest_student", "ttest_welch", "ttest_paired"))
@@ -842,6 +884,8 @@ akmSecimPrivate <- function() list(
             tab$setNote("spread", .('Robust test not computable: after 20% trimming a group has no spread (e.g. almost all values are equal).'))
         if (isTRUE(r$zeroNote))
             tab$setNote("zero", .('A cell contains zero: 0.5 was added to every cell to compute the ratios.'))
+        if (!is.null(r$orNote))
+            tab$setNote("or", r$orNote)
 
         if (!is.null(r$post)) {
             ph <- private$.R$posthoc
@@ -863,8 +907,16 @@ akmSecimPrivate <- function() list(
                                                     stat = p$stat, p = p$p, padj = p$padj))
             }
             adjName <- if (code == "anova_welch") "Tukey (Games-Howell)" else
-                if (private$.opt("padjust", "bonferroni") == "holm") "Holm" else "Bonferroni"
+                if (private$.opt("padjust", "holm") == "holm") "Holm" else "Bonferroni"
             ph$setNote("adj", jmvcore::format(.('Adjusted p: {m}.'), m = adjName))
+            # Games-Howell p comes from the studentized range and is adjusted by
+            # construction: an "unadjusted" column would repeat it (audit A10)
+            if (code == "anova_welch") {
+                ph$getColumn("p")$setVisible(FALSE)
+                ph$setNote("gh", .('Games-Howell p values are adjusted for all pairwise comparisons by construction (studentized range distribution); there is no separate unadjusted p.'))
+            }
+            if (!is.null(r$postNote))
+                ph$setNote("yates", r$postNote)
         }
     },
 
@@ -970,16 +1022,15 @@ akmSecimPrivate <- function() list(
                 } else if (code == "robust") {
                     yp <- akmYuenPairs(c(a, b), factor(rep(c("a", "b"), c(length(a), length(b)))))
                     ta <- mean(a, trim = 0.2); tbm <- mean(b, trim = 0.2)
-                    se <- (ta - tbm) / yp$stat[1]
+                    se <- akmYuenSE(a, b)
                     q <- stats::qt(0.975, yp$df[1])
                     add(g1, g2, .('Trimmed mean difference (20%)'), f(ta), f(tbm), f(ta - tbm),
                         f(ta - tbm - q * abs(se)), f(ta - tbm + q * abs(se)))
                 } else {
-                    w <- tryCatch(suppressWarnings(stats::wilcox.test(a, b, conf.int = TRUE, exact = FALSE)),
-                                  error = function(e) NULL)
+                    w <- akmWilcox(a, b)
                     if (!is.null(w))
                         add(g1, g2, .('Hodges-Lehmann difference'), f(stats::median(a)), f(stats::median(b)),
-                            f(w$estimate), f(w$conf.int[1]), f(w$conf.int[2]))
+                            f(akmHL(a, b)), f(w$conf.int[1]), f(w$conf.int[2]))
                     if (isTRUE(o$showMedDiff)) {
                         md <- akmMedianDiffBP(a, b)
                         add(g1, g2, .('Median difference'), f(stats::median(a)), f(stats::median(b)), f(md[1]), f(md[2]), f(md[3]))
@@ -996,11 +1047,10 @@ akmSecimPrivate <- function() list(
                     ci <- stats::t.test(a, b, paired = TRUE)$conf.int
                     add(g1, g2, .('Mean difference'), f(mean(a)), f(mean(b)), f(mean(a - b)), f(ci[1]), f(ci[2]))
                 } else {
-                    w <- tryCatch(suppressWarnings(stats::wilcox.test(a, b, paired = TRUE, conf.int = TRUE, exact = FALSE)),
-                                  error = function(e) NULL)
+                    w <- akmWilcox(a, b, paired = TRUE)
                     if (!is.null(w))
                         add(g1, g2, .('Hodges-Lehmann difference'), f(stats::median(a)), f(stats::median(b)),
-                            f(w$estimate), f(w$conf.int[1]), f(w$conf.int[2]))
+                            f(akmHL(a - b)), f(w$conf.int[1]), f(w$conf.int[2]))
                     if (isTRUE(o$showMedDiff)) {
                         m <- akmMedianCI(a - b)
                         add(g1, g2, .('Median of the paired differences'), f(stats::median(a)), f(stats::median(b)),
@@ -1013,10 +1063,10 @@ akmSecimPrivate <- function() list(
         notes <- c(
             if (code %in% c("ttest_student", "ttest_welch", "anova_welch")) .('Mean difference: first group minus second group, 95% CI from the t-test (Welch’s unless Student’s t-test was chosen).'),
             if (code %in% c("ttest_paired", "rm_anova")) .('Mean difference: mean of the paired differences (first minus second measurement), 95% CI from the paired t-test.'),
-            if (code == "mwu") .('Hodges-Lehmann difference: the median of all differences between a value of the first group and a value of the second group. It is the estimate that belongs to the Mann-Whitney test and the one usually reported with it; its 95% CI comes from the same test, so it excludes 0 exactly when p < 0.05.'),
+            if (code == "mwu") .('Hodges-Lehmann difference: the median of all differences between a value of the first group and a value of the second group. It is the estimate that belongs to the Mann-Whitney test and the one usually reported with it; its 95% CI comes from the same test, so it normally excludes 0 when p < 0.05 (with tied values a limit can lie at 0).'),
             if (code == "kw") .('Hodges-Lehmann difference: the median of all differences between a value of the first group and a value of the second group, with the 95% CI of the Mann-Whitney test for that pair.'),
             if (code %in% c("mwu", "kw") && md) .('Median difference: first group median minus second group median, 95% CI by the Bonett-Price method; it is not tied to the test and can disagree with the p value near 0.05.'),
-            if (code %in% c("wilcoxon", "friedman")) .('Hodges-Lehmann difference: the pseudo-median of the paired differences (the median of the averages of all pairs of differences); its 95% CI comes from the Wilcoxon signed-rank test, so for two measurements it excludes 0 exactly when p < 0.05.'),
+            if (code %in% c("wilcoxon", "friedman")) .('Hodges-Lehmann difference: the pseudo-median of the paired differences (the median of the averages of all pairs of differences); its 95% CI comes from the Wilcoxon signed-rank test (which leaves out zero differences), so for two measurements it normally excludes 0 when p < 0.05.'),
             if (code %in% c("wilcoxon", "friedman") && md) .('Median of the paired differences (not the difference of the medians): distribution-free 95% CI from the binomial distribution.'),
             if (code == "robust") .('Trimmed mean difference (20%): 95% CI of the Yuen test.'),
             .('Group 1 and Group 2 columns: means for a mean difference, otherwise medians (trimmed means for the robust test).'))
@@ -1039,12 +1089,20 @@ akmSecimPrivate <- function() list(
             rows[[length(rows) + 1]] <<- list(test = test, statName = statName, stat = stat, df = df, p = p)
         if (isTRUE(o$showWelch)) {
             if (k == 2 && code != "ttest_welch") {
-                tt <- stats::t.test(y ~ g, var.equal = FALSE)
-                add(.("Welch's t-test"), "t", unname(tt$statistic), akmFmt(tt$parameter, 2), tt$p.value)
+                tt <- tryCatch(stats::t.test(y ~ g, var.equal = FALSE), error = function(e) NULL)
+                if (is.null(tt)) {
+                    add(.("Welch's t-test"), "t", NA, "", NA)
+                    tb$setNote("welch0", .('Welch’s test not computable: the groups have no variation.'))
+                } else
+                    add(.("Welch's t-test"), "t", unname(tt$statistic), akmFmt(tt$parameter, 2), tt$p.value)
             } else if (k > 2 && code != "anova_welch") {
-                ow <- stats::oneway.test(y ~ g, var.equal = FALSE)
-                add(.("Welch's ANOVA"), "F", unname(ow$statistic),
-                    paste0(akmFmt(ow$parameter[1], 0), ", ", akmFmt(ow$parameter[2], 2)), ow$p.value)
+                ow <- tryCatch(stats::oneway.test(y ~ g, var.equal = FALSE), error = function(e) NULL)
+                if (is.null(ow) || !is.finite(ow$statistic)) {
+                    add(.("Welch's ANOVA"), "F", NA, "", NA)
+                    tb$setNote("welch0", .('Welch’s ANOVA not computable: a group has no variation.'))
+                } else
+                    add(.("Welch's ANOVA"), "F", unname(ow$statistic),
+                        paste0(akmFmt(ow$parameter[1], 0), ", ", akmFmt(ow$parameter[2], 2)), ow$p.value)
             }
         }
         if (isTRUE(o$showRobust) && code != "robust") {
@@ -1079,7 +1137,7 @@ akmSecimPrivate <- function() list(
         f <- ctx$facts
         parts <- character()
         P <- function(...) parts <<- c(parts, paste0("<p>", ..., "</p>"))
-        adjName <- if (private$.opt("padjust", "bonferroni") == "holm") "Holm" else "Bonferroni"
+        adjName <- if (private$.opt("padjust", "holm") == "holm") "Holm" else "Bonferroni"
         paired <- f$aim == "compare" && f$design != "independent"
         categorical <- identical(private$.outcome, "categorical")
 
@@ -1091,12 +1149,19 @@ akmSecimPrivate <- function() list(
         # ---- methods
         m <- character()
         if (f$aim == "compare" && f$level == "continuous") {
-            m <- c(m, .('Normality was assessed with the Shapiro-Wilk test, histograms and Q-Q plots; extreme values were checked with the box plot (3×IQR) and modified Z-score (>3.5) methods.'))
-            param <- (isTRUE(f$normal) || isTRUE(f$large)) && !isTRUE(f$extremes)
+            m <- c(m, if (identical(private$.opt("outlierMethod", "iqr"), "none"))
+                .('Normality was assessed with the Shapiro-Wilk test, histograms and Q-Q plots.')
+                else .('Normality was assessed with the Shapiro-Wilk test, histograms and Q-Q plots; extreme values were identified with the Tukey box plot criterion (beyond 3×IQR from the box edges).'))
+            param <- (isTRUE(f$normal) || isTRUE(f$large)) && !isTRUE(f$extremes) && !isTRUE(f$zeroVar)
+            checked <- isFALSE(f$extremes)
             if (param && isTRUE(f$normal)) {
-                m <- c(m, .('The data were normally distributed and there were no extreme values.'))
+                m <- c(m, if (checked) .('The data were normally distributed and there were no extreme values.')
+                          else .('The data were normally distributed.'))
             } else if (param) {
-                m <- c(m, jmvcore::format(.('The sample size was large enough (n ≥ {n} in every group) to be robust to deviations from normality, and there were no extreme values.'), n = f$largeN))
+                m <- c(m, jmvcore::format(if (checked) .('The sample size was large enough (n ≥ {n} in every group) to be robust to deviations from normality, and there were no extreme values.')
+                                          else .('The sample size was large enough (n ≥ {n} in every group) to be robust to deviations from normality.'), n = f$largeN))
+            } else if (isTRUE(f$zeroVar) && !isTRUE(f$extremes)) {
+                m <- c(m, .('Because a group (or the paired differences) had no variation, a rank-based (non-parametric) test was used.'))
             } else if (isTRUE(f$extremes)) {
                 m <- c(m, .('Because extreme values were present, a non-parametric (or robust) method was used.'))
             } else {
@@ -1114,10 +1179,11 @@ akmSecimPrivate <- function() list(
             kw = jmvcore::format(.('Groups were compared with the Kruskal-Wallis test; pairwise comparisons were made with Dunn’s test ({adj} correction).'), adj = adjName),
             ttest_paired = .('Repeated measurements were compared with the paired samples t-test.'),
             wilcoxon = .('Repeated measurements were compared with the Wilcoxon signed-rank test.'),
-            rm_anova = jmvcore::format(.('Repeated measurements were compared with repeated measures ANOVA with Greenhouse-Geisser correction; pairwise comparisons were made with paired t-tests ({adj} correction).'), adj = adjName),
+            rm_anova = jmvcore::format(.('Repeated measurements were compared with repeated measures ANOVA (Greenhouse-Geisser correction when ε < 0.75, Huynh-Feldt otherwise); pairwise comparisons were made with paired t-tests ({adj} correction).'), adj = adjName),
             friedman = jmvcore::format(.('Repeated measurements were compared with the Friedman test; pairwise comparisons were made with the {post} ({adj} correction).'),
                 post = if (private$.opt("friedmanPost", "dunn") == "dunn") .('Dunn test') else .('Wilcoxon signed-rank test'), adj = adjName),
-            chisq = .('Categorical variables were compared with Pearson’s chi-square test.'),
+            chisq = if (isTRUE(f$is2x2)) .('Categorical variables were compared with the chi-square test with Yates continuity correction (2 × 2 table).')
+                    else .('Categorical variables were compared with Pearson’s chi-square test.'),
             fisher = .('Categorical variables were compared with Fisher’s exact test because at least one cell had an expected count below 5.'),
             fisher_rxc = .('Categorical variables were compared with the Fisher-Freeman-Halton exact test because more than 20% of the cells had expected counts below 5 (or a cell below 1).'),
             mcnemar = .('Paired categorical measurements were compared with the McNemar test.'),
@@ -1172,6 +1238,8 @@ akmSecimPrivate <- function() list(
                 else
                     jmvcore::format(.('No statistically significant relationship was found between {a} and {b} ({stats}).'),
                                     a = private$.v1, b = private$.v2, stats = stat)
+            } else if (is.na(main$p)) {
+                res <- .('The main test could not be computed (see the note under the test table); interpret the post-hoc comparisons and the sensitivity analyses instead.')
             } else {
                 what <- if (!paired) private$.dep else paste(ctx$vars, collapse = ", ")
                 res <- if (paired) {
@@ -1183,9 +1251,13 @@ akmSecimPrivate <- function() list(
                 }
                 er <- r$estRows
                 if (length(er) > 0 && length(er) <= 3) {
-                    res <- c(res, vapply(er, function(x)
-                        jmvcore::format(.('{measure} ({a} − {b}): {est} (95% CI {lo} to {hi}).'),
-                                        measure = x$measure, a = x$g1, b = x$g2, est = x$est, lo = x$lower, hi = x$upper), ""))
+                    res <- c(res, vapply(er, function(x) {
+                        if (any(c(x$lower, x$upper) %in% c("—", "", "NA")) || anyNA(c(x$lower, x$upper)))
+                            jmvcore::format(.('{measure} ({a} − {b}): {est} (95% CI not computable).'),
+                                            measure = x$measure, a = x$g1, b = x$g2, est = x$est)
+                        else jmvcore::format(.('{measure} ({a} − {b}): {est} (95% CI {lo} to {hi}).'),
+                                             measure = x$measure, a = x$g1, b = x$g2, est = x$est, lo = x$lower, hi = x$upper)
+                    }, ""))
                 } else if (length(er) > 3) {
                     res <- c(res, .('Pairwise differences with 95% confidence intervals are given in the table.'))
                 }
@@ -1197,7 +1269,7 @@ akmSecimPrivate <- function() list(
                         pairs = paste0(sp$g1, " – ", sp$g2, " (", sapply(sp$padj, akmFmtP), ")", collapse = "; "))
                 else .('None of the pairwise comparisons remained significant after correction.'))
             }
-            if (length(r$extraRows) > 0) {
+            if (length(r$extraRows) > 0 && !is.na(main$p)) {
                 ex <- r$extraRows
                 same <- all(vapply(ex, function(x) isTRUE(x$p < 0.05) == sig, logical(1)))
                 lst <- paste0(vapply(ex, function(x) x$test, ""), " ", vapply(ex, function(x) akmFmtP(x$p), ""), collapse = "; ")
@@ -1209,10 +1281,17 @@ akmSecimPrivate <- function() list(
 
         # ---- how to present the data
         if (f$aim == "compare" && f$level != "nominal" && !is.null(ctx$rows) && !categorical) {
-            param <- code %in% c("ttest_student", "ttest_welch", "anova_welch", "ttest_paired", "rm_anova")
             yy <- if (paired) c(ctx$Y) else ctx$dat$y
             d <- akmDataDecimals(yy) + 1
             rows <- ctx$rows[seq_len(min(length(ctx$rows), f$k))]
+            # presentation follows the presentation rule (akmDescNormal), not the test
+            # chosen: mean (SD) only if every group / measurement is normal
+            nonneg <- all(yy[is.finite(yy)] >= 0)
+            parts1 <- if (paired) lapply(seq_len(ncol(ctx$Y)), function(j) ctx$Y[, j])
+                      else split(ctx$dat$y, ctx$dat$g)
+            param <- f$level == "continuous" && all(vapply(parts1, function(x)
+                isTRUE(akmDescNormal(x, private$.opt("swAlpha", 0.05), private$.opt("largeN", 30), nonneg)$normal),
+                logical(1)))
             desc <- vapply(rows, function(x) {
                 if (param) paste0(x$group, ": ", akmFmt(x$mean, d), " (", akmFmt(x$sd, d), ")")
                 else paste0(x$group, ": ", akmFmt(x$median, d), " (", akmFmt(x$q1, d), "–", akmFmt(x$q3, d), ")")

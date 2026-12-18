@@ -27,11 +27,11 @@ testsihirbazClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Clas
             post <- switch(code,
                 anova_welch = .('If the omnibus test is significant, report the Games-Howell pairwise comparisons.'),
                 robust = .('If significant, report pairwise comparisons of trimmed means (Yuen test, walrus module).'),
-                kw = .('If significant, report Dunn pairwise comparisons with Bonferroni correction.'),
-                rm_anova = .('If significant, compare the measurements pairwise with Bonferroni correction.'),
-                friedman = .('If significant, report Dunn (or pairwise Wilcoxon) comparisons with Bonferroni correction.'),
-                chisq = , fisher_rxc = .('With 3 or more groups, follow a significant result with pairwise comparisons and Bonferroni correction.'),
-                cochran = .('If significant, compare the measurements pairwise with McNemar tests and Bonferroni correction.'),
+                kw = .('If significant, report Dunn pairwise comparisons with Holm correction.'),
+                rm_anova = .('If significant, compare the measurements pairwise with Holm correction.'),
+                friedman = .('If significant, report Dunn (or pairwise Wilcoxon) comparisons with Holm correction.'),
+                chisq = , fisher_rxc = .('With 3 or more groups, follow a significant result with pairwise comparisons and Holm correction.'),
+                cochran = .('If significant, compare the measurements pairwise with McNemar tests and Holm correction.'),
                 NULL)
             desc <- switch(code,
                 ttest_student = , ttest_welch = , anova_welch = , ttest_paired = , rm_anova = , pearson =

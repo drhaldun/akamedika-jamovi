@@ -136,7 +136,7 @@ verisetiClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             i$group <- if (measure == "id") "id" else if (measure == "continuous") "numeric"
                        else if (freeText) "text" else measure
             if (measure == "continuous" && i$n >= 3 && i$distinct > 7) {
-                fl <- akmExtremeFlags(i$vals, "both")
+                fl <- akmExtremeFlags(i$vals, "iqr")
                 i$ext <- sum(fl)
                 i$extVals <- i$vals[fl]
             }
@@ -342,7 +342,7 @@ verisetiClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class(
             num <- infos[grp == "numeric"]
             m <- c(.('Before the analysis, the dataset was checked for variable types, value labels, distinct values and data-quality problems.'),
                    if (o$missAnalysis) .('Missing data were examined per variable, as groups of variables missing in the same cases and as patterns. Values missing by design (not applicable) were identified and left out of the MCAR / MAR checks; whether the remaining missingness was related to the other variables was checked with the Mann-Whitney U and chi-square / Fisher tests (Benjamini-Hochberg correction), and Little’s MCAR test was applied to numeric variables with 1–50% missing values.'),
-                   jmvcore::format(.('Normality was assessed with the Shapiro-Wilk test; for n ≥ {n} with a significant test it was judged on the histogram, Q-Q plot, skewness and kurtosis. Outliers and extreme values were identified with the Tukey box plot (1.5 and 3 × IQR) and Z / modified Z-scores.'), n = largeN))
+                   jmvcore::format(.('Normality was assessed with the Shapiro-Wilk test; for n ≥ {n} with a significant test it was judged on skewness and kurtosis (Kim 2013) and, for variables that cannot be negative, on whether the mean was at least twice the standard deviation (Altman and Bland 1996). Outliers and extreme values were identified with the Tukey box plot (1.5 and 3 × IQR).'), n = largeN))
             if (length(glev) > 0)
                 m <- c(m, if (o$missAnalysis)
                     jmvcore::format(.('Missing values and category counts were also examined in each group of {v}; missingness was compared between the groups with the chi-square or Fisher’s exact test.'), v = o$split)

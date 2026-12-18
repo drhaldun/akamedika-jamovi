@@ -1,0 +1,165 @@
+---
+name: ornekdagilim
+title: "Sampling Distribution: Standard Error and Confidence Interval"
+menuGroup: Akamedika Learn
+menuTitle: "Sampling Distribution: SE and CI"
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Interactive simulation for teaching the standard error and confidence
+        intervals. Samples are drawn from a population (normal, skewed,
+        uniform, bimodal or binary); the sampling distribution of the mean,
+        median or proportion builds up, its spread is compared with the
+        theoretical standard error, and the confidence interval of every
+        sample is shown with the running coverage. No data are needed.
+
+options:
+    - name: data
+      type: Data
+
+    - name: shape
+      title: Population distribution
+      type: List
+      options:
+        - name: normal
+          title: Normal
+        - name: right
+          title: Right-skewed (e.g. CRP, length of stay)
+        - name: left
+          title: Left-skewed
+        - name: uniform
+          title: Uniform
+        - name: bimodal
+          title: Bimodal
+        - name: binary
+          title: Binary (proportion, e.g. prevalence)
+      default: normal
+
+    - name: mu
+      title: Population mean (μ)
+      type: Number
+      default: 120
+
+    - name: sigma
+      title: Population SD (σ)
+      type: Number
+      default: 15
+      min: 0.0001
+
+    - name: p
+      title: Population proportion (p)
+      type: Number
+      default: 0.3
+      min: 0.001
+      max: 0.999
+
+    - name: varName
+      title: Variable name
+      type: String
+      default: ''
+
+    - name: n
+      title: Sample size (n)
+      type: Integer
+      default: 25
+      min: 2
+      max: 400
+
+    - name: stat
+      title: Statistic
+      type: List
+      options:
+        - name: mean
+          title: Mean
+        - name: median
+          title: Median
+      default: mean
+
+    - name: ciLevel
+      title: Confidence level (%)
+      type: Number
+      default: 95
+      min: 50
+      max: 99.9
+
+    - name: ciMethod
+      title: Confidence interval of the mean
+      type: List
+      options:
+        - name: t
+          title: "σ unknown: t distribution, s/√n"
+        - name: z
+          title: "σ known: z, σ/√n"
+      default: t
+
+    - name: propCI
+      title: Confidence interval of the proportion
+      type: List
+      options:
+        - name: wald
+          title: Wald (p̂ ± z·SE)
+        - name: wilson
+          title: Wilson score
+      default: wald
+
+    - name: speed
+      title: Animation speed
+      type: List
+      options:
+        - name: slow
+          title: Slow
+        - name: normal
+          title: Normal
+        - name: fast
+          title: Fast
+      default: normal
+
+    - name: showTheory
+      title: Theoretical normal curve on the sampling distribution
+      type: Bool
+      default: true
+
+    - name: showCI
+      title: Confidence interval panel
+      type: Bool
+      default: true
+
+    - name: showSEN
+      title: Standard error versus sample size panel
+      type: Bool
+      default: true
+
+    - name: zoom
+      title: Start zoomed in on the sampling distribution
+      type: Bool
+      default: false
+
+    - name: showTable
+      title: Theoretical values
+      type: Bool
+      default: true
+
+    - name: showNotes
+      title: Teaching notes and exercises
+      type: Bool
+      default: true
+
+    - name: showHelp
+      title: Panel explanations
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...

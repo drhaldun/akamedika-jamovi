@@ -32,9 +32,12 @@ akmT1Private <- function() list(
                range = .('Median (min–max)'), .('Median (IQR)'))
     },
 
-    # quartiles with the chosen definition (SPSS weighted average or R default)
+    # quantile type of the chosen definition: R / jamovi linear interpolation (7, default)
+    # or SPSS weighted average (6); used for the tables, box plots and the outlier rules
+    .qtype = function() if (self$options$pcMethod == "r7") 7 else 6,
+
     .quart = function(v, probs = c(0.25, 0.5, 0.75))
-        stats::quantile(v, probs, type = if (self$options$pcMethod == "r7") 7 else 6, names = FALSE),
+        stats::quantile(v, probs, type = private$.qtype(), names = FALSE),
 
     # p value and the test statistic as text for one group comparison
     .groupTest = function(code, y, g) {
@@ -64,7 +67,7 @@ akmT1Private <- function() list(
                 list(p = w$p, txt = paste0("F(", akmFmt(w$df1, 0), ", ", akmFmt(w$df2, 1), ") = ", akmFmt(w$F, 2)))
             },
             chisq = {
-                w <- suppressWarnings(stats::chisq.test(table(g, y), correct = FALSE))
+                w <- suppressWarnings(stats::chisq.test(table(g, y), correct = TRUE))   # yalnız 2×2'de Yates uygulanır
                 list(p = w$p.value, txt = paste0("χ²(", w$parameter, ") = ", akmFmt(w$statistic, 2)))
             },
             fisher = , fisher_rxc = list(p = akmGroupP(code, y, g), txt = .('exact test')),
@@ -81,10 +84,12 @@ akmT1Private <- function() list(
             t <- stats::t.test(a, b)
             c(mean(a) - mean(b), t$conf.int)
         } else {
-            w <- suppressWarnings(stats::wilcox.test(a, b, conf.int = TRUE, exact = FALSE))
-            c(unname(w$estimate), w$conf.int)
+            w <- akmWilcox(a, b)
+            c(akmHL(a, b), w$conf.int)
         }, error = function(e) NULL)
-        if (is.null(r)) "—" else paste0(f(r[1]), " (", f(r[2]), " to ", f(r[3]), ")")
+        if (is.null(r)) return("—")
+        if (any(!is.finite(r[2:3]))) return(f(r[1]))     # CI not computable (all values tied)
+        paste0(f(r[1]), " (", f(r[2]), " to ", f(r[3]), ")")
     },
 
     .catDiff = function(f, g, lev) {
@@ -139,9 +144,9 @@ akmT1Private <- function() list(
         k <- length(glev)
         multi <- hasG && k >= 2
         rct <- o$design == "rct"
-        m <- list(hasG = hasG, multi = multi, k = k, glev = glev, gcols = if (multi) paste0("g", seq_len(k)) else character(),
+        m <- list(hasG = hasG, multi = multi, k = k, rct = rct, glev = glev, gcols = if (multi) paste0("g", seq_len(k)) else character(),
                   showTotal = !multi || o$showTotal, showN = o$showN,
-                  showP = multi && o$showP && !rct, showSMD = multi && (o$showSMD || o$design != "general"),
+                  showP = multi && o$showP, showSMD = multi && (o$showSMD || o$design != "general"),
                   showDiff = multi && k == 2 && o$showDiff, showOR = multi && k == 2 && o$showOR,
                   ordG = multi && isTRUE(ordered) && k >= 3, N = N, gn = gn, stratum = stratum,
                   rows = list(), fmtsOf = list(), used = character(), manyCat = character(),
@@ -165,6 +170,7 @@ akmT1Private <- function() list(
         gAll <- if (hasG) self$data[[o$group]] else NULL
         sel <- idx & (if (hasG) !is.na(gAll) else TRUE)
         g <- if (hasG) akmReorder(droplevels(as.factor(gAll[sel])), o$groupOrder) else NULL
+        natG <- if (hasG) levels(akmReorder(droplevels(as.factor(gAll[sel])), "data")) else character()
         glev <- if (hasG) levels(g) else character()
         k <- length(glev)
         multi <- hasG && k >= 2
@@ -224,6 +230,9 @@ akmT1Private <- function() list(
             exact <- v %in% o$forceExact
             gv <- if (multi) droplevels(g[ok]) else NULL
             canTest <- multi && length(levels(gv)) >= 2
+            # trend tests use the natural order of the groups, not the display order
+            # (reverse / by frequency) chosen for the columns
+            gT <- if (multi) factor(as.character(gv), levels = intersect(natG, levels(gv))) else NULL
 
             for (part in parts) {
                 if (part %in% c("cont", "ord")) {
@@ -269,10 +278,13 @@ akmT1Private <- function() list(
                                 r$tstat <- tst$txt
                                 m$used <- c(m$used, tst$code)
                             }
+                            # ordinal variables: Yang-Dalton over the categories, as the
+                            # note says (and as tableone treats ordered factors), not the
+                            # mean difference of the codes (audit D9)
                             if (m$showSMD && canTest)
-                                r$smd <- akmSMD(xv, gv)
+                                r$smd <- if (isOrd) akmSMD(as.character(x[ok]), gv, categorical = TRUE) else akmSMD(xv, gv)
                             if (m$showTrend && canTest)
-                                r$trend <- akmJT(xv, gv)$p
+                                r$trend <- akmJT(xv, gT)$p
                             if (m$showDiff && canTest)
                                 r$diff <- private$.contDiff(xv, gv, fmts[1], dg)
                             if (m$showOR && canTest)
@@ -283,6 +295,8 @@ akmT1Private <- function() list(
                 } else {
                     xf <- akmReorder(droplevels(as.factor(x)), o$catOrder)
                     levs <- levels(xf)
+                    natX <- levels(akmReorder(droplevels(as.factor(x)), "data"))
+                    xT <- function(z) factor(as.character(z), levels = intersect(natX, levels(z)))
                     binary <- isTRUE(o$binaryOneRow) && length(levs) == 2 && !both
                     tst <- NULL
                     if (m$showP && canTest && !both) {
@@ -324,7 +338,7 @@ akmT1Private <- function() list(
                         r$lab <- lab
                         r$smd <- smd
                         if (m$showTrend && canTest)
-                            r$trend <- akmLinLin(xf[ok], gv)$p
+                            r$trend <- akmLinLin(xf[ok] == lv2, gT, ca = TRUE)$p
                         if (m$showDiff && canTest)
                             r$diff <- private$.catDiff(xf[ok], gv, lv2)
                         if (!is.null(ors))
@@ -339,7 +353,8 @@ akmT1Private <- function() list(
                         }
                         r$smd <- smd
                         if (m$showTrend && canTest && !both && (type == "ordinal" || length(levs) == 2))
-                            r$trend <- akmLinLin(if (type == "ordinal") xf[ok] else xf[ok] == levs[2], gv)$p
+                            r$trend <- if (type == "ordinal") akmLinLin(xT(xf[ok]), gT)$p
+                                       else akmLinLin(xf[ok] == levs[2], gT, ca = TRUE)$p
                         add(r)
                         for (lv in levs) {
                             r <- newRow(paste0(v, "|", lv), lv, "", "indent")
@@ -349,7 +364,7 @@ akmT1Private <- function() list(
                             if (!is.null(ors))
                                 r$or <- ors[[lv]]
                             if (m$showTrend && canTest && type != "ordinal" && length(levs) > 2)
-                                r$trend <- akmLinLin(xf[ok] == lv, gv)$p
+                                r$trend <- akmLinLin(xf[ok] == lv, gT, ca = TRUE)$p
                             add(r)
                         }
                     }
@@ -424,13 +439,15 @@ akmT1Private <- function() list(
         nt$fmt <- jmvcore::format(.('Data are {mean}, {median} or n (%); percentages are {pct}.'),
                                   mean = private$.statLabel("meansd"), median = private$.statLabel("mediqr"), pct = pctTxt)
         if (m$anyVisual)
-            nt$vis <- .('For groups with n ≥ 30 and Shapiro-Wilk p ≤ 0.05 the format was chosen on skewness and kurtosis (Kim 2013) in place of the visual check; confirm with the histogram and Q-Q plot.')
+            nt$vis <- .('For groups with n ≥ 30 and Shapiro-Wilk p ≤ 0.05 the format was chosen on skewness and kurtosis (Kim 2013) and, for variables that cannot be negative, on whether the mean was at least twice the standard deviation (Altman and Bland 1996).')
         if (m$anyCont && o$autoDecimals)
             nt$dec <- if (isTRUE(private$.derived))
                 .('Continuous summaries are given with one more decimal place than the data (calculated values: two significant digits taken as the data precision).')
                 else .('Continuous summaries are given with one more decimal place than the data.')
         if (o$design == "rct" && m$multi)
-            nt$design <- .('Randomised trial: following CONSORT, baseline differences are not tested for significance; standardized mean differences (SMD) are shown instead.')
+            nt$design <- if (m$showP)
+                .('Randomised trial: baseline differences between the groups arise by chance; P values are shown for information only and do not test the success of randomisation (CONSORT does not recommend significance testing of baseline differences). Judge clinically important imbalance by the standardized mean difference (SMD).')
+            else .('Randomised trial: following CONSORT, baseline differences are not tested for significance; standardized mean differences (SMD) are shown instead.')
         if (o$design == "obs" && m$multi)
             nt$design <- .('Observational study: following STROBE, imbalance between the groups is judged on the standardized mean difference (SMD) rather than on p values.')
         if (m$showSMD)
@@ -520,7 +537,8 @@ akmT1Private <- function() list(
         lab <- function(r) r$lab
         main <- Filter(function(r) !is.null(r$varName), m$rows)
         s <- character()
-        if (m$showP) {
+        # randomised trial: p values are for information only, no significance statements
+        if (m$showP && !isTRUE(m$rct)) {
             sig <- Filter(function(r) isTRUE(r$p < 0.05), main)
             s <- c(s, if (length(sig) == 0) .('The groups did not differ significantly in any of the characteristics.')
                       else jmvcore::format(.('The groups differed significantly in {v}; the other characteristics were similar.'),

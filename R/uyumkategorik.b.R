@@ -39,11 +39,9 @@ uyumkategorikClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Cla
             if (nrow(raw) < 2)
                 jmvcore::reject(.('At least two complete cases are needed.'))
             ordinal <- all(vapply(raw, is.ordered, logical(1)))
-            lev <- levels(raw[[1]])
-            if (is.null(lev))
-                lev <- character()
-            for (v in raw)
-                lev <- union(lev, if (is.factor(v)) levels(v) else sort(unique(as.character(v))))
+            # one category order for all raters: the order of each rater's (ordered)
+            # levels is kept, numeric labels sorted numerically (weights depend on it)
+            lev <- akmMergeOrder(raw)
             R <- as.data.frame(lapply(raw, function(x) factor(as.character(x), levels = lev)))
             names(R) <- vars
             lvl <- o$ciWidth / 100
@@ -62,10 +60,19 @@ uyumkategorikClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Cla
 
             if (length(vars) == 2) {
                 for (w in weights) {
-                    kk <- akmCohenKappa(R[[1]], R[[2]], lev, w)
+                    kk <- akmCohenKappa(R[[1]], R[[2]], lev, w, level = lvl)
+                    # SE 0 (perfect agreement, or one rater with a single category):
+                    # a zero-width interval says nothing; leave it blank (audit C16)
+                    if (!isTRUE(kk$se > 1e-6)) {
+                        kk$lower <- kk$upper <- NA_real_
+                        if (is.finite(kk$kappa))
+                            kt$setNote("se0", .('Confidence interval not shown: the standard error is 0 (perfect agreement, or a rater used a single category).'))
+                    }
                     if (w == "none") main <- kk
-                    kt$addRow(rowKey = w, values = list(method = wname(w), kappa = kk$kappa, se = kk$se,
-                        lower = kk$lower, upper = kk$upper, z = kk$z, p = kk$p, interp = private$.interp(kk$kappa)))
+                    bl <- function(x) if (is.numeric(x) && !is.finite(x)) "" else x
+                    kt$addRow(rowKey = w, values = list(method = wname(w), kappa = bl(kk$kappa), se = bl(kk$se),
+                        lower = bl(kk$lower), upper = bl(kk$upper),
+                        z = bl(kk$z), p = bl(kk$p), interp = private$.interp(kk$kappa)))
                 }
                 kt$addRow(rowKey = "pabak", values = list(method = .('PABAK (prevalence- and bias-adjusted kappa)'),
                     kappa = main$pabak, se = "", lower = "", upper = "", z = "", p = "", interp = private$.interp(main$pabak)))
@@ -85,12 +92,15 @@ uyumkategorikClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Cla
                 kt$addRow(rowKey = "fleiss", values = list(method = .("Fleiss' kappa"), kappa = fk$kappa, se = "",
                     lower = bci[1], upper = bci[2], z = fk$z, p = fk$p, interp = private$.interp(fk$kappa)))
                 pr <- akmPairs(vars)
-                w <- if (ordinal && o$weights %in% c("auto", "quadratic")) "quadratic" else if (o$weights == "linear") "linear" else "none"
+                w <- switch(o$weights, auto = if (ordinal) "quadratic" else "none",
+                            none = "none", linear = "linear", quadratic = "quadratic")
                 pairRes <- lapply(pr, function(ij) {
-                    kk <- akmCohenKappa(R[[ij[1]]], R[[ij[2]]], lev, w)
+                    kk <- akmCohenKappa(R[[ij[1]]], R[[ij[2]]], lev, w, level = lvl)
                     c(list(r1 = vars[ij[1]], r2 = vars[ij[2]]), kk[c("kappa", "lower", "upper", "p")])
                 })
-                light <- mean(vapply(pairRes, function(x) x$kappa, numeric(1)))
+                # Light (1971): mean of the unweighted pairwise Cohen kappas
+                light <- mean(vapply(pr, function(ij)
+                    akmCohenKappa(R[[ij[1]]], R[[ij[2]]], lev, "none", level = lvl)$kappa, numeric(1)))
                 kt$addRow(rowKey = "light", values = list(method = .("Light's kappa (mean of pairwise kappas)"), kappa = light,
                     se = "", lower = "", upper = "", z = "", p = "", interp = private$.interp(light)))
                 kt$setNote("boot", .('Confidence interval of Fleiss’ kappa: percentile bootstrap (1000 resamples of cases).'))
@@ -160,7 +170,14 @@ uyumkategorikClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Cla
         .report = function(main, vars, lvl, ordinal) {
             ci <- round(100 * lvl, 1)
             method <- if (length(vars) == 2) .("Cohen's kappa") else .("Fleiss' kappa")
-            s <- jmvcore::format(.('Agreement between {raters} was assessed with {m}. Agreement was {level} (κ = {k}, {ci}% CI {lo}–{hi}; {p}; n = {n}).'),
+            s <- if (!is.finite(main$kappa))
+                jmvcore::format(.('Agreement between {raters} was assessed with {m}. Kappa could not be computed because the raters used only one category (expected agreement 100%); report the observed agreement instead (n = {n}).'),
+                    raters = paste(vars, collapse = ", "), m = method, n = main$n)
+            else if (any(is.na(c(main$lower, main$upper))))
+                jmvcore::format(.('Agreement between {raters} was assessed with {m}. Agreement was {level} (κ = {k}; {p}; n = {n}); a confidence interval cannot be given because the standard error is 0.'),
+                    raters = paste(vars, collapse = ", "), m = method, level = tolower(private$.interp(main$kappa)),
+                    k = akmFmt(main$kappa, 3), p = akmFmtP(main$p), n = main$n)
+            else jmvcore::format(.('Agreement between {raters} was assessed with {m}. Agreement was {level} (κ = {k}, {ci}% CI {lo}–{hi}; {p}; n = {n}).'),
                 raters = paste(vars, collapse = ", "), m = method, level = tolower(private$.interp(main$kappa)),
                 k = akmFmt(main$kappa, 3), ci = ci, lo = akmFmt(main$lower, 3), hi = akmFmt(main$upper, 3),
                 p = akmFmtP(main$p), n = main$n)

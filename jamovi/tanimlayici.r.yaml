@@ -442,11 +442,8 @@ items:
         - name: tukey
           title: Box plot (Tukey)
           type: text
-        - name: z
-          title: Z
-          type: number
-        - name: mz
-          title: Modified Z
+        - name: dist
+          title: Distance (×IQR)
           type: number
 
     - name: extremeN

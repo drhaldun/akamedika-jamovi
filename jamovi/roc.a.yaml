@@ -11,7 +11,7 @@ description:
     main: >-
         ROC analysis of one or more continuous index tests against a
         dichotomous reference standard: area under the curve with DeLong
-        confidence intervals, optimal cut-off (Youden and others), full
+        confidence intervals, cut-off (Youden and others), full
         diagnostic accuracy at the cut-off and DeLong comparison of tests.
 
 options:
@@ -56,7 +56,7 @@ options:
       default: auto
 
     - name: cutMethod
-      title: Optimal cut-off
+      title: Selected cut-off
       type: List
       options:
         - name: youden

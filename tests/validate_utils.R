@@ -47,6 +47,18 @@ Fref <- av[["Error: id:time"]][[1]][["F value"]][1]
 ok("rmANOVA F", rm$F, Fref)
 ref <- rstatix::anova_test(long, dv = v, wid = id, within = time)
 ok("GG epsilon", rm$eps, ref$`Sphericity Corrections`$GGe, 1e-2)
+ok("HF epsilon (car via rstatix)", rm$epsHF, min(1, ref$`Sphericity Corrections`$HFe), 1e-2)
+# strong sphericity violation (GG epsilon < 0.75): the module uses GG, and HF agrees with car
+set.seed(21)
+b <- rnorm(20)
+Ys <- cbind(b + rnorm(20, 0, 0.3), b + rnorm(20, 0, 0.3), rnorm(20, 1, 3), rnorm(20, 1.5, 6))
+rms <- akmRmAnova(Ys)
+longs <- data.frame(v = c(Ys), time = factor(rep(paste0("t", 1:4), each = 20)), id = factor(rep(1:20, 4)))
+refs <- rstatix::anova_test(longs, dv = v, wid = id, within = time)$`Sphericity Corrections`
+ok("Sphericity violated: GG epsilon < 0.75 -> Greenhouse-Geisser used", rms$eps < 0.75 && isTRUE(rms$useGG), TRUE)
+ok("GG epsilon (violated)", rms$eps, refs$GGe, 1e-2)
+ok("HF epsilon (violated, car via rstatix)", rms$epsHF, min(1, refs$HFe), 1e-2)
+ok("rmANOVA tiny n: HF falls back to GG instead of NaN", is.finite(akmRmAnova(cbind(c(1, 2), c(2, 4)))$epsHF), TRUE)
 
 # --- Cochran Q vs hand example (Sheskin) ------------------------------------------
 X <- matrix(c(1,1,1, 1,1,0, 0,1,0, 0,0,0, 1,1,1, 0,1,1, 0,1,0, 1,1,0, 0,0,0, 1,1,1, 0,1,0, 0,1,1), ncol = 3, byrow = TRUE)
@@ -278,3 +290,63 @@ ok("Data decimals: unrounded salaries around 3250 -> derived 0", as.numeric(akmD
 ok("Data decimals: integers mixed with unrounded values -> derived", isTRUE(attr(akmDataDecimals(c(4150, 3550, 8163.12615224, 6922.46959568)), "derived")), TRUE)
 ok("Data decimals: large recorded values with 2 decimals", akmDataDecimals(c(123456.25, 98765.5, 100000.75)), 2)
 ok("Data decimals: floating point noise ignored", akmDataDecimals(c(0.1 * 3, 0.7, 1.2)), 1)
+
+
+# --- 2026-11-01 method revision: R7 quartiles, Tukey-only extremes, Yates 2x2, Altman-Bland --
+xq <- c(2, 4, 4, 5, 7, 9, 10, 15, 21, 40)
+ok("Quartiles: linear interpolation (type 7)", akmQuartiles(xq), quantile(xq, c(.25, .5, .75), type = 7, names = FALSE))
+xe <- c(xq, 80)   # 80 lies beyond Q3 + 3 x IQR, 40 only beyond 1.5 x IQR
+ok("Extremes: Tukey 3 x IQR only", which(akmExtremeFlags(xe)), 11)
+ok("Extremes: legacy method 'both' treated as Tukey", akmExtremeFlags(xq, "both"), akmExtremeFlags(xq, "iqr"))
+z0 <- c(rep(0, 20), 3, 8)
+ot0 <- akmOutlierTable(z0, seq_along(z0))
+ok("Outlier list, IQR = 0: values outside the box are extreme", sort(ot0$row), c(21, 22))
+ok("Outlier list, IQR = 0: distance blank (NA), not Inf", all(is.na(ot0$dist)), TRUE)
+ot1 <- akmOutlierTable(xq, seq_along(xq))
+ok("Outlier list: distance from the nearer box edge in IQR units", ot1$dist[ot1$row == 10], (40 - quantile(xq, .75, type = 7)) / IQR(xq, type = 7))
+m22 <- matrix(c(12, 5, 7, 16), 2)
+gq <- factor(rep(c("A", "B", "A", "B"), c(12, 5, 7, 16))); yq <- factor(rep(c("y", "y", "n", "n"), c(12, 5, 7, 16)))
+ok("Group p (2 x 2 chi-square) uses Yates", akmGroupP("chisq", yq, gq), suppressWarnings(chisq.test(table(gq, yq), correct = TRUE))$p.value)
+set.seed(11); los <- rexp(120, 1 / 4)
+ok("Altman-Bland: non-negative, mean < 2 SD -> not normal", isTRUE(mean(los) < 2 * sd(los)) && identical(akmShapeOK(los), FALSE), TRUE)
+set.seed(12); hb <- rnorm(200, 13, 1.5)
+ok("Altman-Bland: mean >= 2 SD leaves the decision to skewness/kurtosis", akmShapeOK(hb), TRUE)
+
+
+# --- 2026-12-17 audit fixes (DENETIM_20261217.md) -------------------------------------
+source("R/00-estim.R")
+ha <- c(3, 5, 2, 8, 6, 7, 4, 5, 9, 12, 3, 4, 40); hb <- c(3, 4, 2, 5, 7, 3, 4, 1, 6, 5, 3, 2, 4)
+ok("A5 Hodges-Lehmann (paired) = DescTools::HodgesLehmann", akmHL(ha - hb), DescTools::HodgesLehmann(ha - hb))
+hx <- c(5, 5, 5, 5, 5, 5, 5, 5); hy <- c(4, 5, 6, 7, 5, 6, 4, 8)
+ok("A6 Hodges-Lehmann (two samples) = DescTools::HodgesLehmann", akmHL(hx, hy), DescTools::HodgesLehmann(hx, hy))
+ya <- c(1, 2, 3, 3, 3, 4, 9); yb <- c(2, 2, 3, 3, 3, 4, 5)
+yu <- WRS2::yuen(y ~ g, data.frame(y = c(ya, yb), g = factor(rep(c("A", "B"), each = 7))))
+ok("A7 Yuen SE when trimmed means are equal (WRS2 CI half-width / t)", akmYuenSE(ya, yb) * qt(.975, yu$df), diff(yu$conf.int) / 2)
+tb <- matrix(c(10, 3, 0, 6, 12, 4, 0, 7, 9), 3, byrow = TRUE)
+bw <- akmBowker(tb)
+ok("B2 McNemar-Bowker over non-empty pairs (DescTools::BowkerTest drops none here)", c(bw$stat, bw$df),
+   c(sum((tb[upper.tri(tb)] - t(tb)[upper.tri(tb)])^2 / (tb[upper.tri(tb)] + t(tb)[upper.tri(tb)]), na.rm = TRUE), 2))
+ok("B11 Cochran Q, no change between measurements -> Q = 0, p = 1", unlist(akmCochranQ(cbind(c(1, 1, 0, 0), c(1, 1, 0, 0), c(1, 1, 0, 0)))[c("Q", "p")]), c(0, 1))
+ok("B6 exact rule: 2 x 2 with expected < 5 -> Fisher", akmNeedsExact(matrix(c(8, 2, 1, 5), 2)), TRUE)
+ok("C5 limits of agreement always mean ± 1.96 SD (CI level 90%)",
+   { set.seed(9); a1 <- rnorm(30); a2 <- a1 + rnorm(30, .2, .5); ba <- akmBlandAltman(a1, a2, level = .90); c(ba$loa_lo[1], ba$loa_hi[1]) },
+   { d <- a1 - a2; mean(d) + c(-1, 1) * qnorm(.975) * sd(d) })
+cc <- data.frame(cut = 1:4, sens = c(1, .9, .9, .5), spec = c(.2, .6, .7, .9))
+ok("C4 cut-off for sensitivity >= 0.9: highest specificity, ties broken by sensitivity", akmOptimalCut(cc, "sens", .9)$cut, 3)
+ok("C4 target not reachable is flagged", isFALSE(attr(akmOptimalCut(cc, "spec", .95), "reached")), TRUE)
+ok("C8 cut-off shown with all its digits", as.numeric(akmFmtCut(241293)), 241293)
+set.seed(5); xt <- rbinom(90, 1, .4); gt <- rep(1:3, each = 30)
+ok("D8 Cochran-Armitage (N r^2) = DescTools::CochranArmitageTest",
+   akmLinLin(xt, gt, ca = TRUE)$p, DescTools::CochranArmitageTest(table(xt, gt))$p.value)
+ok("C2 merged category order keeps the ordinal order",
+   as.numeric(akmMergeOrder(list(factor(c("low", "high"), levels = c("low", "high"), ordered = TRUE),
+                      factor(c("low", "mid", "high"), levels = c("low", "mid", "high"), ordered = TRUE))) == c("low", "mid", "high")), rep(1, 3))
+ok("B11 Wilson interval for x = 0 starts exactly at 0, for x = n ends at 1 (DescTools)",
+   c(akmPropCI(0, 40, "wilson")[2], akmPropCI(10, 10, "wilson")[3]),
+   c(DescTools::BinomCI(0, 40, method = "wilson")[2], DescTools::BinomCI(10, 10, method = "wilson")[3]))
+ok("B5 no events at all: RR and OR not estimable (NA), risk difference 0",
+   { rmz <- akmRiskMeasures(0, 40, 0, 10); c(is.na(rmz$rr[1]), is.na(rmz$or[1]), rmz$rd[1]) }, c(1, 1, 0))
+yd <- function(a, b) { lev <- sort(unique(c(a, b))); pa <- prop.table(table(factor(a, lev)))[-1]; pb <- prop.table(table(factor(b, lev)))[-1]
+    S <- (diag(pa, length(pa)) - outer(pa, pa) + diag(pb, length(pb)) - outer(pb, pb)) / 2; sqrt(drop(t(pa - pb) %*% MASS::ginv(S) %*% (pa - pb))) }
+set.seed(8); so <- sample(c("I", "II", "III"), 60, TRUE, prob = c(.5, .3, .2)); sg <- rep(c("A", "B"), each = 30)
+ok("D9 ordinal SMD = Yang-Dalton over categories (tableone formula)", akmSMD(so, sg, categorical = TRUE), yd(so[sg == "A"], so[sg == "B"]))

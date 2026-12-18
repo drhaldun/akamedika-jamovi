@@ -1,20 +1,47 @@
 ---
 title: Akamedika Medical Statistics
 name: akamedika
-version: 0.4.39
+version: 0.4.41
 jms: '1.0'
 authors:
   - Haldun Akoğlu
   - Akamedika
 maintainer: Haldun Akoğlu <haldunakoglu@akamedika.com>
-date: '2026-11-01'
+date: '2026-12-17'
 type: R
 description: >-
   Medical statistics toolkit prepared for Akamedika courses: descriptives and
   Table 1, sample size, test selection and analysis following the Akamedika
   decision rules for numeric and categorical outcomes, correlation, risk
   measures (RR, OR, NNT/NNH), agreement (kappa, ICC, Bland-Altman), diagnostic
-  accuracy and ROC analyses, with reporting suggestions. Turkish and English.
+  accuracy and ROC analyses, with reporting suggestions. The Akamedika Learn
+  menu holds interactive teaching simulations (sampling distribution, standard
+  error and confidence interval; robustness of the t-test and ANOVA). Turkish
+  and English.
+datasets:
+  - name: akamedika_cohort
+    path: akamedika_cohort.csv
+    description: >-
+      Simulated clinical cohort (160 patients, treatment vs control) with
+      demographics, skewed and paired measures, an ordinal stage and a binary
+      outcome. Try Dataset Analysis, Descriptives and Table 1, the comparison
+      analyses, Correlation and Risk Measures. Simulated data, no real patients.
+    tags:
+      - Table 1
+      - Comparison
+      - Risk
+  - name: akamedika_diagnostic
+    path: akamedika_diagnostic.csv
+    description: >-
+      Simulated diagnostic accuracy and agreement data (120 cases): a reference
+      standard, a continuous marker and its dichotomized test, two measurement
+      methods and two raters. Try Diagnostic Test, ROC Analysis and the
+      agreement analyses (kappa, ICC, Bland-Altman). Simulated data, no real
+      patients.
+    tags:
+      - Diagnostic
+      - ROC
+      - Agreement
 analyses:
   - title: Dataset Analysis
     name: veriseti
@@ -195,8 +222,8 @@ analyses:
     description: >-
       ROC analysis of one or more continuous index tests against a dichotomous
       reference standard: area under the curve with DeLong confidence intervals,
-      optimal cut-off (Youden and others), full diagnostic accuracy at the
-      cut-off and DeLong comparison of tests.
+      cut-off (Youden and others), full diagnostic accuracy at the cut-off and
+      DeLong comparison of tests.
   - title: Diagnostic Test Calculator (2×2)
     name: tanisalhesap
     ns: akamedika
@@ -209,6 +236,32 @@ analyses:
       standard: sensitivity, specificity, predictive values, likelihood ratios,
       accuracy, diagnostic odds ratio and Youden index with confidence
       intervals, post-test probabilities and a Fagan nomogram.
+  - title: 'Sampling Distribution: Standard Error and Confidence Interval'
+    name: ornekdagilim
+    ns: akamedika
+    category: analyses
+    menuGroup: Akamedika Learn
+    menuTitle: 'Sampling Distribution: SE and CI'
+    description: >-
+      Interactive simulation for teaching the standard error and confidence
+      intervals. Samples are drawn from a population (normal, skewed, uniform,
+      bimodal or binary); the sampling distribution of the mean, median or
+      proportion builds up, its spread is compared with the theoretical standard
+      error, and the confidence interval of every sample is shown with the
+      running coverage. No data are needed.
+  - title: Robustness of the t-Test and ANOVA
+    name: saglamlik
+    ns: akamedika
+    category: analyses
+    menuGroup: Akamedika Learn
+    menuTitle: Robustness of the t-Test and ANOVA
+    description: >-
+      Interactive simulation of what happens when the assumptions of the t-test
+      or ANOVA are violated. Experiments are drawn from two or three populations
+      (shape, n and SD per group); every experiment is analysed with the classic
+      test, Welch's test and the rank test, and their false alarm rates (type I
+      error) or power are compared with Bradley's robustness criterion. No data
+      are needed.
 usesNative: true
 minApp: 2.6.0
 

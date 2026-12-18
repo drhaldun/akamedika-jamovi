@@ -2,7 +2,8 @@ AKAMEDIKA jamovi MODÜLÜ — KURULUM (sürüm @VERSION@)
 ================================================
 
 Bu klasördeki .jmo dosyaları, Akamedika kurslarında kullanılan "Akamedika" analiz
-menüsünü jamovi'ye ekler. Size uyan TEK dosyayı seçip kurmanız yeterlidir.
+menüsünü ve "Akamedika Learn" öğretim simülasyonları menüsünü jamovi'ye ekler.
+Size uyan TEK dosyayı seçip kurmanız yeterlidir.
 
 
 1) Hangi dosya?
@@ -40,7 +41,7 @@ www.jamovi.org adresinden güncelleyin.
   5. Ortadaki büyük ok simgesine tıklayın ve yukarıda seçtiğiniz .jmo
      dosyasını gösterin.
   6. Kurulum birkaç saniye sürer. Pencereyi kapatın: "Analizler" sekmesinde
-     "Akamedika" menüsü görünür.
+     "Akamedika" ve "Akamedika Learn" menüleri görünür.
 
 jamovi İngilizce kullanılıyorsa adlar: Modules > Manage installed > Sideload.
 
@@ -67,6 +68,10 @@ Akamedika > Kaldır.
   "Sonuç dili / Results language" seçeneğini kullanın.
 
 - Menü görünmüyorsa jamovi'yi kapatıp yeniden açın.
+
+- Daha önce ayrı "Akamedika Learn" modülünü kurduysanız onu kaldırın
+  (Yüklenmiş sekmesi > Akamedika Learn > Kaldır); simülasyonlar artık bu
+  modülün içindedir. Yoksa menüde iki "Akamedika Learn" düğmesi görünür.
 
 
 Hazırlayan: Haldun Akoğlu · Akamedika — www.akamedika.com

@@ -1,7 +1,7 @@
 Package: akamedika
 Type: Package
 Title: Akamedika Medical Statistics for jamovi
-Version: 0.4.39
+Version: 0.4.41
 Author: Haldun Akoğlu, Akamedika
 Maintainer: Haldun Akoğlu <haldunakoglu@akamedika.com>
 Description: Medical statistics toolkit prepared for Akamedika courses:
@@ -9,8 +9,9 @@ Description: Medical statistics toolkit prepared for Akamedika courses:
     following the Akamedika decision rules for numeric and categorical
     outcomes, correlation, risk measures (RR, OR, NNT/NNH), agreement (kappa,
     ICC, Bland-Altman), diagnostic accuracy and ROC analyses, with reporting
-    suggestions. Turkish and English.
+    suggestions; interactive teaching simulations (Akamedika Learn). Turkish
+    and English.
 License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
-Imports: jmvcore (>= 2.4.0), R6, ggplot2
+Imports: jmvcore (>= 2.4.0), R6, ggplot2, jsonlite, MASS

@@ -39,7 +39,11 @@ akmFillMetrics <- function(self, tab, m, percent = TRUE, ciLevel = 0.95, customP
     if (customPrev)
         tab$addFootnote(rowKey = "ppv", col = "measure", .('Calculated for the specified prevalence (Bayes theorem; logit confidence interval).'))
     if (isTRUE(m$zeroCorrected))
+    {
         tab$setNote("zero", .('A cell contains zero: 0.5 was added to every cell to compute the likelihood ratios and the diagnostic odds ratio.'))
+        # 17.12.2026 (Haldun Akoğlu): explain why the correction stays
+        tab$setNote("zeroWhy", .('With a zero cell the LR or the diagnostic odds ratio is zero or infinite and has no confidence interval; adding 0.5 to every cell (Haldane-Anscombe correction) gives a finite value and interval. Its size depends on the added 0.5 and is approximate: base the interpretation on the width of the confidence interval.'))
+    }
     tab$addFormat(rowKey = "lrp", col = 1, jmvcore::Cell.BEGIN_GROUP)
     tab$addFormat(rowKey = "acc", col = 1, jmvcore::Cell.BEGIN_GROUP)
     tab$addFormat(rowKey = "nnd", col = 1, jmvcore::Cell.BEGIN_GROUP)

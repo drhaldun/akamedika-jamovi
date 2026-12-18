@@ -18,7 +18,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                     akmEsc(.('Always median (IQR) + rank test: numeric variables shown as median (IQR) and compared with the Mann-Whitney U or Kruskal-Wallis test, whatever the normality check says (e.g. CRP, length of stay).')), "</li><li>",
                     akmEsc(.("Always Fisher's exact test: categorical variables compared with Fisher's exact test even when the expected counts allow the chi-square test.")), "</li></ul><p>",
                     akmEsc(.('Variables in the last two boxes must also be in Variables; leave them empty to let the module choose.')), "</p><p>",
-                    akmEsc(.('Continuous variables are shown as mean (SD) when normally distributed, otherwise as median (IQR); categorical variables as n (%). Normality: Shapiro-Wilk p > 0.05; with n ≥ 30 and p ≤ 0.05 it is judged on the histogram and Q-Q plot (skewness and kurtosis).')),
+                    akmEsc(.('Continuous variables are shown as mean (SD) when normally distributed, otherwise as median (IQR); categorical variables as n (%). Normality: Shapiro-Wilk p > 0.05; with n ≥ 30 and p ≤ 0.05 it is judged on skewness and kurtosis (Kim 2013) and, for variables that cannot be negative, on whether the mean was at least twice the standard deviation (Altman and Bland 1996).')),
                     "</p>"))
                 for (nm in c("table1", "table1s", "t1Html", "detail", "homog", "freq",
                              "outliers", "extremeN", "report"))
@@ -65,7 +65,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 anova_welch = .("Welch's ANOVA"),
                 kw = .('Kruskal-Wallis test'),
                 robust = .('Robust ANOVA'),
-                chisq = .('Pearson chi-square test'),
+                chisq = .('Chi-square test (Yates correction in 2 × 2 tables)'),
                 fisher = .("Fisher's exact test"),
                 fisher_rxc = .('Fisher-Freeman-Halton exact test'),
                 "")
@@ -80,10 +80,10 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
             normal <- all(!is.na(ps)) && all(ps > o$swAlpha)
             large <- min(vapply(parts, length, 1L)) >= o$largeN
             ext <- if (o$outlierMethod == "none") 0 else
-                sum(vapply(parts, function(v) sum(akmExtremeFlags(v, o$outlierMethod)), numeric(1)))
+                sum(vapply(parts, function(v) sum(akmExtremeFlags(v, o$outlierMethod, type = private$.qtype())), numeric(1)))
             # presentation (Akamedika flowchart): normal in every group, where n >= largeN with
             # a significant Shapiro-Wilk test is judged on skewness and kurtosis
-            dn <- lapply(parts, akmDescNormal, alpha = o$swAlpha, largeN = o$largeN)
+            dn <- lapply(parts, akmDescNormal, alpha = o$swAlpha, largeN = o$largeN, nonneg = all(x[is.finite(x)] >= 0))
             list(param = (normal || large) && ext == 0, normal = normal, large = large, extremes = ext > 0,
                  desc = all(vapply(dn, function(d) d$normal, logical(1))),
                  visual = any(vapply(dn, function(d) d$status == "visual", logical(1))))
@@ -187,6 +187,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
             om <- o$outlierMethod
             lvl <- o$ciWidth / 100
             pcs <- private$.percentiles()
+            nonneg <- all(xn[is.finite(xn)] >= 0)   # Altman-Bland rule: decided on the whole variable
             one <- function(label, xx) {
                 miss <- sum(is.na(xx))
                 xx <- xx[is.finite(xx)]
@@ -204,7 +205,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 pos <- all(xx > 0)
                 ses <- if (n > 3) sqrt(6 * n * (n - 1) / ((n - 2) * (n + 1) * (n + 3))) else NA
                 sek <- if (n > 3) 2 * ses * sqrt((n^2 - 1) / ((n - 3) * (n + 5))) else NA
-                dn <- akmDescNormal(xx, o$swAlpha, o$largeN)
+                dn <- akmDescNormal(xx, o$swAlpha, o$largeN, nonneg = nonneg)
                 gci <- if (pos) akmGeoCI(xx, lvl) else c(NA, NA, NA)
                 sdci <- akmSDCI(xx, lvl)
                 q1ci <- akmQuantileCI(xx, 0.25, lvl)
@@ -242,7 +243,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                      normal = switch(dn$status, normal = .('Yes'), notnormal = .('No'),
                                      if (dn$normal) .('Visual check: likely yes') else .('Visual check: likely no')),
                      nst = if (dn$status == "notnormal") "no" else if (dn$status == "visual" && !dn$normal) "vno" else "",
-                     ext = if (om == "none") NA else sum(akmExtremeFlags(xx, om)),
+                     ext = if (om == "none") NA else sum(akmExtremeFlags(xx, om, type = private$.qtype())),
                      zeros = sum(xx == 0), neg = sum(xx < 0), oneTp = one1[1], oneWp = one1[2], show = shown,
                      value = paste(vapply(fmts, function(fm) private$.cellCont(xx, fm, d), ""), collapse = "; "))
                 for (p in pcs)
@@ -414,7 +415,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 tb$setNote("derived", .('For calculated values without a recorded precision (e.g. ratios, hours from minutes), two significant digits of the typical value are taken as the data precision.'))
             if (o$detNormal)
                 tb$setNote("norm", jmvcore::format(
-                    .('Is it normal? (Akamedika flowchart): Shapiro-Wilk p > {a} → yes; p ≤ {a} with n < {n} → no; p ≤ {a} with n ≥ {n} → decide on the histogram and Q-Q plot (the suggestion uses skewness and kurtosis, Kim 2013). Suggested summary: mean (SD) if normal, otherwise median (IQR).'),
+                    .('Is it normal? (Akamedika flowchart): Shapiro-Wilk p > {a} → yes; p ≤ {a} with n < {n} → no; p ≤ {a} with n ≥ {n} → skewness and kurtosis (Kim 2013) and, if the variable cannot be negative, mean ≥ 2 SD (Altman and Bland 1996); the histogram and Q-Q plot show the shape. Suggested summary: mean (SD) if normal, otherwise median (IQR).'),
                     a = o$swAlpha, n = o$largeN))
             if (o$detSummary)
                 tb$setNote("pres", .('Presented as: the format used for the variable in Table 1, with its value in each group.'))
@@ -465,7 +466,8 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 vr <- tapply(y, gv, stats::var)
                 akmAddRow(tb, rowKey = v, values = list(var = v, lF = lv[["F"]], ldf1 = lv[["df1"]], ldf2 = lv[["df2"]],
                     lp = lv[["p"]], bF = bf[["F"]], bp = bf[["p"]],
-                    ratio = if (min(vr) > 0) max(vr) / min(vr) else NA_real_))
+                    # a group without spread next to one with spread: ratio infinite (audit D10)
+                    ratio = if (min(vr) > 0) max(vr) / min(vr) else if (max(vr) > 0) "∞" else NA_real_))
             }
             if (tb$rowCount == 0) {
                 tb$setVisible(FALSE)
@@ -505,7 +507,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                     fl <- rep(NA, length(x))
                     for (lv in unique(stats::na.omit(as.character(gAll)))) {
                         idx <- which(!is.na(gAll) & as.character(gAll) == lv & is.finite(x))
-                        fl[idx] <- akmExtremeFlags(x[idx], o$outlierMethod)
+                        fl[idx] <- akmExtremeFlags(x[idx], o$outlierMethod, type = private$.qtype())
                     }
                     out$setValues(key = v, values = factor(ifelse(fl, .('Yes'), .('No')), levels = c(.('No'), .('Yes'))))
                 }
@@ -770,7 +772,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
             TRUE
         },
 
-        # box drawn from the module's own quartiles (weighted average, as in the tables), so the
+        # box drawn from the module's own quartiles (as in the tables), so the
         # flagged points are the Tukey outliers of the outlier list
         .boxPlot = function(image, ggtheme, theme, ...) {
             st <- image$state
@@ -1117,15 +1119,17 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
         .fillOutliers = function(items, g, glev, hasG) {
             tb <- self$results$outliers
             found <- 0
+            iqr0 <- FALSE
             clean <- character()
             for (it in items) {
                 parts <- if (hasG) lapply(glev, function(l) list(lab = l, sel = !is.na(g) & g == l))
                          else list(list(lab = "", sel = rep(TRUE, length(it$x))))
                 first <- TRUE
                 for (pt in parts) {
-                    ot <- akmOutlierTable(it$x[pt$sel], it$rows[pt$sel])
+                    ot <- akmOutlierTable(it$x[pt$sel], it$rows[pt$sel], type = private$.qtype())
                     if (is.null(ot) || nrow(ot) == 0)
                         next
+                    iqr0 <- iqr0 || anyNA(ot$dist)
                     for (r in seq_len(nrow(ot))) {
                         found <- found + 1
                         akmAddRow(tb, rowKey = found, values = list(
@@ -1133,7 +1137,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                             side = if (ot$side[r] == "above") .('above') else .('below'),
                             tukey = switch(ot$tukey[r], extreme = .('Extreme (>3×IQR)'),
                                            outlier = .('Outlier (1.5–3×IQR)'), "—"),
-                            z = ot$z[r], mz = ot$mz[r]))
+                            dist = ot$dist[r]))
                         if (first)
                             tb$addFormat(rowKey = found, col = 1, jmvcore::Cell.BEGIN_GROUP)
                         first <- FALSE
@@ -1146,10 +1150,12 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 tb$getColumn("group")$setVisible(FALSE)
             if (found == 0)
                 akmAddRow(tb, rowKey = "none", values = list(var = .('None'), group = "", row = "", value = "", side = "",
-                                                         tukey = .('No outliers or extreme values'), z = "", mz = ""))
+                                                         tukey = .('No outliers or extreme values'), dist = ""))
             else if (length(clean) > 0)
                 tb$setNote("clean", jmvcore::format(.('No outliers or extreme values: {v}'), v = paste(clean, collapse = ", ")))
-            tb$setNote("def", .('Listed: values beyond 1.5×IQR (outlier) or 3×IQR (extreme) from the box edges (Tukey box plot), or with |Z| > 3 or |modified Z| > 3.5.'))
+            tb$setNote("def", .('Listed: values beyond 1.5×IQR (outlier) or 3×IQR (extreme) from the box edges (Tukey box plot). Distance: from the nearer box edge, in IQR units.'))
+            if (iqr0)
+                tb$setNote("iqr0", .('IQR = 0 (at least half of the values are equal): every value outside the box counts as extreme, and its distance cannot be given in IQR units.'))
             if (hasG)
                 tb$setNote("grp", .('Outliers are identified within each group.'))
         },
@@ -1168,7 +1174,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 s <- c(s, if (o$contFormat == "auto") c(
                     jmvcore::format(.('Continuous variables are presented as {mean} when normally distributed and otherwise as {median}.'),
                                     mean = meanTxt, median = medTxt),
-                    jmvcore::format(.('Normality was assessed with the Shapiro-Wilk test; in groups with at least {n} cases and a significant Shapiro-Wilk test it was judged on the histogram, Q-Q plot, skewness and kurtosis.'), n = o$largeN))
+                    jmvcore::format(.('Normality was assessed with the Shapiro-Wilk test; in groups with at least {n} cases and a significant Shapiro-Wilk test it was judged on skewness and kurtosis (Kim 2013) and, for variables that cannot be negative, on whether the mean was at least twice the standard deviation (Altman and Bland 1996).'), n = o$largeN))
                     else jmvcore::format(.('Continuous variables are presented as {mean} and/or {median}.'), mean = meanTxt, median = medTxt))
             if (m$anyCont && o$showDetail) {
                 other <- c(if (o$detKS) "Kolmogorov-Smirnov (Lilliefors)", if (o$detAD) "Anderson-Darling",
@@ -1177,7 +1183,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 if (length(other) > 0)
                     s <- c(s, jmvcore::format(.('Additional normality tests: {tests}.'), tests = paste(other, collapse = ", ")))
                 if (o$detExt || o$showOutliers)
-                    s <- c(s, .('Outliers and extreme values were identified with the Tukey box plot (1.5 and 3 × IQR) and with Z and modified Z-scores (|Z| > 3, |modified Z| > 3.5).'))
+                    s <- c(s, .('Outliers and extreme values were identified with the Tukey box plot (1.5 and 3 × IQR).'))
                 if (o$detMest)
                     s <- c(s, .('Robust estimates of location were obtained with the Huber (k = 1.339) and Tukey biweight (c = 4.685) M-estimators.'))
                 if (o$detOneT)
@@ -1192,7 +1198,8 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                     .('Ordinal variables are presented as number (percentage).')))
             s <- c(s, .('Categorical variables are presented as number (percentage).'))
             if (o$design == "rct" && m$multi)
-                s <- c(s, .('Following the CONSORT statement, baseline characteristics of the randomised groups were not compared with significance tests.'))
+                s <- c(s, if (m$showP) .('Baseline characteristics of the randomised groups are shown with P values for information only; following CONSORT, imbalance was judged by the standardized mean difference.')
+                          else .('Following the CONSORT statement, baseline characteristics of the randomised groups were not compared with significance tests.'))
             if (m$multi && length(used) > 0) {
                 tests <- paste(vapply(used, private$.shortTest, character(1)), collapse = ", ")
                 s <- c(s, jmvcore::format(.('Groups were compared with the following tests, as appropriate: {tests}.'), tests = tests))
@@ -1209,7 +1216,7 @@ tanimlayiciClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class
                 s <- c(s, .('Balance between the groups was assessed with the standardized mean difference (SMD; categorical variables: Yang and Dalton); an absolute SMD above 0.1 was taken to indicate imbalance.'))
             if (m$showQ)
                 s <- c(s, .('p values were adjusted for multiple testing with the Benjamini-Hochberg false discovery rate (q values).'))
-            if (m$showP && length(used) > 0)
+            if (m$showP && length(used) > 0 && o$design != "rct")
                 s <- c(s, .('A p value below 0.05 was considered statistically significant.'))
             if (!is.null(o$strata))
                 s <- c(s, jmvcore::format(.('Table 1 is also given separately for each level of {v}.'), v = o$strata))

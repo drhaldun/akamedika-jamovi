@@ -1,16 +1,20 @@
-"""Fills jamovi/i18n/tr.po from tools/i18n/tr.json.
+"""Fills jamovi/i18n/tr.po from tools/i18n/tr.json (analyses) and tools/i18n/tr-learn.json (Learn).
 
 Workflow after changing any user-facing string:
     tools/jmc.sh --i18n . --update tr      # refresh msgids in tr.po
     python3 tools/fill_po.py               # copy translations into tr.po
-Untranslated msgids are listed so that tools/i18n/tr.json can be extended.
+Untranslated msgids are listed so that the dictionaries can be extended.
+Since 17.12.2026 the dictionary is split by owner (jamovi/CLAUDE.md "Roller"):
+tr.json holds the analyses' strings (the web calculator reads only this file),
+tr-learn.json the strings used only by Akamedika Learn. A key in both files must
+have the same translation.
 """
 import json
 import re
 import sys
 
 PO = "jamovi/i18n/tr.po"
-DICT = "tools/i18n/tr.json"
+DICTS = ["tools/i18n/tr.json", "tools/i18n/tr-learn.json"]
 
 
 def unescape(s):
@@ -22,7 +26,12 @@ def escape(s):
 
 
 def main():
-    tr = json.load(open(DICT, encoding="utf-8"))
+    tr = {}
+    for path in DICTS:
+        for k, v in json.load(open(path, encoding="utf-8")).items():
+            if k in tr and tr[k] != v:
+                sys.exit(f"{path}: different translation for a key already in {DICTS[0]}: {k}")
+            tr[k] = v
     po = open(PO, encoding="utf-8").read()
     entry = re.compile(
         r'(?P<ctx>msgctxt "(?P<c>(?:[^"\\]|\\.)*)"\n)?'

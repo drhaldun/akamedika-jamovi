@@ -1,0 +1,31 @@
+---
+name: ornekdagilim
+title: "Sampling Distribution: Standard Error and Confidence Interval"
+jrs: '1.1'
+
+items:
+    - name: sim
+      title: Simulation
+      type: Html
+
+    - name: values
+      title: Theoretical values
+      type: Table
+      rows: 0
+      visible: (showTable)
+      columns:
+        - name: item
+          title: ''
+          type: text
+        - name: formula
+          title: Formula
+          type: text
+        - name: value
+          title: Value
+          type: text
+
+    - name: notes
+      title: Teaching notes
+      type: Html
+      visible: (showNotes)
+...

@@ -5,7 +5,7 @@
 # EZStatistics test selector, choosing the more defensible option for
 # clinical research where they differ:
 #   * parametric = (normal in every group OR n >= 30 per group) AND no extreme
-#     values (3 x IQR or modified Z > 3.5)
+#     values (Tukey: beyond 3 x IQR from the box edges)
 #   * two independent groups: Welch's t-test by default (no Levene pre-test)
 #   * 3+ independent groups: Welch's ANOVA + Games-Howell, otherwise
 #     Kruskal-Wallis + Dunn (robust ANOVA optional)
@@ -148,11 +148,13 @@ akmDecide <- function(self, f) {
             if (is.null(f$extremesTxt)) akmYesNo(self, !f$extremes) else f$extremesTxt,
             !f$extremes, stage = 4, kind = "cond", grp = 2, box = box)
 
-    param <- (isTRUE(f$normal) || isTRUE(f$large)) && !isTRUE(f$extremes)
+    param <- (isTRUE(f$normal) || isTRUE(f$large)) && !isTRUE(f$extremes) && !isTRUE(f$zeroVar)
     reason <- if (param) {
         .('Conditions for a parametric test are met (normal OR large sample, AND no extreme values)')
     } else if (isTRUE(f$extremes)) {
         .('Extreme values present: a parametric test is not appropriate')
+    } else if (isTRUE(f$zeroVar)) {
+        .('A group (or the paired differences) has no variation: a parametric test cannot be computed')
     } else {
         .('Small sample and not normally distributed: a parametric test is not appropriate')
     }
@@ -165,8 +167,8 @@ akmDecide <- function(self, f) {
                 if (identical(f$twoGroupTest, "levene")) {
                     add(.('Equal variances (Levene p > 0.05)?'),
                         if (is.null(f$equalVarTxt)) akmYesNo(self, eq) else f$equalVarTxt, eq,
-                        if (isFALSE(eq)) .('Use Welch’s correction') else .('Student’s t-test'), stage = 5)
-                    code <- if (isFALSE(eq)) "ttest_welch" else "ttest_student"
+                        if (isTRUE(eq)) .('Student’s t-test') else .('Use Welch’s correction'), stage = 5)
+                    code <- if (isTRUE(eq)) "ttest_student" else "ttest_welch"
                 } else {
                     if (!is.null(f$equalVarTxt))
                         add(.('Equal variances (Levene p > 0.05)?'), f$equalVarTxt, NA,
@@ -219,9 +221,11 @@ akmTestName <- function(self, code) {
         anova_welch = .("Welch's ANOVA + Games-Howell post-hoc"),
         robust = .('Robust ANOVA (20% trimmed means) + Yuen post-hoc'),
         kw = .('Kruskal-Wallis test + Dunn post-hoc'),
-        rm_anova = .('Repeated measures ANOVA (Greenhouse-Geisser) + Bonferroni'),
+        rm_anova = if (identical(tryCatch(self$options$padjust, error = function(e) NULL), "bonferroni"))
+            .('Repeated measures ANOVA (Greenhouse-Geisser or Huynh-Feldt) + Bonferroni')
+            else .('Repeated measures ANOVA (Greenhouse-Geisser or Huynh-Feldt) + Holm'),
         friedman = .('Friedman test + post-hoc'),
-        chisq = .('Pearson chi-square test'),
+        chisq = .('Chi-square test (Yates correction in 2 × 2 tables)'),
         fisher = .("Fisher's exact test"),
         fisher_rxc = .('Fisher-Freeman-Halton exact test'),
         mcnemar = .('McNemar test'),
@@ -245,9 +249,9 @@ akmMenuPath <- function(self, code) {
         anova_welch = .("ANOVA ▸ One-Way ANOVA ▸ Don't assume equal (Welch's); Post-Hoc Tests ▸ Games-Howell"),
         robust = .('walrus module ▸ Robust ANOVA (or the result below)'),
         kw = .('ANOVA ▸ Non-Parametric ▸ One-Way ANOVA (Kruskal-Wallis); Dunn post-hoc: result below'),
-        rm_anova = .('ANOVA ▸ Repeated Measures ANOVA ▸ Sphericity corrections: Greenhouse-Geisser; Post Hoc Tests ▸ Bonferroni'),
+        rm_anova = .('ANOVA ▸ Repeated Measures ANOVA ▸ Sphericity corrections: Greenhouse-Geisser and Huynh-Feldt (GG if ε < 0.75); Post Hoc Tests ▸ Holm'),
         friedman = .('ANOVA ▸ Non-Parametric ▸ Repeated Measures ANOVA (Friedman)'),
-        chisq = .('Frequencies ▸ Independent Samples (χ² test of association) ▸ Cells: Expected counts'),
+        chisq = .('Frequencies ▸ Independent Samples (χ² test of association) ▸ Statistics: χ² continuity correction (2 × 2 table); Cells: Expected counts'),
         fisher = .("Frequencies ▸ Independent Samples ▸ Statistics ▸ Fisher's exact test"),
         fisher_rxc = .('Frequencies ▸ Independent Samples ▸ Cells: Expected counts (exact test: result below)'),
         mcnemar = .('Frequencies ▸ Paired Samples (McNemar test)'),

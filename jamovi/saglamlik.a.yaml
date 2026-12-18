@@ -1,0 +1,139 @@
+---
+name: saglamlik
+title: "Robustness of the t-Test and ANOVA"
+menuGroup: Akamedika Learn
+menuTitle: "Robustness of the t-Test and ANOVA"
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Interactive simulation of what happens when the assumptions of the
+        t-test or ANOVA are violated. Experiments are drawn from two or three
+        populations (shape, n and SD per group); every experiment is analysed
+        with the classic test, Welch's test and the rank test, and their false
+        alarm rates (type I error) or power are compared with Bradley's
+        robustness criterion. No data are needed.
+
+options:
+    - name: data
+      type: Data
+
+    - name: k
+      title: Design
+      type: List
+      options:
+        - name: two
+          title: Two groups (t-test)
+        - name: three
+          title: Three groups (ANOVA)
+      default: two
+
+    - name: shape
+      title: Population distribution
+      type: List
+      options:
+        - name: normal
+          title: Normal
+        - name: skewMild
+          title: Mildly right-skewed
+        - name: skewStrong
+          title: Strongly right-skewed (e.g. CRP)
+        - name: heavy
+          title: Heavy-tailed (t, 3 df)
+        - name: outliers
+          title: Normal with 5% outliers
+        - name: uniform
+          title: Uniform
+      default: normal
+
+    - name: n1
+      title: n
+      type: Integer
+      default: 10
+      min: 3
+      max: 500
+
+    - name: sd1
+      title: SD (σ)
+      type: Number
+      default: 2
+      min: 0.01
+
+    - name: n2
+      title: n
+      type: Integer
+      default: 40
+      min: 3
+      max: 500
+
+    - name: sd2
+      title: SD (σ)
+      type: Number
+      default: 1
+      min: 0.01
+
+    - name: n3
+      title: n
+      type: Integer
+      default: 20
+      min: 3
+      max: 500
+
+    - name: sd3
+      title: SD (σ)
+      type: Number
+      default: 1
+      min: 0.01
+
+    - name: diff
+      title: True mean difference, last − first group (0 = H0 true)
+      type: Number
+      default: 0
+
+    - name: alpha
+      title: Significance level (α)
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.2
+
+    - name: speed
+      title: Animation speed
+      type: List
+      options:
+        - name: slow
+          title: Slow
+        - name: normal
+          title: Normal
+        - name: fast
+          title: Fast
+      default: normal
+
+    - name: showPHist
+      title: Distribution of the p values
+      type: Bool
+      default: true
+
+    - name: showNotes
+      title: Teaching notes and exercises
+      type: Bool
+      default: true
+
+    - name: showHelp
+      title: Panel explanations
+      type: Bool
+      default: true
+
+    - name: lang
+      title: Sonuç dili / Results language
+      type: List
+      options:
+        - name: auto
+          title: jamovi
+        - name: tr
+          title: Türkçe
+        - name: en
+          title: English
+      default: auto
+...
