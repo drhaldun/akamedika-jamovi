@@ -36,7 +36,7 @@ testsihirbazClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Clas
             desc <- switch(code,
                 ttest_student = , ttest_welch = , anova_welch = , ttest_paired = , rm_anova = , pearson =
                     .('Describe the data as mean (SD); plot: mean with error bars (2 SD).'),
-                mwu = , wilcoxon = , kw = , robust = , friedman = , spearman = , kendall =
+                mwu = , wilcoxon = , sign = , kw = , robust = , friedman = , spearman = , kendall =
                     .('Describe the data as median (IQR: 25th–75th percentile); plot: box plot.'),
                 chisq = , fisher = , fisher_rxc = , mcnemar = , cochran = , phi = , cramer =
                     .('Describe the data as n (%); plot: bar chart.'),

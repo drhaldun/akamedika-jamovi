@@ -350,3 +350,20 @@ yd <- function(a, b) { lev <- sort(unique(c(a, b))); pa <- prop.table(table(fact
     S <- (diag(pa, length(pa)) - outer(pa, pa) + diag(pb, length(pb)) - outer(pb, pb)) / 2; sqrt(drop(t(pa - pb) %*% MASS::ginv(S) %*% (pa - pb))) }
 set.seed(8); so <- sample(c("I", "II", "III"), 60, TRUE, prob = c(.5, .3, .2)); sg <- rep(c("A", "B"), each = 30)
 ok("D9 ordinal SMD = Yang-Dalton over categories (tableone formula)", akmSMD(so, sg, categorical = TRUE), yd(so[sg == "A"], so[sg == "B"]))
+
+# ---- 2026-12-19: sign test for two paired ordinal measurements with < 5 categories ----
+source("R/00-sign.R")
+set.seed(19); sa <- sample(1:3, 50, TRUE); sb <- pmin(3, pmax(1, sa - sample(c(-1, 0, 0, 1, 1), 50, TRUE)))
+st <- akmSignTest(sa, sb)
+ok("Sign test p = binom.test (ties left out)", st$p, binom.test(sum(sa > sb), sum(sa != sb))$p.value)
+ok("Sign test p = DescTools::SignTest", st$p, DescTools::SignTest(sa, sb)$p.value)
+ok("Sign test counts add up to N", st$pos + st$neg + st$ties, 50)
+ok("Sign test: no change gives NA p", as.numeric(is.na(akmSignTest(1:5, 1:5)$p)), 1)
+ok("Number of categories: defined factor levels", akmNCat(list(factor("a", levels = c("a", "b", "c")))), 3)
+source("R/decision.R"); .self <- NULL; . <- function(x) x
+dcode <- function(nc) akmDecide(.self, list(aim = "compare", level = "ordinal", design = "paired", k = 2, nCat = nc))$code
+ok("Decision: 3 categories -> sign test", as.numeric(dcode(3) == "sign"), 1)
+ok("Decision: 4 categories -> sign test", as.numeric(dcode(4) == "sign"), 1)
+ok("Decision: 5 categories -> Wilcoxon", as.numeric(dcode(5) == "wilcoxon"), 1)
+ok("Number of categories counts unused defined levels (5-step scale, 4 used)",
+   akmNCat(list(factor(c("s1", "s2", "s3", "s4"), levels = paste0("s", 1:5)))), 5)

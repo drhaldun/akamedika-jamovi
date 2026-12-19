@@ -1,13 +1,13 @@
 ---
 title: Akamedika Medical Statistics
 name: akamedika
-version: 0.4.42
+version: 0.4.43
 jms: '1.0'
 authors:
   - Haldun Akoğlu
   - Akamedika
 maintainer: Haldun Akoğlu <haldunakoglu@akamedika.com>
-date: '2026-12-18'
+date: '2026-12-19'
 type: R
 description: >-
   Medical statistics toolkit prepared for Akamedika courses: descriptives and

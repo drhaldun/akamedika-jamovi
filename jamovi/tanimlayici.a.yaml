@@ -164,7 +164,7 @@ options:
     - name: showSMD
       title: SMD
       type: Bool
-      default: false
+      default: true
 
     - name: showDiff
       title: Difference (CI)
@@ -265,7 +265,7 @@ options:
     - name: showP
       title: p value
       type: Bool
-      default: true
+      default: false
 
     - name: showTotal
       title: Total

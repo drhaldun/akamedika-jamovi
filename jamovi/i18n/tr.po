@@ -75,6 +75,12 @@ msgstr "{a} – {b}: AUC farkının varyansı sıfır (kusursuz ya da sabit bir 
 
 #: R/00-secim.R
 msgid ""
+"{a} was higher than {b} in {pos} of {N} pairs ({pp}), lower in {neg} ({pn}) "
+"and equal in {ties} ({pt})."
+msgstr "Toplam {N} çiftte {a} > {b}: {pos} çift ({pp}); {a} < {b}: {neg} çift ({pn}); eşit: {ties} çift ({pt})."
+
+#: R/00-secim.R
+msgid ""
 "{c} correction (Greenhouse-Geisser if ε < 0.75, otherwise Huynh-Feldt): "
 "Greenhouse-Geisser ε = {e}, Huynh-Feldt ε = {h}; Mauchly sphericity test {p}."
 msgstr "{c} düzeltmesi (ε < 0,75 ise Greenhouse-Geisser, aksi hâlde Huynh-Feldt): Greenhouse-Geisser ε = {e}, Huynh-Feldt ε = {h}; Mauchly küresellik testi {p}."
@@ -1233,6 +1239,13 @@ msgid ""
 msgstr "Gruplardan birinde hiç olay olmadığı için RR ancak her hücreye 0,5 eklenerek hesaplanabildi (RR = {rr}, %{ci} GA {lo}–{hi}); bu değer yön ve büyüklük için güvenilir değildir, risk farkını raporlayın."
 
 #: R/00-secim.R
+msgid ""
+"Because the ordinal scale had fewer than 5 categories, the two measurements "
+"were compared with the sign test (exact binomial); pairs without change were "
+"left out of the test."
+msgstr "Sıralı ölçek 5'ten az basamaklı olduğu için iki ölçüm işaret testiyle (kesin binom) karşılaştırıldı; değişmeyen çiftler teste alınmadı."
+
+#: R/00-secim.R
 msgid "Because the outcome was ordinal, a rank-based (non-parametric) test was used."
 msgstr "Sonuç değişkeni ordinal olduğu için sıralamaya dayalı (parametrik olmayan) bir test kullanıldı."
 
@@ -1590,6 +1603,10 @@ msgstr "Merkezi limit teoremi"
 #: tanimlayici/ui[2][2][0].label
 msgid "Central tendency"
 msgstr "Merkezi eğilim"
+
+#: R/decision.R
+msgid "Changes can be ranked by size: Wilcoxon signed-rank test"
+msgstr "Değişimler büyüklüğe göre sıralanabilir: Wilcoxon işaretli sıralar testi"
 
 #: iliski/results/pairs.template/checks.title
 #: kategorikbagimli/results/checks.title
@@ -3094,6 +3111,10 @@ msgstr "Az sayıda tam sayı değeri: kodlanmış bir kategori olup olmadığın
 msgid "Few integer values: coded category?"
 msgstr "Az sayıda tamsayı: kodlanmış kategori mi?"
 
+#: R/decision.R
+msgid "Fewer than 5 categories on the ordinal scale?"
+msgstr "Sıralı ölçekte 5'ten az basamak var mı?"
+
 #: iliski/results/pairs.template/checks.columns.title
 #: kategorikbagimli/results/checks.columns.title
 #: kategorikbagimsiz/results/deps.template/checks.columns.title
@@ -4496,6 +4517,13 @@ msgstr "Eşleştirilmiş farkların medyanı"
 
 #: R/00-secim.R
 msgid ""
+"Median of the paired differences (first minus second measurement, in scale "
+"steps): the estimate that belongs to the sign test, with its "
+"distribution-free 95% CI from the binomial distribution."
+msgstr "Eşleştirilmiş farkların medyanı (birinci eksi ikinci ölçüm, ölçek basamağı cinsinden): işaret testinin kendi kestirimi; dağılımdan bağımsız %95 GA binom dağılımından."
+
+#: R/00-secim.R
+msgid ""
 "Median of the paired differences (not the difference of the medians): "
 "distribution-free 95% CI from the binomial distribution."
 msgstr "Eşleştirilmiş farkların medyanı (medyanların farkı değildir): binom dağılımından dağılımdan bağımsız %95 GA."
@@ -4841,6 +4869,10 @@ msgstr "NND = 1/J: bir ek doğru tanı için test edilmesi gereken hasta sayıs�
 msgid "No"
 msgstr "Hayır"
 
+#: R/decision.R
+msgid "No ({k} categories)"
+msgstr "Hayır ({k} basamak)"
+
 #: R/00-secim.R
 msgid "No ({p})"
 msgstr "Hayır ({p})"
@@ -4925,6 +4957,10 @@ msgstr "Aykırı veya aşırı değer yok"
 #: R/tanimlayici.b.R
 msgid "No outliers or extreme values: {v}"
 msgstr "Aykırı veya aşırı değer yok: {v}"
+
+#: R/00-secim.R
+msgid "No pair changed, so the test cannot be computed."
+msgstr "Hiçbir çiftte değişim olmadığı için test hesaplanamaz."
 
 #: R/ornekdagilim.b.R
 msgid "No samples yet."
@@ -5140,6 +5176,10 @@ msgstr "Tanımsız: J'nin güven aralığı 0'ı içeriyor."
 #: R/diagshared.R
 msgid "Not defined: the test is no better than chance (J ≤ 0)."
 msgstr "Tanımsız: test şanstan daha iyi değil (J ≤ 0)."
+
+#: R/decision.R
+msgid "Not in the jamovi menus: use the result below"
+msgstr "jamovi menülerinde yok: aşağıdaki sonucu kullanın"
 
 #: R/00-table1.R
 #: R/tanimlayici.b.R
@@ -5433,6 +5473,10 @@ msgstr "Tek yönlü rastgele, tek ölçüm"
 #: R/00-secim.R
 msgid "Only cases with all measurements are included."
 msgstr "Yalnızca tüm ölçümleri olan vakalar dahil edildi."
+
+#: R/decision.R
+msgid "Only the direction of a change can be compared: sign test"
+msgstr "Yalnız değişimin yönü karşılaştırılabilir: işaret testi"
 
 #: R/00-secim.R
 msgid "Only the first 60 of {n} comparisons are shown."
@@ -7256,6 +7300,18 @@ msgstr "Katsayı, %95 GA ve p değerini göster"
 msgid "Show the difference (95% CI)"
 msgstr "Farkı göster (%95 GA)"
 
+#: R/decision.R
+msgid "Sign test (exact binomial)"
+msgstr "İşaret testi (kesin binom)"
+
+#: R/00-secim.R
+msgid ""
+"Sign test (exact binomial): {v1} higher than {v2} in {pos} pairs, lower in "
+"{neg}, equal in {ties} (left out of the test); S = number of pairs with {v1} "
+"higher. With fewer than 5 categories the size of a change cannot be ranked, "
+"so only its direction is tested."
+msgstr "İşaret testi (kesin binom): {v1} > {v2} olan {pos} çift, {v1} < {v2} olan {neg} çift, eşit {ties} çift (teste alınmadı); S = {v1} > {v2} olan çift sayısı. 5'ten az basamakta değişimin büyüklüğü sıralanamaz, bu yüzden yalnız yönü test edilir."
+
 #: R/orneklem.b.R
 #: orneklem/options/alpha.title
 #: saglamlik/options/alpha.title
@@ -7880,6 +7936,12 @@ msgid ""
 "The black line is the median of this sample, the orange dashed line the true "
 "median."
 msgstr "Siyah çizgi bu örneklemin medyanı, turuncu kesikli çizgi gerçek medyandır."
+
+#: R/00-secim.R
+msgid ""
+"The change between the measurements is given as the median of the paired "
+"differences with its 95% confidence interval."
+msgstr "Ölçümler arasındaki değişim, eşleştirilmiş farkların medyanı ve %95 güven aralığıyla verildi."
 
 #: R/00-risk.R
 msgid "the chi-square test with Yates continuity correction"
@@ -9253,6 +9315,13 @@ msgid ""
 "the effect."
 msgstr "n'ler eşitken Student t eşit olmayan varyanslara oldukça robusttur. Mann-Whitney'in yanlış alarm oranı biraz artar, çünkü ortalamaları değil dağılımların bütününü karşılaştırır; yayılım farkı büyüdükçe etki güçlenir."
 
+#: R/decision.R
+msgid ""
+"With fewer than 5 categories on the ordinal scale (e.g. mild / moderate / "
+"severe) use the sign test; with 5 or more categories, the Wilcoxon "
+"signed-rank test."
+msgstr "Sıralı ölçek 5'ten az basamaklıysa (ör. hafif / orta / şiddetli) işaret testini, 5 ya da daha çok basamaklıysa Wilcoxon işaretli sıralar testini kullanın."
+
 #: R/veriseti.b.R
 msgid ""
 "With many variables the result depends on which variables are tested; for a "
@@ -9350,6 +9419,10 @@ msgstr "Y ekseni başlığı"
 #: R/veriseti.b.R
 msgid "Yes"
 msgstr "Evet"
+
+#: R/decision.R
+msgid "Yes ({k} categories)"
+msgstr "Evet ({k} basamak)"
 
 #: R/00-secim.R
 msgid "Yes ({p})"

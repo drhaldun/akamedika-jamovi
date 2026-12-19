@@ -201,7 +201,8 @@ akmSecimPrivate <- function() list(
     .statOnly = function(r) {
         if (is.null(r$stat) || is.na(r$stat) || is.null(r$statName) || !nzchar(r$statName))
             return("")
-        paste0(r$statName, if (!is.null(r$df) && nzchar(r$df)) paste0("(", r$df, ")") else "", " = ", akmFmt(r$stat, 2))
+        paste0(r$statName, if (!is.null(r$df) && nzchar(r$df)) paste0("(", r$df, ")") else "", " = ",
+               akmFmt(r$stat, if (identical(r$statName, "S")) 0 else 2))
     },
 
     .runOne = function() {
@@ -481,6 +482,7 @@ akmSecimPrivate <- function() list(
                 private$.fillCrosstab(table(Ford[[1]], Ford[[2]]), vars[1], vars[2])
         }
         # ordinal: every measurement scored on the same, merged category order
+        ordLev <- NULL
         Y <- if (level == "ordinal" && all(vapply(raw, is.factor, logical(1)))) {
                  ordLev <- akmMergeOrder(raw)
                  sapply(raw, function(x) match(as.character(x), ordLev))
@@ -508,6 +510,8 @@ akmSecimPrivate <- function() list(
         if (nrow(Y) < nrow(as.data.frame(lapply(vars, function(v) self$data[[v]]))))
             private$.R$groupChecks$setNote("cc", .('Only cases with all measurements are included.'))
         facts <- c(facts, list(aim = "compare", design = "paired", k = k))
+        if (level == "ordinal")
+            facts$nCat <- akmNCat(raw)      # defined levels of the scale, not only those observed
         list(facts = facts, Y = Y, level = level, rows = rows, qq = qq, vars = vars, F = Ford)
     },
 
@@ -706,9 +710,17 @@ akmSecimPrivate <- function() list(
                 r$post <- akmDunnKW(y, g, adj)
                 r$postTitle <- .('Post-hoc comparisons: Dunn test (difference in mean ranks)')
             }
-        } else if (code %in% c("ttest_paired", "wilcoxon", "rm_anova", "friedman")) {
+        } else if (code %in% c("ttest_paired", "wilcoxon", "sign", "rm_anova", "friedman")) {
             Y <- ctx$Y
-            if (code == "ttest_paired") {
+            if (code == "sign") {
+                st <- akmSignTest(Y[, 1], Y[, 2])
+                r$rows[[1]] <- row(st$pos, "S", "", st$p)
+                r$sign <- st
+                r$signNote <- jmvcore::format(.('Sign test (exact binomial): {v1} higher than {v2} in {pos} pairs, lower in {neg}, equal in {ties} (left out of the test); S = number of pairs with {v1} higher. With fewer than 5 categories the size of a change cannot be ranked, so only its direction is tested.'),
+                    v1 = colnames(Y)[1], v2 = colnames(Y)[2], pos = st$pos, neg = st$neg, ties = st$ties)
+                if (st$n == 0)
+                    r$signNote <- paste(r$signNote, .('No pair changed, so the test cannot be computed.'))
+            } else if (code == "ttest_paired") {
                 tt <- stats::t.test(Y[, 1], Y[, 2], paired = TRUE)
                 d <- Y[, 1] - Y[, 2]
                 r$rows[[1]] <- row(unname(tt$statistic), "t", akmFmt(tt$parameter, 0), tt$p.value,
@@ -860,6 +872,8 @@ akmSecimPrivate <- function() list(
             tab$addRow(rowKey = i, values = r$rows[[i]])
         if (!is.null(r$rmNote))
             tab$setNote("rm", r$rmNote)
+        if (!is.null(r$signNote))
+            tab$setNote("sign", r$signNote)
         if (isTRUE(r$exactNote))
             tab$setNote("exact", .('p from Fisher’s exact test (Fisher-Freeman-Halton for larger tables) because expected counts are small, as in the comparison of groups.'))
         if (isTRUE(r$yatesNote))
@@ -1046,6 +1060,10 @@ akmSecimPrivate <- function() list(
                 if (code %in% c("ttest_paired", "rm_anova")) {
                     ci <- stats::t.test(a, b, paired = TRUE)$conf.int
                     add(g1, g2, .('Mean difference'), f(mean(a)), f(mean(b)), f(mean(a - b)), f(ci[1]), f(ci[2]))
+                } else if (code == "sign") {
+                    m <- akmMedianCI(a - b)
+                    add(g1, g2, .('Median of the paired differences'), f(stats::median(a)), f(stats::median(b)),
+                        f(m[1]), f(m[2]), f(m[3]))
                 } else {
                     w <- akmWilcox(a, b, paired = TRUE)
                     if (!is.null(w))
@@ -1068,6 +1086,7 @@ akmSecimPrivate <- function() list(
             if (code %in% c("mwu", "kw") && md) .('Median difference: first group median minus second group median, 95% CI by the Bonett-Price method; it is not tied to the test and can disagree with the p value near 0.05.'),
             if (code %in% c("wilcoxon", "friedman")) .('Hodges-Lehmann difference: the pseudo-median of the paired differences (the median of the averages of all pairs of differences); its 95% CI comes from the Wilcoxon signed-rank test (which leaves out zero differences), so for two measurements it normally excludes 0 when p < 0.05.'),
             if (code %in% c("wilcoxon", "friedman") && md) .('Median of the paired differences (not the difference of the medians): distribution-free 95% CI from the binomial distribution.'),
+            if (code == "sign") .('Median of the paired differences (first minus second measurement, in scale steps): the estimate that belongs to the sign test, with its distribution-free 95% CI from the binomial distribution.'),
             if (code == "robust") .('Trimmed mean difference (20%): 95% CI of the Yuen test.'),
             .('Group 1 and Group 2 columns: means for a mean difference, otherwise medians (trimmed means for the robust test).'))
         for (i in seq_along(notes))
@@ -1179,6 +1198,7 @@ akmSecimPrivate <- function() list(
             kw = jmvcore::format(.('Groups were compared with the Kruskal-Wallis test; pairwise comparisons were made with Dunn’s test ({adj} correction).'), adj = adjName),
             ttest_paired = .('Repeated measurements were compared with the paired samples t-test.'),
             wilcoxon = .('Repeated measurements were compared with the Wilcoxon signed-rank test.'),
+            sign = .('Because the ordinal scale had fewer than 5 categories, the two measurements were compared with the sign test (exact binomial); pairs without change were left out of the test.'),
             rm_anova = jmvcore::format(.('Repeated measurements were compared with repeated measures ANOVA (Greenhouse-Geisser correction when ε < 0.75, Huynh-Feldt otherwise); pairwise comparisons were made with paired t-tests ({adj} correction).'), adj = adjName),
             friedman = jmvcore::format(.('Repeated measurements were compared with the Friedman test; pairwise comparisons were made with the {post} ({adj} correction).'),
                 post = if (private$.opt("friedmanPost", "dunn") == "dunn") .('Dunn test') else .('Wilcoxon signed-rank test'), adj = adjName),
@@ -1206,6 +1226,7 @@ akmSecimPrivate <- function() list(
                     .('Mean differences are given with 95% confidence intervals.'),
                 mwu = , kw = if (md) .('Differences between groups are given as Hodges-Lehmann estimates and as differences of medians (Bonett-Price) with 95% confidence intervals.')
                              else .('Differences between groups are given as Hodges-Lehmann estimates with 95% confidence intervals.'),
+                sign = .('The change between the measurements is given as the median of the paired differences with its 95% confidence interval.'),
                 wilcoxon = , friedman = if (md) .('Differences between measurements are given as Hodges-Lehmann estimates and as medians of the paired differences with 95% confidence intervals.')
                                         else .('Differences between measurements are given as Hodges-Lehmann estimates with 95% confidence intervals.'),
                 robust = .('Differences of 20% trimmed means are given with 95% confidence intervals (Yuen).'),
@@ -1249,6 +1270,11 @@ akmSecimPrivate <- function() list(
                     if (sig) jmvcore::format(.('There was a statistically significant difference in {v} between the groups ({stats}).'), v = what, stats = stat)
                     else jmvcore::format(.('There was no statistically significant difference in {v} between the groups ({stats}).'), v = what, stats = stat)
                 }
+                if (!is.null(r$sign))
+                    res <- c(res, jmvcore::format(.('{a} was higher than {b} in {pos} of {N} pairs ({pp}), lower in {neg} ({pn}) and equal in {ties} ({pt}).'),
+                        a = ctx$vars[1], b = ctx$vars[2], N = r$sign$N, pos = r$sign$pos, neg = r$sign$neg, ties = r$sign$ties,
+                        pp = akmFmtPct(r$sign$pos / r$sign$N, .('{}%')), pn = akmFmtPct(r$sign$neg / r$sign$N, .('{}%')),
+                        pt = akmFmtPct(r$sign$ties / r$sign$N, .('{}%'))))
                 er <- r$estRows
                 if (length(er) > 0 && length(er) <= 3) {
                     res <- c(res, vapply(er, function(x) {
@@ -1307,7 +1333,7 @@ akmSecimPrivate <- function() list(
     .statText = function(main) {
         if (!is.na(main$stat) && nzchar(main$statName))
             paste0(main$statName, if (nzchar(main$df)) paste0("(", main$df, ")") else "",
-                   " = ", akmFmt(main$stat, 2), ", ", akmFmtP(main$p))
+                   " = ", akmFmt(main$stat, if (identical(main$statName, "S")) 0 else 2), ", ", akmFmtP(main$p))
         else akmFmtP(main$p)
     },
 

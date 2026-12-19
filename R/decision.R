@@ -127,6 +127,21 @@ akmDecide <- function(self, f) {
         } else {
             if (multi) "friedman" else "wilcoxon"
         }
+        # two paired ordinal measurements: with fewer than 5 categories the size of
+        # a change cannot be ranked, so the sign test (Haldun Akoğlu, 19.12.2026)
+        if (f$design == "paired" && !multi) {
+            if (is.null(f$nCat)) {
+                note <- c(note, .('With fewer than 5 categories on the ordinal scale (e.g. mild / moderate / severe) use the sign test; with 5 or more categories, the Wilcoxon signed-rank test.'))
+            } else {
+                few <- f$nCat < 5
+                add(.('Fewer than 5 categories on the ordinal scale?'),
+                    jmvcore::format(if (few) .('Yes ({k} categories)') else .('No ({k} categories)'), k = f$nCat), NA,
+                    if (few) .('Only the direction of a change can be compared: sign test')
+                    else .('Changes can be ranked by size: Wilcoxon signed-rank test'), stage = 5)
+                if (few)
+                    code <- "sign"
+            }
+        }
         return(done())
     }
 
@@ -218,6 +233,7 @@ akmTestName <- function(self, code) {
         mwu = .('Mann-Whitney U test'),
         ttest_paired = .('Paired samples t-test'),
         wilcoxon = .('Wilcoxon signed-rank test'),
+        sign = .('Sign test (exact binomial)'),
         anova_welch = .("Welch's ANOVA + Games-Howell post-hoc"),
         robust = .('Robust ANOVA (20% trimmed means) + Yuen post-hoc'),
         kw = .('Kruskal-Wallis test + Dunn post-hoc'),
@@ -246,6 +262,7 @@ akmMenuPath <- function(self, code) {
         mwu = .('T-Tests ▸ Independent Samples T-Test ▸ Mann-Whitney U'),
         ttest_paired = .("T-Tests ▸ Paired Samples T-Test ▸ Student's"),
         wilcoxon = .('T-Tests ▸ Paired Samples T-Test ▸ Wilcoxon rank'),
+        sign = .('Not in the jamovi menus: use the result below'),
         anova_welch = .("ANOVA ▸ One-Way ANOVA ▸ Don't assume equal (Welch's); Post-Hoc Tests ▸ Games-Howell"),
         robust = .('walrus module ▸ Robust ANOVA (or the result below)'),
         kw = .('ANOVA ▸ Non-Parametric ▸ One-Way ANOVA (Kruskal-Wallis); Dunn post-hoc: result below'),

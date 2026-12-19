@@ -1697,5 +1697,19 @@
  "Simulated clinical cohort (160 patients, treatment vs control) with demographics, skewed and paired measures, an ordinal stage and a binary outcome. Try Dataset Analysis, Descriptives and Table 1, the comparison analyses, Correlation and Risk Measures. Simulated data, no real patients.": "Benzetimle üretilmiş klinik kohort (160 hasta, tedavi ve kontrol): demografik bilgiler, çarpık ve eşleştirilmiş ölçümler, ordinal evre ve ikili sonuç. Veri Seti Analizi, Tanımlayıcılar ve Tablo 1, karşılaştırma analizleri, Korelasyon ve Risk Ölçütleri ile deneyin. Benzetim verisidir, gerçek hasta yoktur.",
  "Simulated diagnostic accuracy and agreement data (120 cases): a reference standard, a continuous marker and its dichotomized test, two measurement methods and two raters. Try Diagnostic Test, ROC Analysis and the agreement analyses (kappa, ICC, Bland-Altman). Simulated data, no real patients.": "Benzetimle üretilmiş tanısal doğruluk ve uyum verisi (120 olgu): referans standart, sürekli bir belirteç ve ondan türetilen ikili test, iki ölçüm yöntemi ve iki puanlayıcı. Tanısal Test, ROC Analizi ve uyum analizleri (kappa, ICC, Bland-Altman) ile deneyin. Benzetim verisidir, gerçek hasta yoktur.",
  "akamedika_cohort": "akamedika_cohort",
- "akamedika_diagnostic": "akamedika_diagnostic"
+ "akamedika_diagnostic": "akamedika_diagnostic",
+ "{a} was higher than {b} in {pos} of {N} pairs ({pp}), lower in {neg} ({pn}) and equal in {ties} ({pt}).": "Toplam {N} çiftte {a} > {b}: {pos} çift ({pp}); {a} < {b}: {neg} çift ({pn}); eşit: {ties} çift ({pt}).",
+ "Because the ordinal scale had fewer than 5 categories, the two measurements were compared with the sign test (exact binomial); pairs without change were left out of the test.": "Sıralı ölçek 5'ten az basamaklı olduğu için iki ölçüm işaret testiyle (kesin binom) karşılaştırıldı; değişmeyen çiftler teste alınmadı.",
+ "Changes can be ranked by size: Wilcoxon signed-rank test": "Değişimler büyüklüğe göre sıralanabilir: Wilcoxon işaretli sıralar testi",
+ "Fewer than 5 categories on the ordinal scale?": "Sıralı ölçekte 5'ten az basamak var mı?",
+ "Median of the paired differences (first minus second measurement, in scale steps): the estimate that belongs to the sign test, with its distribution-free 95% CI from the binomial distribution.": "Eşleştirilmiş farkların medyanı (birinci eksi ikinci ölçüm, ölçek basamağı cinsinden): işaret testinin kendi kestirimi; dağılımdan bağımsız %95 GA binom dağılımından.",
+ "No ({k} categories)": "Hayır ({k} basamak)",
+ "Yes ({k} categories)": "Evet ({k} basamak)",
+ "No pair changed, so the test cannot be computed.": "Hiçbir çiftte değişim olmadığı için test hesaplanamaz.",
+ "Not in the jamovi menus: use the result below": "jamovi menülerinde yok: aşağıdaki sonucu kullanın",
+ "Only the direction of a change can be compared: sign test": "Yalnız değişimin yönü karşılaştırılabilir: işaret testi",
+ "Sign test (exact binomial)": "İşaret testi (kesin binom)",
+ "Sign test (exact binomial): {v1} higher than {v2} in {pos} pairs, lower in {neg}, equal in {ties} (left out of the test); S = number of pairs with {v1} higher. With fewer than 5 categories the size of a change cannot be ranked, so only its direction is tested.": "İşaret testi (kesin binom): {v1} > {v2} olan {pos} çift, {v1} < {v2} olan {neg} çift, eşit {ties} çift (teste alınmadı); S = {v1} > {v2} olan çift sayısı. 5'ten az basamakta değişimin büyüklüğü sıralanamaz, bu yüzden yalnız yönü test edilir.",
+ "The change between the measurements is given as the median of the paired differences with its 95% confidence interval.": "Ölçümler arasındaki değişim, eşleştirilmiş farkların medyanı ve %95 güven aralığıyla verildi.",
+ "With fewer than 5 categories on the ordinal scale (e.g. mild / moderate / severe) use the sign test; with 5 or more categories, the Wilcoxon signed-rank test.": "Sıralı ölçek 5'ten az basamaklıysa (ör. hafif / orta / şiddetli) işaret testini, 5 ya da daha çok basamaklıysa Wilcoxon işaretli sıralar testini kullanın."
 }
